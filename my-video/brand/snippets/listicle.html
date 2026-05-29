@@ -1,0 +1,52 @@
+<!-- АРХЕТИП: listicle — список/чек-лист (5–10 пунктов + иконки). Под Motion-listicle, ТОП-N, чек-листы.
+     Два режима: (A) ✓-чек-лист (проверки) — зелёные кружки; (B) нумерованный listicle — золотые чипы.
+     Длинный список (8–10) — накопительно в ОДНОЙ сцене со stagger. Короткий — по пункту крупнее. -->
+
+<!-- ---------- CSS ---------- -->
+<style>
+  .li-kicker { font-size:32px; letter-spacing:8px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); }
+  .li-title { font-size:84px; font-weight:800; color:var(--tx-head); line-height:1.04; max-width:900px; }
+  .li-list { display:flex; flex-direction:column; gap:30px; margin-top:30px; }
+  .li-item { display:flex; align-items:flex-start; gap:26px; font-size:40px; font-weight:500;
+             color:var(--tx-body); line-height:1.18; max-width:760px; }
+  /* (A) чек */
+  .li-check { flex:none; width:56px; height:56px; border-radius:50%; background:#15241c;
+              border:3px solid var(--pos); color:var(--pos); display:flex; align-items:center;
+              justify-content:center; font-size:32px; font-weight:800; }
+  /* (B) нумерованный чип */
+  .li-num { flex:none; width:56px; height:56px; border-radius:50%; background:var(--surface,rgba(230,169,60,.12));
+            background:rgba(230,169,60,.12); border:3px solid var(--gold); color:var(--gold-bright);
+            font-family:"Playfair Display",serif; font-weight:900; font-size:30px;
+            display:flex; align-items:center; justify-content:center; }
+</style>
+
+<!-- ---------- HTML: одна сцена со списком ---------- -->
+<div id="li" data-layout-allow-overflow class="scene">
+  <div data-layout-ignore class="glow glow-gold" id="li-glow" style="top:160px; left:-180px;"></div>
+  <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+  <div class="content">
+    <div class="li-kicker" id="li-k">5 признаков</div>
+    <div class="li-title" id="li-t">Как распознать переплату</div>
+    <div class="li-list">
+      <div class="li-item" id="li-1"><span class="li-num">1</span>Цена выше рынка района на 15%+</div>
+      <div class="li-item" id="li-2"><span class="li-num">2</span>«Срочно, только сегодня»</div>
+      <div class="li-item" id="li-3"><span class="li-num">3</span>Нет документов на руках</div>
+      <div class="li-item" id="li-4"><span class="li-num">4</span>Скидка за наличные без чека</div>
+      <div class="li-item" id="li-5"><span class="li-num">5</span>Площадь «на глаз», не по выписке</div>
+    </div>
+  </div>
+  <div class="lower" id="li-low">Сомневаешься — проверь по реестру</div>
+</div>
+
+<!-- ---------- Хореография (после _motion.js) ---------- -->
+<script type="text/note">
+  pushV("#prev", "#li", 0.0 /* подставь T входа */);
+  breathe("#li-glow", 0.4, 5);
+  show("#li-k", 0.5, { y:-24, opacity:0 }, 0.5, "power1.out");
+  show("#li-t", 0.8, { y:60,  opacity:0 }, 0.7, "power3.out");
+  // пункты со stagger 0.15
+  ["#li-1","#li-2","#li-3","#li-4","#li-5"].forEach((s,i)=>
+    show(s, 1.2 + i*0.15, { x:-50, opacity:0 }, 0.5, "back.out(1.2)"));
+  show("#li-low", 2.2, { x:-40, opacity:0 }, 0.55, "expo.out");
+  // Для ✓-чек-листа: замени .li-num на .li-check и текст на «✓».
+</script>

@@ -1,0 +1,1448 @@
+{
+  "semantic_cocoon": {
+    "meta": {
+      "portal": "Инвестиции в недвижимость Грузии",
+      "structure": "Pillar → Cluster → Article",
+      "hierarchy": {
+        "pillar": "Страница-столп (хаб верхнего уровня, 1-й уровень)",
+        "cluster": "Кластерная страница (тематический подраздел, 2-й уровень)",
+        "article": "Статья блога (конкретный ответ на интент, 3-й уровень)"
+      },
+      "linking_model": {
+        "pillar_to_cluster": "Pillar ссылается на все свои кластеры",
+        "cluster_to_articles": "Кластер ссылается на все свои статьи",
+        "article_to_cluster": "Каждая статья ссылается обратно на свой кластер",
+        "cross_pillar": "Статьи ссылаются на релевантные статьи других пиларов (горизонтальные связи)"
+      }
+    },
+
+    "pillars": [
+
+      {
+        "id": "P01",
+        "pillar": "Полный гайд: как инвестировать в недвижимость Грузии",
+        "slug": "guide-investicii-nedvizhimost-gruziya",
+        "intent_type": "direct",
+        "search_volume_proxy": "high",
+        "description": "Главная страница-столп, покрывающая весь путь инвестора от идеи до выхода из инвестиции",
+        "clusters": [
+
+          {
+            "id": "P01-C01",
+            "cluster": "Первые шаги: с чего начать инвестиции в Грузии",
+            "slug": "pervye-shagi-investicii-gruziya",
+            "articles": [
+              {
+                "id": "P01-C01-A01",
+                "title": "Как начать инвестировать в недвижимость Грузии: пошаговый гайд для новичка",
+                "slug": "kak-nachat-investirovat-nedvizhimost-gruziya",
+                "target_intents": ["как начать инвестировать в недвижимость в Грузии", "недвижимость Грузия для новичков", "с чего начать покупку квартиры за рубежом"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P01-C02-A01", "P03-C01-A01", "P06-C01-A01"]
+              },
+              {
+                "id": "P01-C01-A02",
+                "title": "7 ошибок начинающего инвестора в недвижимость Грузии",
+                "slug": "oshibki-nachinayushchego-investora-gruziya",
+                "target_intents": ["ошибки начинающих инвесторов в недвижимость", "не обманут ли иностранца при покупке", "боюсь потерять деньги при покупке квартиры в Грузии"],
+                "intent_types": ["related", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P04-C01-A03", "P01-C01-A03"]
+              },
+              {
+                "id": "P01-C01-A03",
+                "title": "Первая покупка недвижимости за рубежом: почему Грузия — отличный старт",
+                "slug": "pervaya-pokupka-nedvizhimosti-za-rubezhom-gruziya",
+                "target_intents": ["первая покупка недвижимости за границей Грузия", "пошаговая инструкция покупки квартиры в Грузии", "страшно покупать недвижимость в другой стране"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P01-C01-A01", "P07-C01-A01"]
+              },
+              {
+                "id": "P01-C01-A04",
+                "title": "Нужен ли юрист при покупке квартиры в Грузии?",
+                "slug": "nuzhen-li-yurist-pokupka-kvartiry-gruziya",
+                "target_intents": ["нужен ли юрист при покупке квартиры в Грузии", "адвокат для покупки квартиры Тбилиси", "проверка документов юристом"],
+                "intent_types": ["clarifying", "direct"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C01-A01", "P11-C02-A03"]
+              },
+              {
+                "id": "P01-C01-A05",
+                "title": "Какие документы нужны иностранцу для покупки недвижимости в Грузии",
+                "slug": "dokumenty-inostranec-pokupka-gruziya",
+                "target_intents": ["какие документы нужны иностранцу для покупки", "можно ли купить на российский паспорт", "нужна ли виза для покупки недвижимости в Грузии"],
+                "intent_types": ["clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C03-A01", "P06-C01-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P01-C02",
+            "cluster": "Стратегии инвестирования по уровню опыта",
+            "slug": "strategii-investirovaniya-po-opitu",
+            "articles": [
+              {
+                "id": "P01-C02-A01",
+                "title": "Стратегия инвестирования для опытного инвестора: портфель недвижимости в Грузии",
+                "slug": "strategiya-opytnyy-investor-portfel-gruziya",
+                "target_intents": ["стратегии опытного инвестора недвижимость Грузия", "портфель недвижимости в Грузии", "диверсификация по городам Грузии"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C03-A02", "P05-C01-A03"]
+              },
+              {
+                "id": "P01-C02-A02",
+                "title": "Инвестиции свыше $1M: девелопмент и крупные сделки в Грузии",
+                "slug": "investicii-svyshe-1m-development-gruziya",
+                "target_intents": ["институциональные инвестиции в недвижимость Грузии", "девелопмент проекты Грузия для профессионалов", "ёмкость рынка недвижимости Грузии"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "decision",
+                "cross_links": ["P05-C01-A04", "P01-C02-A01"]
+              },
+              {
+                "id": "P01-C02-A03",
+                "title": "Как масштабировать инвестиции в Грузии без личного присутствия",
+                "slug": "masshtabirovanie-investiciy-bez-prisutstviya",
+                "target_intents": ["масштабирование инвестиций в грузинскую недвижимость", "как масштабировать управление без присутствия", "управление инвестицией дистанционно"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "retention",
+                "cross_links": ["P03-C01-A02", "P03-C02-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P01-C03",
+            "cluster": "Инвестиции по бюджету: что можно купить",
+            "slug": "investicii-po-byudzhetu",
+            "articles": [
+              {
+                "id": "P01-C03-A01",
+                "title": "Что можно купить в Грузии за $50 000: студии, однушки и апартаменты",
+                "slug": "chto-kupit-gruziya-50000",
+                "target_intents": ["квартира в Грузии до 50000 долларов", "что можно купить в Батуми за 50 тысяч", "минимальный бюджет для инвестиции в Грузии"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C03-A02", "P02-C01-A01"]
+              },
+              {
+                "id": "P01-C03-A02",
+                "title": "Бюджет $50–100K: лучшие варианты недвижимости в Тбилиси и Батуми",
+                "slug": "byudzhet-50-100k-gruziya",
+                "target_intents": ["квартира в Грузии 50-100 тысяч долларов", "лучшие районы Тбилиси до $100K", "одна квартира за $100K vs две за $50K"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C03-A01", "P01-C03-A03"]
+              },
+              {
+                "id": "P01-C03-A03",
+                "title": "Инвестиции $100–300K: бизнес-класс и премиум в Грузии",
+                "slug": "investicii-100-300k-biznes-premium",
+                "target_intents": ["недвижимость Грузия $100-300 тысяч", "квартира бизнес-класс Тбилиси цена", "стоит ли переплачивать за бизнес-класс"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P02-C01-A02", "P02-C01-A03"]
+              },
+              {
+                "id": "P01-C03-A04",
+                "title": "Элитная недвижимость Грузии: $300K–1M и выше",
+                "slug": "elitnaya-nedvizhimost-300k-1m",
+                "target_intents": ["элитная недвижимость Грузия", "пентхаус Тбилиси купить", "ликвидность дорогой недвижимости в Грузии"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "decision",
+                "cross_links": ["P02-C01-A04", "P01-C02-A02"]
+              },
+              {
+                "id": "P01-C03-A05",
+                "title": "Скрытые расходы при покупке недвижимости: на что закладывать бюджет",
+                "slug": "skrytye-raskhody-pokupka-nedvizhimosti",
+                "target_intents": ["есть ли скрытые расходы при покупке", "реальны ли цены $30-40K которые рекламируют", "нужны ли дополнительные вложения после покупки"],
+                "intent_types": ["clarifying", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C01-A02", "P08-C01-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P01-C04",
+            "cluster": "Цели инвестирования: подбор стратегии",
+            "slug": "celi-investirovaniya-strategiya",
+            "articles": [
+              {
+                "id": "P01-C04-A01",
+                "title": "Сохранение капитала через недвижимость в Грузии: защита от инфляции",
+                "slug": "sokhranenie-kapitala-nedvizhimost-gruziya",
+                "target_intents": ["сохранение капитала через недвижимость в Грузии", "защита денег от инфляции недвижимость Грузия", "не обесценится ли недвижимость в Грузии"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P10-C03-A01", "P07-C04-A01"]
+              },
+              {
+                "id": "P01-C04-A02",
+                "title": "Пассивный доход от аренды: сколько реально заработать в Грузии",
+                "slug": "passivnyy-dokhod-arenda-gruziya",
+                "target_intents": ["пассивный доход с аренды в Грузии", "сколько можно заработать на аренде в Батуми", "реально ли жить на доход от аренды в Грузии"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P03-C01-A01", "P03-C03-A01"]
+              },
+              {
+                "id": "P01-C04-A03",
+                "title": "Флиппинг квартир в Грузии: перепродажа как стратегия заработка",
+                "slug": "flipping-kvartir-gruziya-pereprodazha",
+                "target_intents": ["флиппинг квартир Грузия", "перепродажа на этапе строительства Батуми", "заработок на перепродаже недвижимости Грузия"],
+                "intent_types": ["direct"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P04-C01-A04", "P10-C01-A03"]
+              },
+              {
+                "id": "P01-C04-A04",
+                "title": "Недвижимость для детей и будущего: как инвестировать в Грузии на перспективу",
+                "slug": "nedvizhimost-dlya-detey-gruziya",
+                "target_intents": ["купить квартиру в Грузии для ребёнка", "инвестиция в будущее детей недвижимость", "можно ли оформить недвижимость на несовершеннолетнего"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P04-C02-A01", "P04-C02-A02"]
+              },
+              {
+                "id": "P01-C04-A05",
+                "title": "Пенсия в Грузии: недвижимость как пенсионная стратегия",
+                "slug": "pensiya-gruziya-nedvizhimost",
+                "target_intents": ["пенсия в Грузии недвижимость", "жить на пенсии в Грузии", "хватит ли дохода от аренды на жизнь"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P09-C01-A01", "P09-C04-A01"]
+              },
+              {
+                "id": "P01-C04-A06",
+                "title": "Релокация в Грузию: покупка жилья при переезде",
+                "slug": "relokaciya-gruziya-pokupka-zhilya",
+                "target_intents": ["переезд в Грузию покупка квартиры", "релокация в Тбилиси жильё", "аренда vs покупка при переезде в Грузию"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P09-C01-A01", "P09-C03-A01"]
+              },
+              {
+                "id": "P01-C04-A07",
+                "title": "ВНЖ и гражданство Грузии через покупку недвижимости: полный разбор",
+                "slug": "vnzh-grazhdanstvo-gruziya-cherez-nedvizhimost",
+                "target_intents": ["ВНЖ Грузии через недвижимость", "гражданство Грузии через инвестиции", "минимальная сумма недвижимости для ВНЖ Грузия"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P07-C03-A01", "P01-C04-A06"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P02",
+        "pillar": "Застройщики и проекты недвижимости в Грузии",
+        "slug": "zastroyshchiki-proekty-gruziya",
+        "intent_type": "direct",
+        "search_volume_proxy": "high",
+        "description": "Обзор ключевых игроков рынка, типов проектов и брендированных резиденций",
+        "clusters": [
+
+          {
+            "id": "P02-C01",
+            "cluster": "Типы проектов и сегменты рынка",
+            "slug": "tipy-proektov-segmenty-rynka",
+            "articles": [
+              {
+                "id": "P02-C01-A01",
+                "title": "Эконом, бизнес, премиум, делюкс: классы недвижимости в Грузии",
+                "slug": "klassy-nedvizhimosti-gruziya",
+                "target_intents": ["квартиры эконом-класс Грузия", "квартира бизнес-класс Тбилиси", "что отличает бизнес-класс от эконом"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P01-C03-A01", "P01-C03-A03"]
+              },
+              {
+                "id": "P02-C01-A02",
+                "title": "Апарт-отели в Грузии: стоит ли инвестировать и какова реальная доходность",
+                "slug": "apart-oteli-gruziya-dohodnost",
+                "target_intents": ["апарт-отель Батуми купить", "инвестиция в апарт-отель Грузия", "реальная загрузка апарт-отелей", "апарт-отель vs обычная квартира доходность"],
+                "intent_types": ["direct", "implied", "comparative"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P02-C02-A01", "P03-C01-A03"]
+              },
+              {
+                "id": "P02-C01-A03",
+                "title": "Mixed-use проекты в Грузии: жильё + коммерция в одном комплексе",
+                "slug": "mixed-use-proekty-gruziya",
+                "target_intents": ["mixed-use проекты Грузия", "что входит в mixed-use", "шум от коммерции в mixed-use"],
+                "intent_types": ["direct", "clarifying", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P02-C01-A01", "P01-C02-A02"]
+              }
+            ]
+          },
+
+          {
+            "id": "P02-C02",
+            "cluster": "Брендированные резиденции: Wyndham, Radisson, Pullman и другие",
+            "slug": "brendirovannye-rezidencii-gruziya",
+            "articles": [
+              {
+                "id": "P02-C02-A01",
+                "title": "Брендированные резиденции в Грузии: Wyndham, Radisson, Pullman — обзор и сравнение",
+                "slug": "brendirovannye-rezidencii-obzor-sravnenie",
+                "target_intents": ["Wyndham Батуми апартаменты", "Radisson Батуми инвестиция", "Pullman Тбилиси апартаменты", "Wyndham vs Radisson Батуми"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P02-C01-A02", "P03-C01-A03"]
+              },
+              {
+                "id": "P02-C02-A02",
+                "title": "Гарантирует ли международный бренд доходность: разбор мифов",
+                "slug": "garantiruet-li-brend-dohodnost",
+                "target_intents": ["гарантирует ли бренд доходность", "качество управления Wyndham", "стоит ли переплачивать за бренд Pullman"],
+                "intent_types": ["implied", "comparative"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P03-C01-A03", "P02-C02-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P02-C03",
+            "cluster": "Рейтинг и проверка застройщиков",
+            "slug": "reyting-proverka-zastroyshchikov",
+            "articles": [
+              {
+                "id": "P02-C03-A01",
+                "title": "Топ-10 застройщиков Грузии: Archi, M2, Axis и другие — кому доверять",
+                "slug": "top-zastroyshchikov-gruziya",
+                "target_intents": ["надёжные застройщики Грузии список", "Archi застройщик Грузия", "M2 Real Estate проекты", "рейтинг застройщиков"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P02-C03-A02", "P02-C03-A03"]
+              },
+              {
+                "id": "P02-C03-A02",
+                "title": "Как проверить застройщика в Грузии: чек-лист надёжности",
+                "slug": "kak-proverit-zastroyshchika-gruziya",
+                "target_intents": ["как проверить застройщика в Грузии", "красные флаги при покупке", "по каким критериям оценивать надёжность"],
+                "intent_types": ["related", "clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P02-C03-A01", "P02-C03-A03"]
+              },
+              {
+                "id": "P02-C03-A03",
+                "title": "Задержки сдачи и проблемные застройщики: как защитить свои деньги",
+                "slug": "zaderzhki-sdachi-problemnye-zastroyshchiki",
+                "target_intents": ["задержки строительства Грузия", "проблемные застройщики Грузии", "права покупателя при задержке", "можно ли вернуть деньги при задержке"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P11-C01-A01", "P02-C03-A02"]
+              },
+              {
+                "id": "P02-C03-A04",
+                "title": "Покупка у нового застройщика: риски и выгоды",
+                "slug": "pokupka-u-novogo-zastroyshchika",
+                "target_intents": ["новые застройщики Грузия", "риски покупки у нового застройщика", "дешевле ли у нового застройщика"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P02-C03-A02", "P01-C01-A02"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P03",
+        "pillar": "Управление недвижимостью и арендный бизнес в Грузии",
+        "slug": "upravlenie-nedvizhimostyu-arendnyy-biznes",
+        "intent_type": "direct",
+        "search_volume_proxy": "high",
+        "description": "Всё об управлении, аренде, платформах и ценообразовании",
+        "clusters": [
+
+          {
+            "id": "P03-C01",
+            "cluster": "Модели управления: что выбрать инвестору",
+            "slug": "modeli-upravleniya-nedvizhimostyu",
+            "articles": [
+              {
+                "id": "P03-C01-A01",
+                "title": "4 модели управления недвижимостью в Грузии: от самостоятельного до доходной программы",
+                "slug": "modeli-upravleniya-gruziya-sravnenie",
+                "target_intents": ["самостоятельное управление", "управляющая компания", "доходная программа застройщика", "Airbnb-менеджмент"],
+                "intent_types": ["direct"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P03-C01-A02", "P03-C01-A03"]
+              },
+              {
+                "id": "P03-C01-A02",
+                "title": "Управляющие компании Грузии: рейтинг, цены и подводные камни",
+                "slug": "upravlyayushchie-kompanii-gruziya-reyting",
+                "target_intents": ["управляющие компании недвижимость Грузия", "стоимость услуг УК Грузия", "можно ли доверять УК", "какой процент берёт УК"],
+                "intent_types": ["direct", "implied", "clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P03-C02-A01", "P03-C01-A01"]
+              },
+              {
+                "id": "P03-C01-A03",
+                "title": "Доходные программы застройщиков: гарантированный доход или маркетинг?",
+                "slug": "dokhodnye-programmy-zastroyshchikov-razhor",
+                "target_intents": ["доходная программа застройщика Грузия", "реален ли гарантированный доход", "что будет после окончания программы"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P02-C02-A02", "P03-C01-A01"]
+              },
+              {
+                "id": "P03-C01-A04",
+                "title": "Airbnb-менеджмент в Грузии: как найти управляющего и сколько это стоит",
+                "slug": "airbnb-menedzhment-gruziya",
+                "target_intents": ["Airbnb управление Грузия", "менеджер Airbnb Батуми", "сколько реально заработать на Airbnb в Грузии"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P03-C03-A01", "P03-C01-A02"]
+              }
+            ]
+          },
+
+          {
+            "id": "P03-C02",
+            "cluster": "Услуги управляющих компаний: от поиска арендатора до отчётности",
+            "slug": "uslugi-upravlyayushchih-kompaniy",
+            "articles": [
+              {
+                "id": "P03-C02-A01",
+                "title": "Что входит в услуги УК: поиск арендаторов, уборка, ремонт и отчётность",
+                "slug": "uslugi-uk-polnyy-spisok",
+                "target_intents": ["поиск арендаторов Грузия", "клининг для аренды Грузия", "мелкий ремонт арендной квартиры", "отчётность по аренде"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P03-C01-A02", "P03-C02-A02"]
+              },
+              {
+                "id": "P03-C02-A02",
+                "title": "Удалённое управление арендой: оплата счетов, заселение и контроль без присутствия",
+                "slug": "udalennoe-upravlenie-arendoy-gruziya",
+                "target_intents": ["оплата коммунальных квартира Грузия удалённо", "заселение выселение арендаторов", "можно ли управлять из другой страны"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "retention",
+                "cross_links": ["P03-C01-A02", "P06-C04-A02"]
+              }
+            ]
+          },
+
+          {
+            "id": "P03-C03",
+            "cluster": "Платформы для сдачи в аренду",
+            "slug": "platformy-arenda-gruziya",
+            "articles": [
+              {
+                "id": "P03-C03-A01",
+                "title": "Airbnb vs Booking.com в Грузии: какая платформа приносит больше дохода",
+                "slug": "airbnb-vs-booking-gruziya",
+                "target_intents": ["Airbnb vs Booking в Грузии что лучше", "комиссия Airbnb в Грузии", "какую комиссию берёт Booking", "какая платформа даёт больше бронирований"],
+                "intent_types": ["comparative", "clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P03-C03-A02", "P03-C01-A04"]
+              },
+              {
+                "id": "P03-C03-A02",
+                "title": "Локальные площадки: SS.ge, MyHome.ge и Facebook Marketplace для аренды",
+                "slug": "lokalnye-ploshchadki-arenda-gruziya",
+                "target_intents": ["SS.ge разместить объявление аренда", "MyHome.ge аренда разместить", "Facebook Marketplace аренда Грузия", "SS.ge vs MyHome.ge для аренды"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P03-C03-A01", "P06-C01-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P03-C04",
+            "cluster": "Ценообразование и сезонность аренды",
+            "slug": "cenoobrazovanie-sezonnost-arenda",
+            "articles": [
+              {
+                "id": "P03-C04-A01",
+                "title": "Динамическое ценообразование аренды: как увеличить доход на 20-30%",
+                "slug": "dinamicheskoe-cenoobrazovanie-arenda",
+                "target_intents": ["динамическое ценообразование аренда Грузия", "увеличит ли динамическое ценообразование доход", "инструменты ценообразования аренды"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "retention",
+                "cross_links": ["P03-C04-A02", "P10-C02-A01"]
+              },
+              {
+                "id": "P03-C04-A02",
+                "title": "Сезонные тарифы: как правильно настроить цены летом и зимой",
+                "slug": "sezonnye-tarify-arenda-gruziya",
+                "target_intents": ["сезонные цены аренда Батуми", "высокий сезон Батуми когда", "какой разброс цен по сезонам"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "retention",
+                "cross_links": ["P10-C02-A01", "P03-C04-A01"]
+              },
+              {
+                "id": "P03-C04-A03",
+                "title": "Краткосрочная vs долгосрочная аренда: скидки, минимальные сроки и оптимальный баланс",
+                "slug": "kratkosrochnaya-vs-dolgosrochnaya-arenda",
+                "target_intents": ["минимальный срок аренды Грузия закон", "скидка на длительную аренду", "много мелких бронирований vs одно длинное"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "retention",
+                "cross_links": ["P03-C03-A01", "P10-C02-A02"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P04",
+        "pillar": "Выход из инвестиции: продажа, передача и налоги",
+        "slug": "vykhod-iz-investicii-prodazha-nalogi",
+        "intent_type": "direct",
+        "search_volume_proxy": "medium",
+        "description": "Стратегии продажи, передачи и налоговые последствия при выходе",
+        "clusters": [
+
+          {
+            "id": "P04-C01",
+            "cluster": "Стратегии продажи недвижимости в Грузии",
+            "slug": "strategii-prodazhi-nedvizhimosti",
+            "articles": [
+              {
+                "id": "P04-C01-A01",
+                "title": "Как продать квартиру в Грузии: через агента, самостоятельно или на аукционе",
+                "slug": "kak-prodat-kvartiru-gruziya",
+                "target_intents": ["перепродажа квартиры в Грузии", "как продать квартиру в Тбилиси", "продать через агента vs самостоятельно"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "retention",
+                "cross_links": ["P04-C01-A02", "P04-C03-A01"]
+              },
+              {
+                "id": "P04-C01-A02",
+                "title": "Срочная продажа недвижимости: сколько теряете и как минимизировать потери",
+                "slug": "srochnaya-prodazha-nedvizhimosti-gruziya",
+                "target_intents": ["срочно продать квартиру Грузия", "сколько теряешь при срочной продаже", "какой дисконт при срочной продаже"],
+                "intent_types": ["direct", "implied", "clarifying"],
+                "funnel_stage": "retention",
+                "cross_links": ["P04-C01-A01", "P04-C01-A03"]
+              },
+              {
+                "id": "P04-C01-A03",
+                "title": "Продажа квартиры с арендатором: плюсы и минусы для инвестора",
+                "slug": "prodazha-kvartiry-s-arendatorom",
+                "target_intents": ["продать квартиру с арендатором Грузия", "влияет ли арендатор на цену", "проще ли продать с арендатором"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "retention",
+                "cross_links": ["P04-C01-A01", "P03-C01-A01"]
+              },
+              {
+                "id": "P04-C01-A04",
+                "title": "Продажа до сдачи дома: переуступка прав в Грузии",
+                "slug": "pereustupka-prav-novostroyka-gruziya",
+                "target_intents": ["продажа квартиры до сдачи дома Грузия", "переуступка прав новостройка", "выгодно ли продавать до сдачи"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C04-A03", "P04-C03-A02"]
+              }
+            ]
+          },
+
+          {
+            "id": "P04-C02",
+            "cluster": "Передача недвижимости: дарение, наследование и трасты",
+            "slug": "peredacha-nedvizhimosti-darenie-nasledovanie",
+            "articles": [
+              {
+                "id": "P04-C02-A01",
+                "title": "Дарение недвижимости в Грузии: налоги, документы и подводные камни",
+                "slug": "darenie-nedvizhimosti-gruziya",
+                "target_intents": ["дарение недвижимости Грузия", "налог на дарение недвижимости Грузия", "можно ли подарить нерезиденту"],
+                "intent_types": ["direct", "related", "clarifying"],
+                "funnel_stage": "retention",
+                "cross_links": ["P04-C02-A02", "P04-C03-A01"]
+              },
+              {
+                "id": "P04-C02-A02",
+                "title": "Наследование недвижимости в Грузии: завещание, наследники и международные нюансы",
+                "slug": "nasledovanie-nedvizhimosti-gruziya",
+                "target_intents": ["наследование недвижимости в Грузии", "нужно ли грузинское завещание", "признаёт ли Грузия иностранные завещания"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "retention",
+                "cross_links": ["P04-C02-A01", "P01-C04-A04"]
+              },
+              {
+                "id": "P04-C02-A03",
+                "title": "Трасты и продажа доли: нестандартные способы передачи недвижимости",
+                "slug": "trasty-prodazha-doli-gruziya",
+                "target_intents": ["траст на недвижимость Грузия", "продать долю в квартире Грузия", "существуют ли трасты в Грузии"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "retention",
+                "cross_links": ["P05-C01-A01", "P04-C02-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P04-C03",
+            "cluster": "Налоги при продаже недвижимости",
+            "slug": "nalogi-pri-prodazhe-nedvizhimosti",
+            "articles": [
+              {
+                "id": "P04-C03-A01",
+                "title": "Налог на прирост капитала в Грузии: ставки, расчёт и освобождение после 2 лет",
+                "slug": "nalog-prirost-kapitala-gruziya",
+                "target_intents": ["налог на прирост капитала Грузия недвижимость", "освобождение от налога недвижимость Грузия 2 года", "какой процент налога"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "retention",
+                "cross_links": ["P05-C03-A01", "P04-C03-A02"]
+              },
+              {
+                "id": "P04-C03-A02",
+                "title": "Как структурировать сделку продажи для минимизации налогов",
+                "slug": "strukturirovanie-sdelki-prodazhi-nalogi",
+                "target_intents": ["структурирование продажи недвижимости Грузия", "продажа через компанию Грузия", "продажа как физлицо vs как компания"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "retention",
+                "cross_links": ["P05-C01-A01", "P04-C03-A01"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P05",
+        "pillar": "Налоговая оптимизация и структура владения",
+        "slug": "nalogovaya-optimizaciya-struktura-vladeniya",
+        "intent_type": "direct",
+        "search_volume_proxy": "medium",
+        "description": "Формы владения, налоговые режимы и стратегии оптимизации",
+        "clusters": [
+
+          {
+            "id": "P05-C01",
+            "cluster": "Формы владения недвижимостью: физлицо, ИП или ООО",
+            "slug": "formy-vladeniya-nedvizhimostyu",
+            "articles": [
+              {
+                "id": "P05-C01-A01",
+                "title": "Физлицо, ИП или ООО: как лучше оформить недвижимость в Грузии",
+                "slug": "fizlico-ip-ooo-nedvizhimost-gruziya",
+                "target_intents": ["физлицо vs ООО для владения", "ИП для аренды Грузия", "ООО для недвижимости Грузия"],
+                "intent_types": ["comparative", "direct"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P05-C01-A02", "P05-C02-A01"]
+              },
+              {
+                "id": "P05-C01-A02",
+                "title": "Малый бизнес 1% в Грузии: как платить минимум налогов с аренды",
+                "slug": "malyy-biznes-1-procent-gruziya",
+                "target_intents": ["малый бизнес 1% налог Грузия", "ставка 1% аренда Грузия", "какой лимит оборота для 1%"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P05-C01-A01", "P05-C02-A02"]
+              },
+              {
+                "id": "P05-C01-A03",
+                "title": "Покупка через иностранную компанию: когда это имеет смысл",
+                "slug": "pokupka-cherez-inostrannuyu-kompaniyu",
+                "target_intents": ["покупка недвижимости через иностранную компанию Грузия", "иностранная vs грузинская компания для владения", "CRS раскрытие информации"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P05-C01-A01", "P05-C02-A03"]
+              }
+            ]
+          },
+
+          {
+            "id": "P05-C02",
+            "cluster": "Налоговые режимы Грузии для инвестора",
+            "slug": "nalogovye-rezhimy-gruziya",
+            "articles": [
+              {
+                "id": "P05-C02-A01",
+                "title": "Налоговые режимы Грузии: стандартный, малый бизнес, микробизнес — полное сравнение",
+                "slug": "nalogovye-rezhimy-sravnenie",
+                "target_intents": ["стандартный налоговый режим Грузия", "режим малого бизнеса Грузия", "микробизнес Грузия налоги", "малый бизнес vs микробизнес vs стандарт"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P05-C01-A01", "P05-C02-A02"]
+              },
+              {
+                "id": "P05-C02-A02",
+                "title": "Виртуальная зона и свободная индустриальная зона: применимы ли к недвижимости",
+                "slug": "virtualnaya-zona-fiz-nedvizhimost",
+                "target_intents": ["виртуальная зона Грузия IT", "свободная индустриальная зона Грузия", "можно ли использовать для недвижимости"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P05-C02-A01", "P05-C01-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P05-C03",
+            "cluster": "Практики налоговой оптимизации",
+            "slug": "praktiki-nalogovoy-optimizacii",
+            "articles": [
+              {
+                "id": "P05-C03-A01",
+                "title": "Амортизация, вычет расходов и структурирование через ИП: как снизить налоги",
+                "slug": "amortizaciya-vychet-raskhodov-ip",
+                "target_intents": ["амортизация недвижимости Грузия", "вычет расходов аренда Грузия", "оптимизация через ИП аренда Грузия"],
+                "intent_types": ["direct"],
+                "funnel_stage": "retention",
+                "cross_links": ["P05-C01-A02", "P05-C03-A02"]
+              },
+              {
+                "id": "P05-C03-A02",
+                "title": "Дивиденды vs зарплата: как выгоднее выводить прибыль из ООО в Грузии",
+                "slug": "dividendy-vs-zarplata-gruziya",
+                "target_intents": ["дивиденды или зарплата Грузия оптимизация", "налог на дивиденды Грузия", "как выгоднее получать доход из ООО"],
+                "intent_types": ["direct", "comparative", "implied"],
+                "funnel_stage": "retention",
+                "cross_links": ["P05-C01-A01", "P05-C03-A01"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P06",
+        "pillar": "Покупка недвижимости для иностранцев: особенности по странам",
+        "slug": "pokupka-inostrancy-po-stranam",
+        "intent_type": "direct",
+        "search_volume_proxy": "high",
+        "description": "Специфика покупки для граждан разных стран: переводы, документы, ограничения",
+        "clusters": [
+
+          {
+            "id": "P06-C01",
+            "cluster": "Покупка для граждан России и СНГ",
+            "slug": "pokupka-rossiya-sng",
+            "articles": [
+              {
+                "id": "P06-C01-A01",
+                "title": "Покупка недвижимости в Грузии для россиян: ограничения, переводы, налоги",
+                "slug": "pokupka-nedvizhimosti-dlya-rossiyan",
+                "target_intents": ["купить квартиру в Грузии гражданину России", "перевод денег из России в Грузию", "есть ли ограничения для граждан РФ на покупку"],
+                "intent_types": ["direct", "related", "clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P06-C01-A02", "P06-C01-A03"]
+              },
+              {
+                "id": "P06-C01-A02",
+                "title": "Покупка недвижимости для граждан Украины: валютные ограничения и обходные пути",
+                "slug": "pokupka-dlya-grazhdan-ukrainy",
+                "target_intents": ["украинец покупка квартиры Грузия", "валютные ограничения НБУ при покупке недвижимости", "можно ли перевести $50K+ из Украины"],
+                "intent_types": ["direct", "implied", "clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P06-C01-A01", "P06-C01-A03"]
+              },
+              {
+                "id": "P06-C01-A03",
+                "title": "Покупка для граждан Беларуси и Казахстана: особенности и нюансы",
+                "slug": "pokupka-belarus-kazakhstan",
+                "target_intents": ["белорус покупка недвижимости Грузия", "казахстанец покупка квартиры в Грузии", "двойное налогообложение Казахстан-Грузия"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P06-C01-A01", "P05-C01-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P06-C02",
+            "cluster": "Покупка для граждан Европы, США и Израиля",
+            "slug": "pokupka-evropa-usa-izrail",
+            "articles": [
+              {
+                "id": "P06-C02-A01",
+                "title": "Покупка недвижимости в Грузии для граждан ЕС и США: налоги, FATCA и отчётность",
+                "slug": "pokupka-es-usa-fatca",
+                "target_intents": ["европеец покупка недвижимости Грузия", "гражданин США покупка недвижимости Грузия", "FATCA отчётность недвижимость Грузия"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P05-C01-A03", "P06-C02-A02"]
+              },
+              {
+                "id": "P06-C02-A02",
+                "title": "Покупка для граждан Израиля, Ирана и арабских стран: нюансы и возможности",
+                "slug": "pokupka-izrail-iran-arabskie-strany",
+                "target_intents": ["израильтянин покупка квартиры Грузия", "иранец покупка недвижимости Грузия", "араб покупка недвижимости Тбилиси"],
+                "intent_types": ["direct"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P06-C01-A01", "P06-C02-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P06-C03",
+            "cluster": "Инвестирование по профессии",
+            "slug": "investirovanie-po-professii",
+            "articles": [
+              {
+                "id": "P06-C03-A01",
+                "title": "Недвижимость в Грузии для IT-специалистов и фрилансеров: налоги, коворкинги и стратегия",
+                "slug": "nedvizhimost-it-frilancery-gruziya",
+                "target_intents": ["айтишник покупка квартиры Грузия", "фрилансер покупка квартиры Грузия", "налог на доход IT-специалиста в Грузии"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P05-C02-A01", "P09-C02-A06"]
+              },
+              {
+                "id": "P06-C03-A02",
+                "title": "Недвижимость для предпринимателей: совмещение бизнеса и инвестиций в Грузии",
+                "slug": "nedvizhimost-predprinimateli-gruziya",
+                "target_intents": ["предприниматель покупка недвижимости Грузия", "коммерческая недвижимость для бизнеса Тбилиси", "можно ли списывать расходы на недвижимость"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P05-C01-A01", "P05-C03-A02"]
+              },
+              {
+                "id": "P06-C03-A03",
+                "title": "Рантье в Грузии: как выстроить портфель для жизни на арендный доход",
+                "slug": "rantye-portfel-gruziya",
+                "target_intents": ["рантье портфель недвижимости Грузия", "жить на доход от аренды в Грузии", "оптимальный микс объектов для ренты"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C04-A02", "P03-C01-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P06-C04",
+            "cluster": "Дистанционная покупка и PropTech",
+            "slug": "distancionnaya-pokupka-proptech",
+            "articles": [
+              {
+                "id": "P06-C04-A01",
+                "title": "Как купить квартиру в Грузии дистанционно: доверенности, ЭЦП и онлайн-сделки",
+                "slug": "distancionnaya-pokupka-gruziya",
+                "target_intents": ["купить квартиру дистанционно Грузия", "электронная подпись недвижимость Грузия", "безопасна ли дистанционная покупка"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C01-A05", "P06-C04-A02"]
+              },
+              {
+                "id": "P06-C04-A02",
+                "title": "Виртуальные туры, 3D-планировки и онлайн-бронирование: PropTech в Грузии",
+                "slug": "virtualnye-tury-proptech-gruziya",
+                "target_intents": ["виртуальный тур квартира Грузия", "3D планировка квартиры Грузия", "онлайн-бронирование квартиры"],
+                "intent_types": ["direct"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P06-C04-A01", "P06-C01-A01"]
+              },
+              {
+                "id": "P06-C04-A03",
+                "title": "Покупка недвижимости за криптовалюту в Грузии: реальность и нюансы",
+                "slug": "pokupka-za-kriptovalyutu-gruziya",
+                "target_intents": ["купить квартиру за крипту Грузия", "застройщики принимающие крипту", "законно ли платить криптой"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P06-C04-A01", "P06-C01-A01"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P07",
+        "pillar": "Грузия vs другие страны: сравнение для инвестора",
+        "slug": "gruziya-vs-drugie-strany-sravnenie",
+        "intent_type": "comparative",
+        "search_volume_proxy": "high",
+        "description": "Сравнительный анализ Грузии с конкурирующими юрисдикциями",
+        "clusters": [
+
+          {
+            "id": "P07-C01",
+            "cluster": "Грузия vs страны СНГ",
+            "slug": "gruziya-vs-sng",
+            "articles": [
+              {
+                "id": "P07-C01-A01",
+                "title": "Грузия vs Армения для инвестиций в недвижимость: полное сравнение",
+                "slug": "gruziya-vs-armeniya-nedvizhimost",
+                "target_intents": ["Грузия vs Армения недвижимость", "Тбилиси vs Ереван инвестиции"],
+                "intent_types": ["comparative"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P07-C01-A02", "P07-C04-A01"]
+              },
+              {
+                "id": "P07-C01-A02",
+                "title": "Грузия vs Казахстан и Узбекистан: куда вложить деньги в недвижимость",
+                "slug": "gruziya-vs-kazakhstan-uzbekistan",
+                "target_intents": ["Грузия vs Казахстан для инвестиций", "Грузия vs Узбекистан недвижимость"],
+                "intent_types": ["comparative"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P07-C01-A01", "P07-C04-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P07-C02",
+            "cluster": "Грузия vs Турция и Ближний Восток",
+            "slug": "gruziya-vs-turciya-blizhniy-vostok",
+            "articles": [
+              {
+                "id": "P07-C02-A01",
+                "title": "Грузия vs Турция: недвижимость, доходность, ВНЖ и риски",
+                "slug": "gruziya-vs-turciya-nedvizhimost",
+                "target_intents": ["Грузия vs Турция недвижимость", "Батуми vs Анталья", "Грузия vs Турция для россиян"],
+                "intent_types": ["comparative"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P07-C02-A02", "P07-C04-A01"]
+              },
+              {
+                "id": "P07-C02-A02",
+                "title": "Грузия vs Дубай (ОАЭ): порог входа, доходность и образ жизни",
+                "slug": "gruziya-vs-dubay-oae",
+                "target_intents": ["Грузия vs Дубай недвижимость", "Батуми vs Дубай доходность", "Дубай дорого vs Грузия доступно"],
+                "intent_types": ["comparative", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P07-C02-A01", "P07-C04-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P07-C03",
+            "cluster": "Грузия vs Европа",
+            "slug": "gruziya-vs-evropa",
+            "articles": [
+              {
+                "id": "P07-C03-A01",
+                "title": "Грузия vs Черногория и Сербия: Балканы как альтернатива",
+                "slug": "gruziya-vs-balkany-chernogoriya-serbiya",
+                "target_intents": ["Грузия vs Черногория недвижимость", "Грузия vs Сербия", "Батуми vs Будва"],
+                "intent_types": ["comparative"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P07-C03-A02", "P07-C04-A01"]
+              },
+              {
+                "id": "P07-C03-A02",
+                "title": "Грузия vs Болгария, Албания и Северный Кипр: бюджетная Европа",
+                "slug": "gruziya-vs-bolgariya-albaniya-kipr",
+                "target_intents": ["Грузия vs Болгария недвижимость", "Грузия vs Албания", "Грузия vs Северный Кипр"],
+                "intent_types": ["comparative"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P07-C03-A01", "P07-C04-A01"]
+              },
+              {
+                "id": "P07-C03-A03",
+                "title": "Golden Visa Европы vs ВНЖ Грузии: что выгоднее и проще",
+                "slug": "golden-visa-vs-vnzh-gruziya",
+                "target_intents": ["golden visa Португалия vs ВНЖ Грузия", "golden visa Греция vs ВНЖ Грузия", "где проще получить ВНЖ"],
+                "intent_types": ["comparative"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P01-C04-A07", "P07-C04-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P07-C04",
+            "cluster": "Сводные таблицы сравнения",
+            "slug": "svodnye-tablicy-sravneniya",
+            "articles": [
+              {
+                "id": "P07-C04-A01",
+                "title": "Сравнительная таблица: 15 стран для инвестиций в недвижимость по 8 критериям",
+                "slug": "sravnitelnaya-tablica-strany-investicii",
+                "target_intents": ["порог входа", "налоги", "ВНЖ/гражданство", "доходность", "риски", "качество жизни", "язык", "инфраструктура"],
+                "intent_types": ["comparative"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P07-C01-A01", "P07-C02-A01", "P07-C03-A01"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P08",
+        "pillar": "Ремонт, обустройство и меблировка квартиры в Грузии",
+        "slug": "remont-obustrojstvo-meblirovka",
+        "intent_type": "related",
+        "search_volume_proxy": "medium",
+        "description": "Постпокупочные работы: ремонт, материалы, меблировка",
+        "clusters": [
+
+          {
+            "id": "P08-C01",
+            "cluster": "Типы ремонта и стоимость",
+            "slug": "tipy-remonta-stoimost",
+            "articles": [
+              {
+                "id": "P08-C01-A01",
+                "title": "Черновая, косметическая, капитальная отделка: виды ремонта и цены в Грузии",
+                "slug": "vidy-remonta-ceny-gruziya",
+                "target_intents": ["черновая отделка квартира Грузия", "стоимость ремонта с нуля Тбилиси", "черновая vs чистовая отделка стоимость"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "retention",
+                "cross_links": ["P08-C01-A02", "P08-C02-A01"]
+              },
+              {
+                "id": "P08-C01-A02",
+                "title": "Дизайн-проект для арендной квартиры: стоит ли вкладываться и сколько стоит",
+                "slug": "dizayn-proekt-arendnaya-kvartira",
+                "target_intents": ["дизайн-проект квартиры Тбилиси", "стоит ли тратиться на дизайнера", "дизайн для Airbnb квартиры"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "retention",
+                "cross_links": ["P08-C01-A01", "P03-C01-A04"]
+              }
+            ]
+          },
+
+          {
+            "id": "P08-C02",
+            "cluster": "Исполнители и материалы",
+            "slug": "ispolniteli-materialy",
+            "articles": [
+              {
+                "id": "P08-C02-A01",
+                "title": "Бригада, подрядчик или прораб: кого нанять для ремонта в Грузии",
+                "slug": "brigada-podryadchik-prorab-gruziya",
+                "target_intents": ["бригада для ремонта Тбилиси", "подрядчик для ремонта Грузия", "бригада vs подрядчик", "как найти надёжную бригаду"],
+                "intent_types": ["direct", "comparative", "clarifying"],
+                "funnel_stage": "retention",
+                "cross_links": ["P08-C01-A01", "P08-C02-A02"]
+              },
+              {
+                "id": "P08-C02-A02",
+                "title": "Стройматериалы в Грузии: местные, турецкие, китайские или европейские?",
+                "slug": "stroymaterialy-gruziya-sravnenie",
+                "target_intents": ["строительные материалы Грузия", "турецкие vs европейские vs китайские", "местные vs импортные материалы качество"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "retention",
+                "cross_links": ["P08-C02-A01", "P08-C03-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P08-C03",
+            "cluster": "Меблировка и обустройство",
+            "slug": "meblirovka-obustrojstvo",
+            "articles": [
+              {
+                "id": "P08-C03-A01",
+                "title": "Где купить мебель в Грузии: магазины, аналоги IKEA, на заказ и б/у",
+                "slug": "gde-kupit-mebel-gruziya",
+                "target_intents": ["мебельные магазины Тбилиси", "аналог IKEA Грузия", "мебель на заказ Тбилиси", "б/у мебель Тбилиси"],
+                "intent_types": ["direct"],
+                "funnel_stage": "retention",
+                "cross_links": ["P08-C02-A02", "P08-C01-A02"]
+              },
+              {
+                "id": "P08-C03-A02",
+                "title": "Smart home для арендной квартиры: умные замки, автоматизация и ROI",
+                "slug": "smart-home-arendnaya-kvartira",
+                "target_intents": ["умный дом Грузия", "умный замок для аренды Грузия", "увеличивает ли smart home доходность"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "retention",
+                "cross_links": ["P03-C02-A02", "P08-C03-A01"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P09",
+        "pillar": "Жизнь в Грузии: стоимость, инфраструктура и качество жизни",
+        "slug": "zhizn-gruziya-stoimost-infrastruktura",
+        "intent_type": "related",
+        "search_volume_proxy": "high",
+        "description": "Lifestyle-контент для поддержки решения о покупке и релокации",
+        "clusters": [
+
+          {
+            "id": "P09-C01",
+            "cluster": "Стоимость жизни в Грузии",
+            "slug": "stoimost-zhizni-gruziya",
+            "articles": [
+              {
+                "id": "P09-C01-A01",
+                "title": "Стоимость жизни в Грузии: продукты, рестораны, транспорт и медицина",
+                "slug": "stoimost-zhizni-gruziya-polnyy-razbor",
+                "target_intents": ["стоимость продуктов Грузия", "цены в ресторанах Тбилиси", "транспорт Тбилиси стоимость", "стоимость медицины Грузия"],
+                "intent_types": ["direct"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P09-C01-A02", "P01-C04-A05"]
+              },
+              {
+                "id": "P09-C01-A02",
+                "title": "Сколько стоит жизнь экспата: бюджет на месяц в Тбилиси и Батуми",
+                "slug": "byudzhet-expata-tbilisi-batumi",
+                "target_intents": ["какой минимальный доход нужен пенсионеру", "хватит ли бюджета на еду", "дёшево ли есть в ресторанах"],
+                "intent_types": ["implied", "clarifying"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P09-C01-A01", "P01-C04-A06"]
+              }
+            ]
+          },
+
+          {
+            "id": "P09-C02",
+            "cluster": "Инфраструктура для экспатов",
+            "slug": "infrastruktura-dlya-ekspatov",
+            "articles": [
+              {
+                "id": "P09-C02-A01",
+                "title": "Международные школы и детские сады в Тбилиси: обзор и цены",
+                "slug": "shkoly-detskie-sady-tbilisi",
+                "target_intents": ["школы для детей экспатов Тбилиси", "детские сады Тбилиси для экспатов", "стоимость международной школы"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P09-C02-A02", "P01-C04-A04"]
+              },
+              {
+                "id": "P09-C02-A02",
+                "title": "Медицина в Грузии для иностранцев: клиники, страховка и русскоязычные врачи",
+                "slug": "medicina-gruziya-dlya-inostrancev",
+                "target_intents": ["клиники Тбилиси для иностранцев", "медицинская страховка Грузия", "есть ли русскоязычные врачи"],
+                "intent_types": ["direct", "clarifying"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P09-C01-A01", "P01-C04-A05"]
+              },
+              {
+                "id": "P09-C02-A03",
+                "title": "Шопинг и развлечения в Грузии: ТЦ, фитнес, ночная жизнь",
+                "slug": "shopping-razvlecheniya-gruziya",
+                "target_intents": ["торговые центры Тбилиси", "фитнес-клубы Тбилиси", "развлечения Тбилиси стоимость"],
+                "intent_types": ["direct"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P09-C01-A01", "P09-C02-A04"]
+              },
+              {
+                "id": "P09-C02-A04",
+                "title": "Коворкинги Тбилиси и Батуми: обзор для удалёнщиков",
+                "slug": "kovorkingi-tbilisi-batumi",
+                "target_intents": ["коворкинги Тбилиси", "коворкинг Батуми цены", "удобно ли работать удалённо из Тбилиси"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P06-C03-A01", "P09-C02-A03"]
+              }
+            ]
+          },
+
+          {
+            "id": "P09-C03",
+            "cluster": "Климат и локации",
+            "slug": "klimat-lokacii-gruziya",
+            "articles": [
+              {
+                "id": "P09-C03-A01",
+                "title": "Климат Грузии по регионам: Батуми, Тбилиси, Гудаури — где жить и инвестировать",
+                "slug": "klimat-gruziya-po-regionam",
+                "target_intents": ["климат Батуми", "климат Тбилиси", "климат Гудаури", "лучшее время для переезда в Грузию"],
+                "intent_types": ["direct"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P10-C02-A01", "P01-C04-A06"]
+              }
+            ]
+          },
+
+          {
+            "id": "P09-C04",
+            "cluster": "Сообщество и безопасность",
+            "slug": "soobshchestvo-bezopasnost",
+            "articles": [
+              {
+                "id": "P09-C04-A01",
+                "title": "Русскоязычное сообщество и экспат-жизнь в Грузии: нетворкинг и адаптация",
+                "slug": "russkoyazychnoe-soobshchestvo-gruziya",
+                "target_intents": ["русскоязычное сообщество Тбилиси", "экспаты Тбилиси", "бизнес-клубы Тбилиси", "легко ли завести друзей"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P09-C04-A02", "P01-C04-A06"]
+              },
+              {
+                "id": "P09-C04-A02",
+                "title": "Безопасность в Грузии: преступность, полиция и уровень коррупции",
+                "slug": "bezopasnost-gruziya",
+                "target_intents": ["преступность Грузия", "безопасность Тбилиси Батуми", "уровень коррупции Грузия", "безопасно ли для семьи"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P09-C04-A01", "P07-C04-A01"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P10",
+        "pillar": "Тайминг и рыночная аналитика: когда покупать и продавать",
+        "slug": "tayming-rynochnaya-analitika",
+        "intent_type": "related",
+        "search_volume_proxy": "medium",
+        "description": "Сезонность, рыночные циклы и аналитика для тайминга инвестиций",
+        "clusters": [
+
+          {
+            "id": "P10-C01",
+            "cluster": "Когда покупать: сезонность и тактика",
+            "slug": "kogda-pokupat-sezonnost",
+            "articles": [
+              {
+                "id": "P10-C01-A01",
+                "title": "Лучшее время для покупки недвижимости в Грузии: сезонные скидки и тактика",
+                "slug": "luchshee-vremya-pokupki-gruziya",
+                "target_intents": ["покупка квартиры зимой Грузия скидки", "лучшее время для покупки", "зимние скидки застройщиков"],
+                "intent_types": ["direct", "related"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P10-C01-A02", "P10-C03-A01"]
+              },
+              {
+                "id": "P10-C01-A02",
+                "title": "Покупка на котловане vs перед сдачей vs после сдачи: когда выгоднее",
+                "slug": "kotlovan-vs-sdacha-kogda-vygodnee",
+                "target_intents": ["перед сдачей vs на котловане цена", "покупка после сдачи ЖК", "рост цен на этапе строительства"],
+                "intent_types": ["comparative"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P10-C01-A01", "P04-C01-A04"]
+              }
+            ]
+          },
+
+          {
+            "id": "P10-C02",
+            "cluster": "Сезонность аренды по локациям",
+            "slug": "sezonnost-arendy-lokacii",
+            "articles": [
+              {
+                "id": "P10-C02-A01",
+                "title": "Сезонность аренды: Батуми, Тбилиси и Гудаури — загрузка по месяцам",
+                "slug": "sezonnost-arendy-batumi-tbilisi-gudauri",
+                "target_intents": ["туристический сезон Грузия аренда", "мёртвый сезон аренда Грузия", "лето в Батуми", "зима в Гудаури"],
+                "intent_types": ["direct"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P03-C04-A02", "P10-C02-A02"]
+              },
+              {
+                "id": "P10-C02-A02",
+                "title": "Мёртвый сезон: как не потерять деньги на простое квартиры",
+                "slug": "mertvyy-sezon-kak-ne-poteryat",
+                "target_intents": ["простой квартиры зимой", "как минимизировать простой", "долгосрочная аренда на зиму", "как покрыть расходы зимой"],
+                "intent_types": ["related", "implied"],
+                "funnel_stage": "retention",
+                "cross_links": ["P10-C02-A01", "P03-C04-A03"]
+              }
+            ]
+          },
+
+          {
+            "id": "P10-C03",
+            "cluster": "Рыночные циклы и прогнозы",
+            "slug": "rynochnye-cikly-prognozy",
+            "articles": [
+              {
+                "id": "P10-C03-A01",
+                "title": "Рынок недвижимости Грузии: рост, стагнация, коррекция — где мы сейчас",
+                "slug": "rynok-nedvizhimosti-cikly-gruziya",
+                "target_intents": ["рост рынка недвижимости Грузия", "стагнация рынка", "коррекция цен", "не поздно ли входить на растущем рынке"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P10-C03-A02", "P01-C04-A01"]
+              },
+              {
+                "id": "P10-C03-A02",
+                "title": "Аналитика цен и прогноз рынка: где брать достоверные данные",
+                "slug": "analitika-cen-prognoz-rynka",
+                "target_intents": ["аналитика цен недвижимость Грузия", "динамика цен Тбилиси", "где брать достоверную аналитику", "растут или падают цены"],
+                "intent_types": ["direct", "clarifying", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P10-C03-A01", "P06-C04-A02"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P11",
+        "pillar": "Защита инвестиции: страхование, споры и юридическая безопасность",
+        "slug": "zashchita-investicii-strakhovanie-spory",
+        "intent_type": "related",
+        "search_volume_proxy": "medium",
+        "description": "Страхование имущества, разрешение споров и юридическая защита",
+        "clusters": [
+
+          {
+            "id": "P11-C01",
+            "cluster": "Страхование недвижимости в Грузии",
+            "slug": "strakhovanie-nedvizhimosti-gruziya",
+            "articles": [
+              {
+                "id": "P11-C01-A01",
+                "title": "Страхование недвижимости в Грузии: виды полисов, страховщики и цены",
+                "slug": "strakhovanie-nedvizhimosti-vidy-ceny",
+                "target_intents": ["страхование квартиры Грузия", "страховка от землетрясения Грузия", "страхование ответственности арендодателя"],
+                "intent_types": ["direct"],
+                "funnel_stage": "retention",
+                "cross_links": ["P11-C01-A02", "P11-C02-A01"]
+              },
+              {
+                "id": "P11-C01-A02",
+                "title": "Aldagi, GPI, IRAO и TBC Insurance: сравнение страховщиков Грузии",
+                "slug": "sravnenie-strakhovshchikov-gruziya",
+                "target_intents": ["Aldagi страхование недвижимости", "GPI Holding страхование", "Aldagi vs GPI vs IRAO", "TBC Insurance страхование"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "retention",
+                "cross_links": ["P11-C01-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P11-C02",
+            "cluster": "Споры и разрешение конфликтов",
+            "slug": "spory-razreshenie-konfliktov",
+            "articles": [
+              {
+                "id": "P11-C02-A01",
+                "title": "Споры с застройщиком, арендатором и УК: права инвестора в Грузии",
+                "slug": "spory-zastroyshchik-arendator-uk",
+                "target_intents": ["спор с застройщиком Грузия", "спор с арендатором Грузия", "спор с управляющей компанией", "как выселить неплательщика"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "retention",
+                "cross_links": ["P11-C02-A02", "P11-C02-A03"]
+              },
+              {
+                "id": "P11-C02-A02",
+                "title": "Переговоры, медиация, суд или арбитраж: как решать конфликты в Грузии",
+                "slug": "peregovory-mediaciya-sud-arbitrazh",
+                "target_intents": ["переговоры при споре недвижимость", "медиация споры недвижимость", "суд по недвижимости Грузия", "арбитраж недвижимость"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "retention",
+                "cross_links": ["P11-C02-A01", "P11-C02-A03"]
+              },
+              {
+                "id": "P11-C02-A03",
+                "title": "Юридическая безопасность сделки: проверка титула и имущественные споры",
+                "slug": "yuridicheskaya-bezopasnost-sdelki",
+                "target_intents": ["имущественный спор недвижимость Грузия", "страхование титула", "может ли кто-то оспорить право собственности", "как проверить чистоту сделки"],
+                "intent_types": ["direct", "implied", "clarifying"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C01-A04", "P11-C01-A01"]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "P12",
+        "pillar": "Источники информации и каналы поиска недвижимости",
+        "slug": "istochniki-informacii-kanaly-poiska",
+        "intent_type": "related",
+        "search_volume_proxy": "medium",
+        "description": "Где искать объекты, информацию и экспертов",
+        "clusters": [
+
+          {
+            "id": "P12-C01",
+            "cluster": "Онлайн-площадки для поиска недвижимости",
+            "slug": "onlayn-ploshchadki-poisk",
+            "articles": [
+              {
+                "id": "P12-C01-A01",
+                "title": "SS.ge, MyHome.ge, Home.ge, Place.ge: какой сайт лучше для поиска недвижимости",
+                "slug": "sayty-poiska-nedvizhimosti-gruziya",
+                "target_intents": ["SS.ge поиск недвижимости", "MyHome.ge поиск квартиры", "SS.ge vs MyHome.ge", "какой сайт лучше для поиска"],
+                "intent_types": ["direct", "comparative"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P03-C03-A02", "P12-C02-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P12-C02",
+            "cluster": "Соцсети, сообщества и офлайн-источники",
+            "slug": "socseti-soobshchestva-oflayn",
+            "articles": [
+              {
+                "id": "P12-C02-A01",
+                "title": "Telegram, Facebook и YouTube: лучшие каналы про недвижимость Грузии",
+                "slug": "telegram-facebook-youtube-nedvizhimost",
+                "target_intents": ["Telegram каналы недвижимость Грузия", "Facebook группы недвижимость", "YouTube каналы недвижимость Грузия", "объективны ли блогеры"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "awareness",
+                "cross_links": ["P12-C01-A01", "P12-C03-A01"]
+              },
+              {
+                "id": "P12-C02-A02",
+                "title": "Выставки, шоурумы и сарафанное радио: офлайн-каналы поиска",
+                "slug": "vystavki-showrumy-oflayn-kanaly",
+                "target_intents": ["выставки недвижимости Грузия", "шоурумы застройщиков Тбилиси", "сарафанное радио", "давят ли на покупку"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P12-C02-A01", "P02-C03-A01"]
+              }
+            ]
+          },
+
+          {
+            "id": "P12-C03",
+            "cluster": "Эксперты: блогеры, консультанты и финсоветники",
+            "slug": "eksperty-blogery-konsultanty",
+            "articles": [
+              {
+                "id": "P12-C03-A01",
+                "title": "Консультант, юрист или финсоветник: кого нанять при покупке недвижимости в Грузии",
+                "slug": "konsultant-yurist-finansovetnik-gruziya",
+                "target_intents": ["консультант по недвижимости Грузия", "юрист по недвижимости Грузия", "финансовый советник недвижимость", "стоит ли платить за консультацию"],
+                "intent_types": ["direct", "implied"],
+                "funnel_stage": "consideration",
+                "cross_links": ["P01-C01-A04", "P12-C02-A01"]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+
+    "cross_pillar_links": {
+      "description": "Ключевые горизонтальные связи между пиларами для усиления семантического кокона",
+      "primary_hub_connections": [
+        {"from": "P01", "to": "P02", "context": "Выбор объекта после принятия решения об инвестировании"},
+        {"from": "P01", "to": "P07", "context": "Сравнение Грузии с альтернативами на этапе выбора страны"},
+        {"from": "P02", "to": "P03", "context": "Управление купленным объектом"},
+        {"from": "P03", "to": "P10", "context": "Сезонность влияет на стратегию управления"},
+        {"from": "P01", "to": "P05", "context": "Налоговая оптимизация как часть стратегии"},
+        {"from": "P05", "to": "P04", "context": "Налоги при выходе из инвестиции"},
+        {"from": "P01", "to": "P06", "context": "Специфика покупки по национальности"},
+        {"from": "P02", "to": "P08", "context": "Ремонт после покупки у застройщика"},
+        {"from": "P01", "to": "P09", "context": "Качество жизни поддерживает решение о покупке"},
+        {"from": "P11", "to": "P02", "context": "Защита от рисков с застройщиками"},
+        {"from": "P12", "to": "P01", "context": "Источники информации для начала пути"}
+      ]
+    },
+
+    "content_statistics": {
+      "total_pillars": 12,
+      "total_clusters": 40,
+      "total_articles": 85,
+      "funnel_distribution": {
+        "awareness": 22,
+        "consideration": 40,
+        "decision": 3,
+        "retention": 20
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "voice": "ru-RU-SvetlanaNeural",
+  "rate": "0%",
+  "gap": 0.3,
+  "total": 6.5,
+  "scenes": [
+    {
+      "id": "test",
+      "dur": 6.5,
+      "start": 0,
+      "end": 6.5
+    }
+  ]
+}

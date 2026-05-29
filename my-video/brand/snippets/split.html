@@ -1,0 +1,67 @@
+<!-- АРХЕТИП: split — горизонтальный сплит-сравнение (верх=A золото / низ=B бирюза), VS-ромб по центру.
+     Под Тбилиси/Батуми, новостройка/вторичка, банки, Airbnb/долгосрок. Вариант 3-way — три полосы.
+     Можно вкладывать data-каунтеры в панели (комбинированный формат «Split + анимация данных»). -->
+
+<!-- ---------- CSS ---------- -->
+<style>
+  .sp-wrap { position:absolute; inset:0; display:flex; flex-direction:column; }
+  .sp-panel { position:relative; flex:1; padding:0 90px; display:flex; flex-direction:column;
+              justify-content:center; gap:22px; overflow:hidden; }
+  .sp-a { padding-top:var(--safe-top); border-bottom:2px solid rgba(255,255,255,.06); }
+  .sp-b { padding-bottom:var(--safe-bottom); }
+  .sp-a::before, .sp-b::before { content:""; position:absolute; inset:0; pointer-events:none; }
+  .sp-a::before { background:radial-gradient(60% 60% at 70% 30%, var(--glow-gold), transparent 70%); }
+  .sp-b::before { background:radial-gradient(60% 60% at 30% 70%, var(--glow-cool), transparent 70%); }
+  .sp-chip { align-self:flex-start; font-size:34px; font-weight:800; letter-spacing:2px; padding:14px 30px;
+             border-radius:999px; position:relative; z-index:2; }
+  .sp-chip.a { background:rgba(230,169,60,.14); border:2px solid var(--gold); color:var(--gold-bright); }
+  .sp-chip.b { background:rgba(58,134,168,.16); border:2px solid var(--sec); color:#9fd0e6; }
+  .sp-row { display:flex; align-items:center; gap:24px; font-size:40px; font-weight:500;
+            color:var(--tx-body); line-height:1.15; max-width:780px; position:relative; z-index:2; }
+  .sp-row .mk { flex:none; width:16px; height:16px; border-radius:50%; }
+  .sp-a .mk { background:var(--gold); } .sp-b .mk { background:var(--sec); }
+  .sp-stat { font-family:"Playfair Display",serif; font-weight:900; font-size:96px; line-height:1;
+             position:relative; z-index:2; }
+  .sp-a .sp-stat { color:var(--gold-bright); } .sp-b .sp-stat { color:#9fd0e6; }
+  /* VS-ромб по центру стыка */
+  .sp-vs { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(45deg);
+           width:120px; height:120px; background:var(--bg-scene); border:4px solid var(--gold);
+           z-index:5; display:flex; align-items:center; justify-content:center; }
+  .sp-vs span { transform:rotate(-45deg); font-weight:900; font-size:44px; color:var(--gold-bright);
+                font-family:"Playfair Display",serif; }
+</style>
+
+<!-- ---------- HTML ---------- -->
+<div id="sp" data-layout-allow-overflow class="scene">
+  <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+  <div class="sp-wrap">
+    <div class="sp-panel sp-a" id="sp-a">
+      <div class="sp-chip a" id="sp-a-chip">Тбилиси</div>
+      <div class="sp-row" id="sp-a-r1"><span class="mk"></span>Аренда круглый год</div>
+      <div class="sp-stat" id="sp-a-stat">+6%/год</div>
+    </div>
+    <div class="sp-panel sp-b" id="sp-b">
+      <div class="sp-chip b" id="sp-b-chip">Батуми</div>
+      <div class="sp-row" id="sp-b-r1"><span class="mk"></span>Сезон и рост цен</div>
+      <div class="sp-stat" id="sp-b-stat">+11%/год</div>
+    </div>
+  </div>
+  <div data-layout-ignore class="sp-vs" id="sp-vs"><span>VS</span></div>
+</div>
+
+<!-- ---------- Хореография ---------- -->
+<script type="text/note">
+  pushV("#prev", "#sp", 0.0);
+  // панели въезжают навстречу
+  show("#sp-a", 0.3, { y:-200, opacity:0 }, 0.6, "power3.out");
+  show("#sp-b", 0.3, { y: 200, opacity:0 }, 0.6, "power3.out");
+  show("#sp-vs",0.7, { scale:0, opacity:0 }, 0.5, "back.out(1.6)");
+  show("#sp-a-chip", 0.9, { x:-40, opacity:0 }, 0.45, "back.out(1.2)");
+  show("#sp-b-chip", 0.9, { x:-40, opacity:0 }, 0.45, "back.out(1.2)");
+  show("#sp-a-r1", 1.1, { x:-40, opacity:0 }, 0.45, "power2.out");
+  show("#sp-b-r1", 1.1, { x:-40, opacity:0 }, 0.45, "power2.out");
+  // числа можно анимировать каунтером: countTo("#sp-a-stat", 1.3, 0, 6, 1.0, fmtPct)
+  show("#sp-a-stat", 1.4, { scale:0.8, opacity:0 }, 0.5, "back.out(1.6)");
+  show("#sp-b-stat", 1.4, { scale:0.8, opacity:0 }, 0.5, "back.out(1.6)");
+  // 3-WAY: сделай три .sp-panel (flex:1 каждая), убери VS-ромб, чипы a/b/нейтральный.
+</script>

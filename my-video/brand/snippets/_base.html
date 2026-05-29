@@ -1,0 +1,97 @@
+<!--
+  IZI brand — общий каркас сцены. Это НЕ самостоятельная композиция, а набор кусков для копирования.
+  Содержит: (1) брендовый <style> с токенами, (2) разметку хрома (лого IZI + хэндл),
+  (3) glow-декор, (4) dev-направляющие safe-zone (видны только в превью, не мешают рендеру).
+
+  Сборка index.html:
+    <head> ... <script gsap> ... <style> + [БРЕНД-CSS ниже] + [CSS архетипа из snippets/<тип>.html] </style>
+    <body> <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="N">
+              [сцены архетипа] + [ХРОМ IZI на каждой сцене]
+           </div>
+           <script> [_motion.js] + [хореография архетипа] </script>
+-->
+
+<!-- ============================ (1) БРЕНД-CSS ============================ -->
+<style id="izi-brand">
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #0b111b; font-family: "Montserrat", sans-serif;
+  }
+  /* --- токены как CSS-переменные --- */
+  :root {
+    --bg-page:#0b111b; --bg-scene:#0f1724;
+    --gold:#e6a93c; --gold-bright:#f4be57;
+    --pos:#4fc28a; --neg:#e5604d; --sec:#3a86a8;
+    --tx-head:#f4f1ea; --tx-sec:#cdd6e1; --tx-body:#ece8df;
+    --glow-gold:rgba(230,169,60,.22); --glow-cool:rgba(45,90,130,.28);
+    --track-empty:rgba(255,255,255,.12);
+    /* safe-zones */
+    --safe-top:220px; --safe-bottom:420px; --safe-right:120px; --side:90px;
+    --lower-bottom:440px;
+  }
+  .scene {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    overflow: hidden; background: var(--bg-scene);
+  }
+
+  /* --- glow-декор --- */
+  .glow { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; }
+  .glow-gold { width:760px; height:760px; background:var(--glow-gold); }
+  .glow-cool { width:640px; height:640px; background:var(--glow-cool); }
+
+  /* --- хром IZI (на каждой сцене) --- */
+  .izi-chrome { position:absolute; top:70px; left:90px; z-index:50; pointer-events:none;
+                display:flex; flex-direction:column; gap:4px; opacity:.9; }
+  .izi-logo  { font-family:"Playfair Display", serif; font-weight:900; font-size:48px;
+               letter-spacing:2px; color:var(--gold); line-height:1; }
+  .izi-handle{ font-family:"Montserrat", sans-serif; font-weight:600; font-size:24px;
+               color:var(--tx-sec); opacity:.75; letter-spacing:1px; }
+
+  /* --- общий контент-контейнер: позиционируем PADDING'ом, не absolute --- */
+  .content {
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    justify-content:flex-start; padding:280px 90px var(--safe-bottom);
+    gap:30px;
+  }
+
+  /* --- нижняя треть: над зоной подписи платформы --- */
+  .lower {
+    position:absolute; left:90px; bottom:var(--lower-bottom);
+    border-left:6px solid var(--gold); padding:12px 0 12px 32px;
+    font-size:40px; font-weight:700; color:var(--tx-head);
+    max-width:760px; line-height:1.15; z-index:20;
+  }
+
+  /* --- dev-направляющие safe-zone: видны в превью, не аудируются --- */
+  .safe-guide { position:absolute; pointer-events:none; z-index:99; border:2px dashed rgba(244,190,87,.35); }
+  .safe-guide.live { top:var(--safe-top); left:var(--side); right:var(--safe-right); bottom:var(--safe-bottom); }
+  /* убери блок .safe-guide перед финальным рендером, либо оставь — он помечен data-layout-ignore */
+</style>
+
+<!-- ====================== (2)+(3) ХРОМ + GLOW на сцене ====================== -->
+<!-- Вставляй этот блок ПЕРВЫМ внутри каждой .scene: -->
+<!--
+  <div data-layout-ignore class="glow glow-gold" style="top:-160px; left:-120px;"></div>
+  <div data-layout-ignore class="glow glow-cool" style="bottom:-140px; right:-120px;"></div>
+  <div data-layout-ignore class="izi-chrome">
+    <div class="izi-logo">IZI</div>
+    <div class="izi-handle">@izihome</div>
+  </div>
+  <div data-layout-ignore class="safe-guide live"></div>   ← только на время разработки
+-->
+
+<!-- ============================ (4) ЭНД-КАРТА ============================ -->
+<!-- Финальная сцена (затухание здесь разрешено — это последняя сцена): -->
+<!--
+  <div id="cta" data-layout-allow-overflow class="scene">
+    <div data-layout-ignore class="glow glow-gold" style="top:-140px; right:-140px;"></div>
+    <div data-layout-ignore class="glow glow-cool" style="bottom:-160px; left:-140px;"></div>
+    <div class="content" style="justify-content:center; align-items:flex-start;">
+      <div class="izi-logo" style="font-size:140px;" id="cta-logo">IZI</div>
+      <div class="izi-handle" style="font-size:32px;" id="cta-handle">@izihome</div>
+      <div id="cta-t1" style="font-size:84px;font-weight:800;color:var(--tx-head);max-width:880px;line-height:1.04;margin-top:24px;">Сохрани, чтобы не потерять</div>
+      <div id="cta-t2" style="font-size:40px;font-weight:700;color:var(--gold);margin-top:16px;">Листай профиль — разбираю каждый шаг</div>
+    </div>
+  </div>
+-->

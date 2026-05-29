@@ -1,0 +1,56 @@
+<!-- АРХЕТИП: process — процесс/таймлайн (1→N шагов). Эталон: «5 шагов к покупке».
+     Структура шага: прогресс-полоса · ghost-цифра · step-label · title · subtitle · буллеты · нижняя треть.
+     Переход между шагами — pushV. Использует _base.html (хром/glow) и _motion.js (show/fillBar/breathe/pushV). -->
+
+<!-- ---------- CSS (добавить к брендовому) ---------- -->
+<style>
+  .ghostnum { position:absolute; right:-70px; top:330px; font-family:"Playfair Display",serif;
+              font-weight:900; font-size:900px; line-height:1; color:var(--gold); opacity:.07; pointer-events:none; }
+  .step-label { font-size:30px; letter-spacing:7px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); }
+  .progress { display:flex; gap:14px; margin:6px 0 24px; max-width:760px; }
+  .seg { height:12px; flex:1; border-radius:6px; background:var(--track-empty); transform-origin:left center; }
+  .seg.done { background:var(--gold); }
+  .seg.cur  { background:var(--gold-bright); }
+  .title { font-size:84px; font-weight:800; color:var(--tx-head); line-height:1.04; max-width:900px; }
+  .subtitle { font-size:44px; font-weight:600; color:var(--tx-sec); max-width:880px; }
+  .bullets { display:flex; flex-direction:column; gap:34px; margin-top:26px; }
+  .bullet { display:flex; align-items:flex-start; gap:28px; font-size:40px; font-weight:500;
+            color:var(--tx-body); line-height:1.18; max-width:760px; }
+  .dot { flex:none; width:20px; height:20px; margin-top:12px; background:var(--gold); transform:rotate(45deg); border-radius:4px; }
+</style>
+
+<!-- ---------- HTML: одна сцена-шаг (повторить под каждый шаг, обновив #sN и done/cur) ---------- -->
+<div id="s1" data-layout-allow-overflow class="scene clip" data-start="3.0" data-duration="10" data-track-index="2">
+  <div data-layout-ignore class="glow glow-gold" id="s1-glow" style="top:120px; right:-180px;"></div>
+  <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+  <div data-layout-ignore class="ghostnum">1</div>
+  <div class="content">
+    <div class="step-label" id="s1-label">Шаг 1 из 5</div>
+    <div class="progress">
+      <div class="seg cur" id="s1-seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+    </div>
+    <div class="title" id="s1-title">Заголовок шага</div>
+    <div class="subtitle" id="s1-sub">Короткий подзаголовок</div>
+    <div class="bullets">
+      <div class="bullet" id="s1-b1"><span class="dot"></span>Первый тезис простым языком</div>
+      <div class="bullet" id="s1-b2"><span class="dot"></span>Второй тезис</div>
+      <div class="bullet" id="s1-b3"><span class="dot"></span>Третий тезис</div>
+    </div>
+  </div>
+  <div class="lower" id="s1-low">Запоминающаяся мысль шага</div>
+</div>
+
+<!-- ---------- Хореография шага (внутри <script> после _motion.js) ---------- -->
+<script type="text/note">
+  // вход в шаг: pushV из предыдущей сцены, затем элементы по очереди
+  pushV("#hook", "#s1", 3.0);
+  breathe("#s1-glow", 3.4, 4.5);
+  show("#s1-label", 3.5, { x:-40, opacity:0 }, 0.5, "power1.out");
+  fillBar("#s1-seg", 3.6);
+  show("#s1-title", 3.8, { y:60, opacity:0 }, 0.7, "power3.out");
+  show("#s1-sub",   4.05,{ y:40, opacity:0 }, 0.55,"power2.out");
+  show("#s1-b1", 4.35, { x:-50, opacity:0 }, 0.5, "back.out(1.2)");
+  show("#s1-b2", 4.50, { x:-50, opacity:0 }, 0.5, "back.out(1.2)");
+  show("#s1-b3", 4.65, { x:-50, opacity:0 }, 0.5, "back.out(1.2)");
+  show("#s1-low", 5.1, { x:-40, opacity:0 }, 0.55,"expo.out");
+</script>

@@ -1,0 +1,43 @@
+<!-- АРХЕТИП: kenburns — фото на всю площадь + медленный scale/пан + градиент-скрим + motion-титр цены.
+     Под «анимация из фото», эконом vs бизнес из фото. Фото = НЕ-тайминговый <img> в обёртке (анимируем обёртку).
+     Скрим снизу обеспечивает читаемость текста на любом фото. -->
+
+<!-- ---------- CSS ---------- -->
+<style>
+  .kb-photo { position:absolute; inset:0; overflow:hidden; z-index:0; }
+  .kb-photo img { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(1.08);
+                  min-width:1080px; min-height:1920px; width:auto; height:auto;
+                  object-fit:cover; transform-origin:center center; }
+  /* скрим: радиальный/линейный снизу (не full-screen линейный на тёмном — но фото перекрывает, ок) */
+  .kb-scrim { position:absolute; inset:0; z-index:1; pointer-events:none;
+              background:linear-gradient(180deg, rgba(11,17,27,0) 35%, rgba(11,17,27,.85) 100%); }
+  .kb-text { position:absolute; left:90px; right:var(--safe-right); bottom:var(--lower-bottom); z-index:10; }
+  .kb-kicker { font-size:30px; letter-spacing:7px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); }
+  .kb-title { font-size:72px; font-weight:800; color:var(--tx-head); line-height:1.05; max-width:840px; margin-top:12px; }
+  .kb-price { font-family:"Playfair Display",serif; font-weight:900; font-size:120px; color:var(--gold-bright);
+              line-height:1; margin-top:16px; font-variant-numeric:tabular-nums; }
+</style>
+
+<!-- ---------- HTML ---------- -->
+<div id="kb" data-layout-allow-overflow class="scene">
+  <div class="kb-photo"><img id="kb-img" src="photo.jpg" crossorigin="anonymous" alt="" /></div>
+  <div class="kb-scrim" data-layout-ignore></div>
+  <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+  <div class="kb-text">
+    <div class="kb-kicker" id="kb-k">Батуми · у моря</div>
+    <div class="kb-title" id="kb-t">Студия с видом на залив</div>
+    <div class="kb-price" id="kb-p">$0</div>
+  </div>
+</div>
+
+<!-- ---------- Хореография ----------
+     Медленный Ken Burns: анимируем #kb-img (scale+пан) на всю длину сцены. -->
+<script type="text/note">
+  pushV("#prev", "#kb", 0.0);
+  // ken burns: медленный наезд+пан на всю сцену (подставь длительность сцены)
+  tl.fromTo("#kb-img", { scale:1.08, x:0, y:0 }, { scale:1.22, x:-60, y:-40, duration:7.0, ease:"none" }, 0.0);
+  show("#kb-k", 0.5, { y:24, opacity:0 }, 0.5, "power2.out");
+  show("#kb-t", 0.8, { y:40, opacity:0 }, 0.6, "power3.out");
+  show("#kb-p", 1.2, { scale:0.8, opacity:0 }, 0.6, "back.out(1.5)");
+  countTo("#kb-p", 1.3, 0, 38000, 1.4, fmtMoney);   // $0 → $38,000
+</script>

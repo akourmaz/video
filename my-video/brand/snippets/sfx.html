@@ -1,0 +1,30 @@
+<!--
+  IZI brand — звуковой слой (SFX + бэкинг). Канонический способ: СТАТИЧЕСКИЕ <audio>-теги.
+
+  ⚠ ВАЖНО: динамически вставленное через JS аудио (appendChild) в рендер НЕ попадает
+  (audioCount=0). Муксятся только СТАТИЧЕСКИЕ <audio> в HTML. Поэтому объявляй теги вручную.
+
+  ФАЙЛЫ: держим ВНУТРИ папки ролика — CLI раздаёт папку ролика как корень, `../brand/sfx/` даёт 404.
+  Шаг конвейера: скопируй brand/sfx/*.wav → <reel>/sfx/ .
+
+  ОБЯЗАТЕЛЬНО на каждом теге:
+    • id            — иначе рендер делает аудио НЕМЫМ (lint: media_missing_id).
+    • data-duration — длина файла в сек, иначе линтер считает звук до конца ролика → «overlap».
+  ДОРОЖКИ (data-track-index): 0 = голос (позже) · 1 = бэкинг · 2+ = SFX.
+  ГРОМКОСТЬ: data-volume (0..1). MUTE-SAFE: смысл читается без звука; звук — полировка.
+
+  ДЛИТЕЛЬНОСТИ плейсхолдеров: ambient 8.0 · whoosh 0.45 · pop 0.11 · impact 0.5 · shimmer 0.6.
+  ТАКСОНОМИЯ (data-start = тайм-метка соответствующего твина в хореографии):
+    whoosh  → переходы pushV / wipeTo
+    pop     → буллеты / появление цифр
+    impact  → hero-заголовок / энд-карта
+    shimmer → numberSweep / частицы
+
+  Вставляй блок ПЕРВЫМ внутри <div id="root"> (как narration). Пример (тайминги — под свой таймлайн):
+-->
+
+<audio id="sfx-amb"     src="sfx/ambient.wav" data-start="0"    data-duration="8.0"  data-track-index="1" data-volume="0.3"></audio>
+<audio id="sfx-whoosh"  src="sfx/whoosh.wav"  data-start="8.34" data-duration="0.45" data-track-index="2" data-volume="1"></audio>
+<audio id="sfx-pop"     src="sfx/pop.wav"     data-start="10.2" data-duration="0.11" data-track-index="2" data-volume="1"></audio>
+<audio id="sfx-shimmer" src="sfx/shimmer.wav" data-start="17.4" data-duration="0.6"  data-track-index="2" data-volume="1"></audio>
+<audio id="sfx-impact"  src="sfx/impact.wav"  data-start="19.9" data-duration="0.5"  data-track-index="2" data-volume="1"></audio>

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@900&display=swap&subset=cyrillic,latin" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style id="izi-brand">
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: #0b111b; font-family: "Montserrat", sans-serif;
+      }
+      :root {
+        --bg-page:#0b111b; --bg-scene:#0f1724;
+        --gold:#e6a93c; --gold-bright:#f4be57;
+        --pos:#4fc28a; --neg:#e5604d; --sec:#3a86a8;
+        --tx-head:#f4f1ea; --tx-sec:#cdd6e1; --tx-body:#ece8df;
+        --glow-gold:rgba(230,169,60,.22); --glow-cool:rgba(45,90,130,.28);
+        --safe-bottom:420px; --lower-bottom:440px;
+      }
+      .scene { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; background:var(--bg-scene); }
+      .glow { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; }
+      .glow-gold { width:760px; height:760px; background:var(--glow-gold); }
+      .glow-cool { width:640px; height:640px; background:var(--glow-cool); }
+
+      /* IZI chrome */
+      .izi-chrome { position:absolute; top:70px; left:90px; z-index:60; pointer-events:none;
+                    display:flex; flex-direction:column; gap:4px; opacity:.9; }
+      .izi-logo  { font-family:"Playfair Display", serif; font-weight:900; font-size:48px;
+                   letter-spacing:2px; color:var(--gold); line-height:1; }
+      .izi-handle{ font-weight:600; font-size:24px; color:var(--tx-sec); opacity:.75; letter-spacing:1px; }
+
+      /* effect-name chip (so you can name what you see) */
+      .fx-chip { position:absolute; top:84px; right:90px; z-index:60; text-align:right; }
+      .fx-no   { font-family:"Playfair Display",serif; font-weight:900; font-size:30px; color:var(--gold); letter-spacing:2px; }
+      .fx-name { font-size:24px; font-weight:800; letter-spacing:6px; text-transform:uppercase; color:var(--tx-sec); }
+
+      .content { position:absolute; inset:0; display:flex; flex-direction:column;
+                 justify-content:flex-start; padding:300px 90px var(--safe-bottom); gap:26px; }
+      .kicker { font-size:32px; letter-spacing:8px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); }
+      .title  { font-size:84px; font-weight:800; color:var(--tx-head); line-height:1.04; max-width:900px; }
+      .lower  { position:absolute; left:90px; bottom:var(--lower-bottom); border-left:6px solid var(--gold);
+                padding:12px 0 12px 32px; font-size:40px; font-weight:700; color:var(--tx-head); max-width:780px; line-height:1.15; z-index:30; }
+
+      /* =========================================================
+         FX 01 — CINEMATIC DEPTH (layered parallax + slow zoom)
+         ========================================================= */
+      .depth-stage { position:absolute; inset:0; overflow:hidden; z-index:0; }
+      .layer { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); will-change:transform; }
+      .sky   { width:130%; height:130%; background:
+               radial-gradient(120% 80% at 50% 18%, #20314a 0%, #131d2e 45%, #0b111b 100%); }
+      .sun   { width:680px; height:680px; top:30%; border-radius:50%;
+               background:radial-gradient(circle, rgba(244,190,87,.45) 0%, rgba(230,169,60,.10) 45%, transparent 70%); filter:blur(8px); }
+      /* skyline silhouettes via repeating building blocks */
+      .sky-far  { bottom:560px; top:auto; transform:translateX(-50%); width:130%; height:520px; opacity:.55;
+                  background:
+                    repeating-linear-gradient(90deg, #1b2740 0 70px, transparent 70px 150px) bottom/100% 60% no-repeat; }
+      .sky-mid  { bottom:480px; top:auto; transform:translateX(-50%); width:130%; height:680px; opacity:.85;
+                  background:
+                    repeating-linear-gradient(90deg, #243352 0 110px, transparent 110px 210px) bottom/100% 75% no-repeat; }
+      .sky-near { bottom:0; top:auto; transform:translateX(-50%); width:140%; height:760px;
+                  background:linear-gradient(180deg, #0e1626 0%, #0b111b 80%);
+                  -webkit-mask:repeating-linear-gradient(90deg, #000 0 150px, transparent 150px 300px) bottom/100% 70% no-repeat;
+                          mask:repeating-linear-gradient(90deg, #000 0 150px, transparent 150px 300px) bottom/100% 70% no-repeat; }
+      .win { position:absolute; width:14px; height:18px; background:rgba(244,190,87,.55); border-radius:2px; }
+      .depth-scrim { position:absolute; inset:0; z-index:5; pointer-events:none;
+                     background:linear-gradient(180deg, rgba(11,17,27,.45) 0%, transparent 30%, rgba(11,17,27,.0) 55%, rgba(11,17,27,.92) 100%); }
+      .depth-text { position:absolute; left:90px; right:90px; bottom:var(--lower-bottom); z-index:10; }
+
+      /* =========================================================
+         FX 02 — FOCUS PULL (blur -> sharp via animated CSS var)
+         ========================================================= */
+      .fp-bg { position:absolute; inset:0; z-index:0; filter:blur(calc(var(--bgb,0) * 1px));
+               background:radial-gradient(80% 50% at 30% 30%, rgba(230,169,60,.20), transparent 60%),
+                          radial-gradient(70% 50% at 80% 80%, rgba(45,90,130,.28), transparent 60%), var(--bg-scene); }
+      .fp-card { position:absolute; left:90px; right:90px; top:560px; z-index:10;
+                 background:rgba(20,30,46,.66); border:2px solid rgba(230,169,60,.45); border-radius:32px; padding:60px;
+                 filter:blur(calc(var(--cb,0) * 1px)); will-change:filter,transform; }
+      .fp-eyebrow { font-size:30px; letter-spacing:6px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); }
+      .fp-h { font-size:76px; font-weight:800; color:var(--tx-head); line-height:1.05; margin-top:16px; }
+      .fp-p { font-size:42px; font-weight:600; color:var(--tx-sec); line-height:1.2; margin-top:22px; }
+
+      /* =========================================================
+         FX 03 — FROSTED GLASS (animated backdrop-filter)
+         ========================================================= */
+      .fg-busy { position:absolute; inset:0; z-index:0; }
+      .fg-busy .glow { z-index:0; }
+      .fg-skyline { position:absolute; left:-5%; right:-5%; bottom:300px; height:620px; opacity:.7; z-index:0;
+                    background:repeating-linear-gradient(90deg, #25406b 0 90px, transparent 90px 180px) bottom/100% 80% no-repeat; }
+      .fg-glass { position:absolute; left:90px; right:90px; top:600px; z-index:10; border-radius:36px; padding:64px 58px;
+                  background:rgba(244,241,234,.06); border:1.5px solid rgba(244,241,234,.22);
+                  -webkit-backdrop-filter:blur(calc(var(--fb,0) * 1px)) saturate(120%);
+                          backdrop-filter:blur(calc(var(--fb,0) * 1px)) saturate(120%);
+                  box-shadow:0 30px 80px rgba(0,0,0,.35); }
+      .fg-tag { display:inline-block; font-size:26px; letter-spacing:4px; text-transform:uppercase; font-weight:800;
+                color:#0b111b; background:var(--gold-bright); padding:8px 20px; border-radius:999px; }
+      .fg-h { font-size:60px; font-weight:800; color:var(--tx-head); line-height:1.08; margin-top:26px;
+              max-width:760px; white-space:normal; overflow-wrap:break-word; word-break:break-word; }
+      .fg-row { display:flex; align-items:baseline; gap:18px; margin-top:24px; }
+      .fg-price { font-family:"Playfair Display",serif; font-weight:900; font-size:104px; color:var(--gold-bright); font-variant-numeric:tabular-nums; }
+      .fg-unit { font-size:38px; font-weight:700; color:var(--tx-sec); }
+
+      /* =========================================================
+         FX 04 — KINETIC TYPE (per-word mask reveal)
+         ========================================================= */
+      .kt-wrap { position:absolute; left:90px; right:90px; top:620px; z-index:10; }
+      .kt-line { font-size:96px; font-weight:800; color:var(--tx-head); line-height:1.06; letter-spacing:-1px; }
+      .kt-line .accent { color:var(--gold-bright); }
+      .kw  { display:inline-block; overflow:hidden; vertical-align:top; line-height:1.06; padding-bottom:.2em; }
+      .kwi { display:inline-block; line-height:1.06; transform:translateY(130px); will-change:transform; }
+      .kt-sub { font-size:42px; font-weight:600; color:var(--tx-sec); margin-top:30px; }
+
+      /* =========================================================
+         FX 05 — NUMBER + SPECULAR SWEEP
+         ========================================================= */
+      .ns-wrap { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:10; gap:10px; }
+      .ns-eyebrow { font-size:32px; letter-spacing:8px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); }
+      .ns-num-box { position:relative; overflow:hidden; padding:70px 40px; }
+      .ns-num { display:block; font-family:"Playfair Display",serif; font-weight:900; font-size:300px; line-height:1.0; color:var(--gold-bright);
+                font-variant-numeric:tabular-nums; }
+      .ns-sweep { position:absolute; top:0; bottom:0; width:60%; left:-70%; z-index:2; pointer-events:none;
+                  background:linear-gradient(115deg, transparent 38%, rgba(255,255,255,.85) 50%, transparent 62%);
+                  mix-blend-mode:screen; }
+      .ns-cap { font-size:46px; font-weight:700; color:var(--tx-head); margin-top:8px; }
+
+      /* =========================================================
+         FX 06 — PREMIUM WIPE -> END CARD
+         ========================================================= */
+      .wipe { position:absolute; inset:0; z-index:40; pointer-events:none; transform:translateY(100%); will-change:transform;
+              background:linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 40%, #0b111b 78%); }
+      .cta-center { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:0 90px; gap:16px; z-index:10; }
+      .cta-logo { font-family:"Playfair Display",serif; font-weight:900; font-size:150px; letter-spacing:3px; color:var(--gold); line-height:1; }
+      .cta-handle { font-weight:600; font-size:32px; color:var(--tx-sec); opacity:.8; letter-spacing:1px; }
+      .cta-t1 { font-size:80px; font-weight:800; color:var(--tx-head); max-width:900px; line-height:1.05; margin-top:24px; }
+      .cta-t1 b { color:var(--gold-bright); }
+      .cta-t2 { font-size:40px; font-weight:700; color:var(--gold); margin-top:12px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="22.5">
+
+      <!-- ============== FX 01 — CINEMATIC DEPTH ============== -->
+      <div id="s1" class="scene" style="z-index:1;">
+        <div class="depth-stage">
+          <div data-layout-allow-overflow class="layer sky" id="d-sky"></div>
+          <div data-layout-allow-overflow class="layer sun" id="d-sun"></div>
+          <div data-layout-allow-overflow class="layer sky-far"  id="d-far"></div>
+          <div data-layout-allow-overflow class="layer sky-mid"  id="d-mid"></div>
+          <div data-layout-allow-overflow class="layer sky-near" id="d-near"></div>
+          <div id="d-wins"></div>
+        </div>
+        <div class="depth-scrim" data-layout-ignore></div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">01</div><div class="fx-name">Cinematic depth</div></div>
+        <div class="depth-text">
+          <div class="kicker" id="d-k">Грузия · недвижимость</div>
+          <div class="title" id="d-t" style="margin-top:14px;">Глубина кадра, а не плоская картинка</div>
+        </div>
+      </div>
+
+      <!-- ============== FX 02 — FOCUS PULL ============== -->
+      <div id="s2" class="scene" style="z-index:2;">
+        <div class="fp-bg" id="fp-bg"></div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">02</div><div class="fx-name">Focus pull</div></div>
+        <div class="fp-card" id="fp-card">
+          <div class="fp-eyebrow" id="fp-e">Фокус на главном</div>
+          <div class="fp-h" id="fp-h">Резкость наводится на смысл</div>
+          <div class="fp-p" id="fp-p">Фон уходит в расфокус — взгляд цепляется за то, что важно.</div>
+        </div>
+      </div>
+
+      <!-- ============== FX 03 — FROSTED GLASS ============== -->
+      <div id="s3" class="scene" style="z-index:3;">
+        <div class="fg-busy">
+          <div data-layout-ignore class="glow glow-gold" id="fg-g1" style="top:300px; left:-160px;"></div>
+          <div data-layout-ignore class="glow glow-cool" id="fg-g2" style="top:760px; right:-160px;"></div>
+          <div class="fg-skyline" data-layout-ignore></div>
+        </div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">03</div><div class="fx-name">Frosted glass</div></div>
+        <div class="fg-glass" id="fg-card">
+          <span class="fg-tag" id="fg-tag">Батуми · у моря</span>
+          <div class="fg-h" id="fg-h">Стеклянная плашка<br/>с блюром фона</div>
+          <div class="fg-row">
+            <span class="fg-price" id="fg-price">$0</span>
+            <span class="fg-unit" id="fg-unit">за студию</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============== FX 04 — KINETIC TYPE ============== -->
+      <div id="s4" class="scene" style="z-index:4;">
+        <div data-layout-ignore class="glow glow-gold" id="kt-glow" style="top:-160px; right:-160px;"></div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">04</div><div class="fx-name">Kinetic type</div></div>
+        <div class="kt-wrap">
+          <div class="kt-line">
+            <span data-layout-allow-overflow class="kw"><span class="kwi">Текст</span></span>
+            <span data-layout-allow-overflow class="kw"><span class="kwi">выходит</span></span>
+            <span data-layout-allow-overflow class="kw"><span class="kwi accent">словами,</span></span>
+            <span data-layout-allow-overflow class="kw"><span class="kwi">а</span></span>
+            <span data-layout-allow-overflow class="kw"><span class="kwi">не</span></span>
+            <span data-layout-allow-overflow class="kw"><span class="kwi">«появляется».</span></span>
+          </div>
+          <div class="kt-sub" id="kt-sub">Каждое слово — отдельный вход. Ритм держит внимание.</div>
+        </div>
+      </div>
+
+      <!-- ============== FX 05 — NUMBER + SWEEP ============== -->
+      <div id="s5" class="scene" style="z-index:5;">
+        <div data-layout-ignore class="glow glow-gold" id="ns-glow" style="top:560px; left:50%; transform:translateX(-50%);"></div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">05</div><div class="fx-name">Number sweep</div></div>
+        <div class="ns-wrap">
+          <div class="ns-eyebrow" id="ns-e">Доходность аренды</div>
+          <div class="ns-num-box" data-layout-allow-overflow>
+            <span class="ns-num" id="ns-num">0%</span>
+            <div class="ns-sweep" id="ns-sweep" data-layout-ignore></div>
+          </div>
+          <div class="ns-cap" id="ns-cap">в год — и цифра «оживает» бликом</div>
+        </div>
+      </div>
+
+      <!-- ============== FX 06 — WIPE -> END CARD ============== -->
+      <div id="s6" class="scene" style="z-index:6;">
+        <div data-layout-ignore class="glow glow-gold" id="ct-glow" style="top:-140px; right:-140px;"></div>
+        <div data-layout-ignore class="glow glow-cool" style="bottom:-160px; left:-140px;"></div>
+        <div class="cta-center">
+          <div class="cta-logo" id="ct-logo">IZI</div>
+          <div class="cta-handle" id="ct-handle">@izihome</div>
+          <div class="cta-t1" id="ct-t1">Так каждый ролик станет <b>трендовым</b></div>
+          <div class="cta-t2" id="ct-t2">Выбери приёмы — соберу их в систему</div>
+        </div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">06</div><div class="fx-name">Premium wipe</div></div>
+      </div>
+
+      <!-- premium gradient wipe overlay (lives above scenes, used for the 05->06 transition) -->
+      <div class="wipe" id="wipe" data-layout-ignore></div>
+
+    </div>
+
+    <script>
+      // ===== IZI brand motion helpers (subset of brand/snippets/_motion.js) =====
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const TO = { opacity: 1, x: 0, y: 0, scale: 1 };
+
+      function show(sel, at, fromVars, dur, ease) {
+        tl.fromTo(sel, fromVars, Object.assign({}, TO, { duration: dur || 0.6, ease: ease || "power3.out" }), at);
+      }
+      function breathe(sel, at, dur) {
+        tl.fromTo(sel, { scale: 0.92, opacity: 0.22 }, { scale: 1.12, opacity: 0.5, duration: dur, ease: "sine.inOut", yoyo: true, repeat: 1 }, at);
+      }
+      function pushV(oldSel, newSel, T) {
+        tl.to(oldSel, { y: -1920, duration: 0.55, ease: "power3.inOut" }, T);
+        tl.fromTo(newSel, { y: 1920, opacity: 1 }, { y: 0, duration: 0.55, ease: "power3.inOut" }, T);
+      }
+      function countTo(sel, at, from, to, dur, fmt) {
+        const el = document.querySelector(sel);
+        const format = fmt || (v => String(Math.round(v)));
+        const obj = { v: from };
+        tl.fromTo(obj, { v: from },
+          { v: to, duration: dur || 1.4, ease: "power1.out",
+            onUpdate: () => { if (el) el.textContent = format(obj.v); } }, at);
+        if (el) el.textContent = format(from);
+      }
+      const fmtMoney = v => "$" + Math.round(v).toLocaleString("ru-RU");
+      const fmtPct   = v => Math.round(v) + "%";
+
+      // build deterministic window dots for the skyline (no Math.random)
+      (function buildWindows(){
+        const host = document.getElementById("d-wins");
+        if (!host) return;
+        const cols = 26, rows = 6, startX = 60, stepX = 38, baseY = 1300, stepY = 30;
+        let html = "";
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            // deterministic on/off pattern
+            if (((c * 7 + r * 13) % 5) === 0) continue;
+            const x = startX + c * stepX + ((r % 2) * 12);
+            const y = baseY + r * stepY;
+            const op = 0.25 + (((c + r) % 4) * 0.18);
+            html += '<span class="win" style="left:'+x+'px; top:'+y+'px; opacity:'+op.toFixed(2)+';"></span>';
+          }
+        }
+        host.innerHTML = html;
+        host.style.position = "absolute"; host.style.inset = "0"; host.style.zIndex = "1";
+        host.setAttribute("data-layout-ignore","");
+      })();
+
+      // ============== FX 01 — CINEMATIC DEPTH (0.0 – 4.6) ==============
+      // continuous slow zoom + parallax: each layer drifts a different amount = depth
+      tl.fromTo("#d-sky",  { scale:1.05, x:0,   y:0  }, { scale:1.14, x:0,   y:-20, duration:4.6, ease:"none" }, 0.0);
+      tl.fromTo("#d-sun",  { scale:1.00, y:30 },         { scale:1.10, y:0,   duration:4.6, ease:"none" }, 0.0);
+      tl.fromTo("#d-far",  { scale:1.04, x:-30 },        { scale:1.10, x:30,  duration:4.6, ease:"none" }, 0.0);
+      tl.fromTo("#d-mid",  { scale:1.06, x:40 },         { scale:1.14, x:-50, duration:4.6, ease:"none" }, 0.0);
+      tl.fromTo("#d-near", { scale:1.08, x:-60, y:10 },  { scale:1.22, x:90,  y:-10, duration:4.6, ease:"none" }, 0.0);
+      tl.fromTo("#d-wins", { scale:1.08, x:-60 },        { scale:1.22, x:90,  duration:4.6, ease:"none" }, 0.0);
+      show("#d-k", 0.6, { y:24, opacity:0 }, 0.55, "power2.out");
+      show("#d-t", 0.9, { y:50, opacity:0 }, 0.7, "power3.out");
+
+      // ============== FX 02 — FOCUS PULL (4.6 – 8.2) ==============
+      pushV("#s1", "#s2", 4.6);
+      // background defocuses while the card pulls into sharp focus
+      tl.fromTo("#fp-bg",   { "--bgb": 0 },  { "--bgb": 18, duration:1.4, ease:"power2.inOut" }, 5.2);
+      tl.fromTo("#fp-card", { "--cb": 22, scale:1.04, opacity:0 }, { "--cb": 0, scale:1, opacity:1, duration:1.2, ease:"power3.out" }, 5.3);
+      show("#fp-e", 5.9, { y:20, opacity:0 }, 0.5, "power2.out");
+      show("#fp-p", 6.4, { y:24, opacity:0 }, 0.6, "power2.out");
+
+      // ============== FX 03 — FROSTED GLASS (8.2 – 12.0) ==============
+      pushV("#s2", "#s3", 8.2);
+      breathe("#fg-g1", 8.6, 3.0);
+      breathe("#fg-g2", 9.0, 3.0);
+      // glass slides up + frost intensifies (backdrop blur 0 -> 16)
+      tl.fromTo("#fg-card", { y:90, opacity:0, "--fb":0 }, { y:0, opacity:1, "--fb":16, duration:0.9, ease:"power3.out" }, 8.7);
+      show("#fg-tag", 9.2, { x:-30, opacity:0 }, 0.5, "back.out(1.4)");
+      show("#fg-h",   9.5, { y:30, opacity:0 }, 0.6, "power3.out");
+      show("#fg-price", 10.0, { scale:0.8, opacity:0 }, 0.55, "back.out(1.6)");
+      countTo("#fg-price", 10.1, 0, 42000, 1.4, fmtMoney);
+
+      // ============== FX 04 — KINETIC TYPE (12.0 – 15.6) ==============
+      pushV("#s3", "#s4", 12.0);
+      breathe("#kt-glow", 12.4, 3.0);
+      tl.fromTo("#s4 .kwi", { y:130 }, { y:0, duration:0.6, ease:"power3.out", stagger:0.085 }, 12.5);
+      show("#kt-sub", 13.7, { y:24, opacity:0 }, 0.6, "power2.out");
+
+      // ============== FX 05 — NUMBER + SWEEP (15.6 – 19.2) ==============
+      pushV("#s4", "#s5", 15.6);
+      breathe("#ns-glow", 16.0, 3.0);
+      show("#ns-e", 16.0, { y:20, opacity:0 }, 0.5, "power2.out");
+      show("#ns-num", 16.2, { scale:0.7, opacity:0 }, 0.6, "back.out(1.5)");
+      countTo("#ns-num", 16.3, 0, 8, 1.3, fmtPct);
+      show("#ns-cap", 17.0, { y:20, opacity:0 }, 0.5, "power2.out");
+      // specular sweep crosses the number
+      tl.fromTo("#ns-sweep", { xPercent:0, x:-700 }, { x:1200, duration:1.0, ease:"power2.inOut" }, 17.4);
+
+      // ============== FX 06 — PREMIUM WIPE -> END CARD (19.0 – 22.5) ==============
+      // end card starts OFF-SCREEN below (like a pushV target), otherwise its
+      // top z-index would occlude every earlier scene from t=0.
+      tl.set("#s6", { y:1920 }, 0);
+      // gradient curtain sweeps up to cover, we swap the card in behind it, then it lifts away
+      tl.fromTo("#wipe", { y:1920 }, { y:0, duration:0.5, ease:"power3.in" }, 19.0);
+      tl.set("#s6", { y:0 }, 19.5);
+      tl.to("#wipe", { y:-1920, duration:0.65, ease:"power3.out" }, 19.55);
+      show("#ct-logo", 19.9, { scale:0.85, opacity:0 }, 0.55, "back.out(1.5)");
+      show("#ct-handle", 20.2, { y:20, opacity:0 }, 0.4, "power1.out");
+      show("#ct-t1", 20.4, { y:50, opacity:0 }, 0.6, "power3.out");
+      show("#ct-t2", 21.0, { scale:0.9, opacity:0 }, 0.5, "back.out(1.5)");
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "voice": "ru-RU-SvetlanaNeural",
+  "rate": "0%",
+  "gap": 0.6,
+  "total": 25.375,
+  "scenes": [
+    {
+      "id": "1-svetlana",
+      "dur": 8.275,
+      "start": 0,
+      "end": 8.275
+    },
+    {
+      "id": "2-dmitry",
+      "dur": 8.387,
+      "start": 8.875,
+      "end": 17.262
+    },
+    {
+      "id": "3-dariya",
+      "dur": 7.513,
+      "start": 17.862,
+      "end": 25.375
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style id="izi-brand">
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: #0a0a1c; font-family: "Montserrat", sans-serif;
+      }
+      :root {
+        /* editorial (flat map) */
+        --paper:#f4efe4; --paper-hi:#fbf7ee; --ink:#241f18; --ink-sec:#6a6052;
+        --acc:#bb7a2c; --river:#9fc6d6;
+        /* twilight (iso) */
+        --iso-bg1:#0a0e1f; --iso-bg2:#120a2e; --iso-bg3:#0a0a1c;
+        --gold:#f4be57; --gold-d:#e6a93c; --teal:#3ad0c0; --pos:#4fc28a;
+        --tx-iso:#f4f1ea; --tx-iso-sec:#cdd6e1;
+      }
+      .scene { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; }
+      .scene.paper { background: radial-gradient(100% 50% at 50% 0%, var(--paper-hi), var(--paper) 70%); }
+      .scene.iso {
+        background:
+          radial-gradient(120% 70% at 50% 22%, rgba(124,92,255,.26), transparent 60%),
+          radial-gradient(90% 60% at 80% 92%, rgba(60,200,190,.16), transparent 60%),
+          linear-gradient(180deg,var(--iso-bg1) 0%,var(--iso-bg2) 55%,var(--iso-bg3) 100%);
+      }
+
+      /* ---- chrome (IZI wordmark) ---- */
+      .izi-chrome { position:absolute; top:70px; left:90px; z-index:60; pointer-events:none;
+                    display:flex; flex-direction:column; gap:4px; opacity:.92; }
+      .izi-logo  { font-family:"Playfair Display", serif; font-weight:900; font-size:48px; letter-spacing:2px; line-height:1; }
+      .izi-handle{ font-weight:600; font-size:24px; letter-spacing:1px; opacity:.8; }
+      .paper .izi-logo { color:var(--acc); } .paper .izi-handle { color:var(--ink-sec); }
+      .iso .izi-logo { color:var(--gold); } .iso .izi-handle { color:var(--tx-iso-sec); }
+
+      /* ---- HOOK (iso) ---- */
+      .hook-head { position:absolute; top:250px; left:90px; right:90px; z-index:30; }
+      .hk-kicker { font-size:32px; letter-spacing:8px; text-transform:uppercase; font-weight:800; color:var(--gold); }
+      .vs-wrap { display:flex; flex-direction:column; gap:8px; margin-top:26px; }
+      .bignum { font-family:"Playfair Display", serif; font-weight:900; font-size:150px; line-height:.94;
+                font-variant-numeric:tabular-nums; }
+      .bignum.cheap { color:var(--teal); }
+      .bignum.rich  { color:var(--gold); }
+      .vs-row { display:flex; align-items:baseline; gap:22px; }
+      .vs-x { font-family:"Playfair Display", serif; font-weight:900; font-size:84px; color:var(--gold-d); }
+      .vs-lbl { font-size:30px; letter-spacing:5px; text-transform:uppercase; font-weight:700; color:var(--tx-iso-sec); }
+      .hk-sub { font-size:50px; font-weight:600; color:var(--tx-iso); max-width:900px; margin-top:20px; }
+      .hk-sub b { color:var(--gold); }
+      .iso-svg { position:absolute; left:0; right:0; bottom:0; width:1080px; height:900px; z-index:10; }
+      #hook .iso-svg { bottom:120px; }
+
+      /* ---- FLAT MAP ---- */
+      .map-head { position:absolute; top:228px; left:90px; right:90px; z-index:30; }
+      .mp-kicker { font-size:30px; letter-spacing:8px; text-transform:uppercase; font-weight:800; color:var(--acc); }
+      .mp-sub { font-family:"Playfair Display", serif; font-size:66px; font-weight:900; line-height:1.0; color:var(--ink); margin-top:10px; }
+      .map-svg { position:absolute; left:90px; top:470px; width:900px; height:840px; z-index:12; }
+      .r-name { font-family:"Montserrat"; font-weight:700; }
+      .pill-rect { }
+      .pill-txt { font-family:"Montserrat"; font-weight:800; }
+      .plaque {
+        position:absolute; left:90px; top:392px; z-index:40;
+        background:rgba(187,122,44,0.12); border:2px solid var(--acc);
+        border-radius:18px; padding:14px 28px; font-size:38px; font-weight:800; color:var(--acc);
+      }
+      .lower-p {
+        position:absolute; left:90px; bottom:300px; z-index:40;
+        border-left:6px solid var(--acc); padding:10px 0 10px 28px;
+        font-size:40px; font-weight:700; color:var(--ink); max-width:820px; line-height:1.14;
+      }
+      .legend { position:absolute; left:90px; right:90px; bottom:200px; z-index:40;
+        display:flex; align-items:center; gap:16px; font-size:30px; font-weight:600; color:var(--ink-sec); }
+      .legend .bar { flex:1; height:16px; border-radius:8px;
+        background:linear-gradient(90deg,#bcd2b0,#e8c47e,#e0a85e,#cf7044,#c2603f); }
+
+      /* ---- ISO FINALE (out) ---- */
+      .out-head { position:absolute; top:210px; left:90px; right:90px; z-index:30; }
+      .out-label { font-size:30px; letter-spacing:7px; text-transform:uppercase; font-weight:800; color:var(--gold); }
+      .out-title { font-size:84px; font-weight:800; color:var(--tx-iso); line-height:1.04; margin-top:10px; }
+      .facts { position:absolute; left:90px; right:90px; top:420px; z-index:35;
+        display:flex; flex-direction:column; gap:26px; }
+      .fact { display:flex; align-items:center; gap:32px;
+        background:rgba(244,190,87,0.12); border:2px solid var(--gold-d); border-radius:22px; padding:24px 36px; }
+      .fact.green { background:rgba(79,194,138,0.12); border-color:var(--pos); }
+      .fact-num { font-family:"Playfair Display", serif; font-weight:900; font-size:104px; line-height:1;
+                  flex:none; min-width:280px; color:var(--gold); font-variant-numeric:tabular-nums; }
+      .fact-num.green { color:var(--pos); }
+      .fact-cap { font-size:36px; font-weight:600; color:var(--tx-iso-sec); line-height:1.16; }
+      .lower-i {
+        position:absolute; left:90px; bottom:300px; z-index:40;
+        border-left:6px solid var(--gold-d); padding:10px 0 10px 28px;
+        font-size:40px; font-weight:700; color:var(--tx-iso); max-width:820px; line-height:1.14;
+      }
+      #out .iso-svg { bottom:0; opacity:.5; }
+
+      /* ---- CTA ---- */
+      .cta-center { position:absolute; inset:0; display:flex; flex-direction:column;
+        justify-content:center; align-items:flex-start; padding:0 90px; gap:16px; z-index:30; }
+      .cta-logo { font-family:"Playfair Display", serif; font-weight:900; font-size:150px; letter-spacing:3px; color:var(--gold); line-height:1; }
+      .cta-handle { font-weight:600; font-size:32px; color:var(--tx-iso-sec); opacity:.85; letter-spacing:1px; }
+      .cta-t1 { font-size:84px; font-weight:800; color:var(--tx-iso); max-width:900px; line-height:1.04; margin-top:24px; }
+      .cta-t1 b { color:var(--gold); }
+      .cta-t2 { font-size:40px; font-weight:700; color:var(--gold); margin-top:12px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="42.5">
+
+      <!-- ===================== HOOK (iso) ===================== -->
+      <div id="hook" data-layout-allow-overflow class="scene iso" style="z-index:1;">
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <svg id="hook-iso" class="iso-svg" viewBox="0 0 1080 900" xmlns="http://www.w3.org/2000/svg" data-layout-ignore></svg>
+        <div class="hook-head">
+          <div class="hk-kicker" id="hk-kick">Цена за м² · Тбилиси</div>
+          <div class="vs-wrap">
+            <div class="bignum cheap" id="hk-cheap">$1&nbsp;030</div>
+            <div class="vs-row" id="hk-x"><span class="vs-x">×2,5</span><span class="vs-lbl">разница по районам</span></div>
+            <div class="bignum rich" id="hk-rich">$2&nbsp;500</div>
+          </div>
+          <div class="hk-sub" id="hk-sub">Один город. Решает <b>район</b>.</div>
+        </div>
+      </div>
+
+      <!-- ===================== FLAT MAP (tour) ===================== -->
+      <div id="map" data-layout-allow-overflow class="scene paper" style="z-index:2;">
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div class="map-head">
+          <div class="mp-kicker" id="mp-kick">Цена за м² · Тбилиси</div>
+          <div class="mp-sub" id="mp-sub">Вся карта по районам</div>
+        </div>
+        <div class="plaque" id="mp-plaque" style="opacity:0;">Среднее ≈ $1&nbsp;300</div>
+        <svg id="map-svg" class="map-svg" viewBox="0 0 900 840" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="lower-p" id="mp-low" style="opacity:0;">Платишь за центр и вид</div>
+        <div class="legend" id="mp-legend"><span>дёшево</span><div class="bar"></div><span>дорого</span></div>
+      </div>
+
+      <!-- ===================== ISO FINALE (out) ===================== -->
+      <div id="out" data-layout-allow-overflow class="scene iso" style="z-index:3;">
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <svg id="out-iso" class="iso-svg" viewBox="0 0 1080 900" xmlns="http://www.w3.org/2000/svg" data-layout-ignore></svg>
+        <div class="out-head">
+          <div class="out-label" id="out-label">Что это значит</div>
+          <div class="out-title" id="out-title">Район = твой доход</div>
+        </div>
+        <div class="facts">
+          <div class="fact" id="out-f1"><div class="fact-num">×2,5</div><div class="fact-cap">разница дорогого и дешёвого района</div></div>
+          <div class="fact green" id="out-f2"><div class="fact-num green">7–8%</div><div class="fact-cap">доходность аренды в год</div></div>
+          <div class="fact green" id="out-f3"><div class="fact-num green">+6–8%</div><div class="fact-cap">рост цен за год</div></div>
+        </div>
+        <div class="lower-i" id="out-low">Знаешь цены — не переплачиваешь</div>
+      </div>
+
+      <!-- ===================== CTA ===================== -->
+      <div id="cta" data-layout-allow-overflow class="scene iso" style="z-index:4;">
+        <div class="cta-center">
+          <div class="cta-logo" id="ct-logo">IZI</div>
+          <div class="cta-handle" id="ct-handle">@izihome</div>
+          <div class="cta-t1" id="ct-t1">Знай цену района — <b>не переплачивай</b></div>
+          <div class="cta-t2" id="ct-t2">Сохрани карту 📌 · листай профиль</div>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      // ============ ISO CITY GENERATOR (deterministic) ============
+      const ISO = [
+        {name:'Ваке',price:2500,col:2,row:0,tier:'gold'},
+        {name:'Ст.Тбилиси',price:2000,col:1,row:0,tier:'gold'},
+        {name:'Вера',price:1900,col:0,row:0,tier:'gold'},
+        {name:'Сабуртало',price:1580,col:2,row:1,tier:'amber'},
+        {name:'Дидубе',price:1420,col:1,row:1,tier:'amber'},
+        {name:'Исани',price:1370,col:0,row:1,tier:'amber'},
+        {name:'Самгори',price:1070,col:2,row:2,tier:'teal'},
+        {name:'Глдани',price:1030,col:1,row:2,tier:'teal'},
+      ];
+      const TIER = {
+        gold:{top:'#ffd97a',right:'#e6a93c',left:'#b07d28'},
+        amber:{top:'#ffb27a',right:'#e08a4a',left:'#a85f2e'},
+        teal:{top:'#7fe6d6',right:'#3ad0c0',left:'#1f8d83'},
+      };
+      function buildIso(svg){
+        const tw2=140, th2=80, OX=540, OY=560;
+        const minP=900,maxP=2620,hMin=60,hMax=360;
+        const h=p=>hMin+(p-minP)/(maxP-minP)*(hMax-hMin);
+        const sorted=[...ISO].sort((a,b)=>(a.col+a.row)-(b.col+b.row));
+        let out='';
+        // faint ground grid
+        for(let c=-1;c<=3;c++)for(let r=-1;r<=3;r++){
+          const cx=OX+(c-r)*tw2, cy=OY+(c+r)*th2;
+          const pts=[[cx,cy-th2],[cx+tw2,cy],[cx,cy+th2],[cx-tw2,cy]].map(p=>p.join(',')).join(' ');
+          out+='<polygon points="'+pts+'" fill="none" stroke="rgba(140,130,220,.10)" stroke-width="2"/>';
+        }
+        for(const d of sorted){
+          const cx=OX+(d.col-d.row)*tw2, cy=OY+(d.col+d.row)*th2, H=h(d.price), t=TIER[d.tier];
+          const gT=[cx,cy-th2],gR=[cx+tw2,cy],gB=[cx,cy+th2],gL=[cx-tw2,cy];
+          const up=p=>[p[0],p[1]-H];
+          const tT=up(gT),tR=up(gR),tB=up(gB),tL=up(gL);
+          const P=(pts,fill,extra)=>'<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" '+(extra||'')+'/>';
+          out+='<g class="iso-bldg" style="transform-box:fill-box;transform-origin:center bottom;">';
+          out+=P([gT,gR,gB,gL],'rgba(0,0,0,.30)','transform="translate(22,14)"');
+          out+=P([gL,gB,tB,tL],t.left);
+          out+=P([gB,gR,tR,tB],t.right);
+          out+=P([tT,tR,tB,tL],t.top,'stroke="rgba(255,255,255,.30)" stroke-width="2"');
+          out+='</g>';
+        }
+        svg.innerHTML=out;
+      }
+      buildIso(document.getElementById('hook-iso'));
+      buildIso(document.getElementById('out-iso'));
+
+      // ============ FLAT CHOROPLETH MAP ============
+      const REG = [
+        {id:'vake',name:'Ваке',price:2500,fill:'#c2603f',dark:true, poly:[[0,0],[300,0],[280,300],[0,300]],     c:[140,150]},
+        {id:'vera',name:'Вера',price:1900,fill:'#d07a4a',dark:true, poly:[[300,0],[610,0],[630,300],[280,300]],  c:[455,150]},
+        {id:'old', name:'Ст.Тбилиси',price:2000,fill:'#cf7044',dark:true, poly:[[610,0],[900,0],[900,300],[630,300]], c:[762,150]},
+        {id:'sab', name:'Сабуртало',price:1580,fill:'#e0a85e',dark:false, poly:[[0,300],[280,300],[300,560],[0,560]], c:[145,432]},
+        {id:'did', name:'Дидубе',price:1420,fill:'#e6bd72',dark:false, poly:[[280,300],[630,300],[610,560],[300,560]], c:[455,432]},
+        {id:'isa', name:'Исани',price:1370,fill:'#e8c47e',dark:false, poly:[[630,300],[900,300],[900,560],[610,560]], c:[760,432]},
+        {id:'sam', name:'Самгори',price:1070,fill:'#bcd2b0',dark:false, poly:[[0,560],[300,560],[440,840],[0,840]], c:[180,705]},
+        {id:'gld', name:'Глдани',price:1030,fill:'#cfe0c6',dark:false, poly:[[300,560],[610,560],[900,560],[900,840],[440,840]], c:[650,705]},
+      ];
+      (function buildMap(){
+        const svg=document.getElementById('map-svg');
+        let regs='', pills='';
+        regs+='<clipPath id="mapclip"><rect x="0" y="0" width="900" height="840" rx="34"/></clipPath>';
+        regs+='<g clip-path="url(#mapclip)">';
+        for(const d of REG){
+          const pts=d.poly.map(p=>p.join(',')).join(' ');
+          const tc=d.dark?'#fff3e9':'#2a2018';
+          regs+='<g class="region" id="r-'+d.id+'">'
+              +'<polygon points="'+pts+'" fill="'+d.fill+'" stroke="#fbf7ee" stroke-width="5"/>'
+              +'<text class="r-name" x="'+d.c[0]+'" y="'+(d.c[1]-4)+'" text-anchor="middle" font-size="32" fill="'+tc+'">'+d.name+'</text>'
+              +'</g>';
+        }
+        // river
+        regs+='<path d="M0,150 C220,250 260,470 460,540 S820,640 900,580" fill="none" stroke="#9fc6d6" stroke-width="20" opacity=".85" stroke-linecap="round"/>';
+        regs+='</g>';
+        regs+='<rect x="0" y="0" width="900" height="840" rx="34" fill="none" stroke="#e4d8bf" stroke-width="3"/>';
+        // pills (separate top layer, hidden initially)
+        for(const d of REG){
+          const cx=d.c[0], cy=d.c[1]+44;
+          pills+='<g class="pill" id="pill-'+d.id+'" style="opacity:0;transform-box:fill-box;transform-origin:center;">'
+              +'<rect x="'+(cx-96)+'" y="'+(cy-34)+'" width="192" height="68" rx="34" fill="rgba(28,18,10,.86)" stroke="'+d.fill+'" stroke-width="3"/>'
+              +'<text class="pill-txt" id="pv-'+d.id+'" x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" font-size="40" fill="#fff7ee">$0</text>'
+              +'</g>';
+        }
+        svg.innerHTML=regs+'<g id="pills">'+pills+'</g>';
+      })();
+
+      // ============ TIMELINE ============
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const TO = { opacity:1, x:0, y:0, scale:1, rotationX:0 };
+      function show(sel, at, fromVars, dur, ease){
+        tl.fromTo(sel, fromVars, Object.assign({}, TO, {duration:dur||0.6, ease:ease||"power3.out"}), at);
+      }
+      const fmtMoney = v => "$" + Math.round(v).toLocaleString("ru-RU");
+      function countTo(sel, at, from, to, dur){
+        const el=document.querySelector(sel); const obj={v:from};
+        tl.fromTo(obj,{v:from},{v:to,duration:dur||1.2,ease:"power1.out",
+          onUpdate:()=>{ if(el) el.textContent=fmtMoney(obj.v); }}, at);
+        if(el) el.textContent=fmtMoney(from);
+      }
+      function pushV(oldSel,newSel,T){
+        tl.to(oldSel,{y:-1920,duration:0.55,ease:"power3.inOut"},T);
+        tl.fromTo(newSel,{y:1920,opacity:1},{y:0,duration:0.55,ease:"power3.inOut"},T);
+      }
+      // pop a pill + count its price
+      function popPill(id, price, at){
+        show("#pill-"+id, at, {scale:0.6, opacity:0}, 0.5, "back.out(1.6)");
+        countTo("#pv-"+id, at+0.05, 0, price, 1.0);
+      }
+      // dim all regions, then highlight a subset
+      function focus(targetIds, at){
+        tl.to(".region", {opacity:0.28, duration:0.4, ease:"power2.out"}, at);
+        tl.to(targetIds.map(i=>"#r-"+i).join(","), {opacity:1, duration:0.45, ease:"power2.out"}, at+0.12);
+      }
+
+      // ---------- HOOK (0 – 4.5) ----------
+      tl.fromTo("#hook-iso .iso-bldg", {scaleY:0, opacity:0.2},
+        {scaleY:1, opacity:1, duration:0.7, ease:"power3.out", stagger:0.08}, 0.3);
+      show("#hk-kick", 0.2, {y:-24, opacity:0}, 0.5, "power1.out");
+      show("#hk-cheap", 1.7, {x:-80, opacity:0}, 0.6, "power3.out");
+      show("#hk-rich", 2.3, {x:80, opacity:0}, 0.6, "power3.out");
+      show("#hk-x", 3.0, {scale:0, opacity:0}, 0.5, "back.out(1.6)");
+      show("#hk-sub", 3.7, {y:40, opacity:0}, 0.6, "power2.out");
+
+      // ---------- MAP transition + OVERVIEW (4.5 – 9) ----------
+      pushV("#hook", "#map", 4.5);
+      // map "lays flat": tilt-in on the svg
+      tl.fromTo("#map-svg", {rotationX:24, scale:0.92, opacity:0, transformOrigin:"center 30%"},
+        {rotationX:0, scale:1, opacity:1, duration:0.9, ease:"power3.out"}, 4.7);
+      show("#mp-kick", 4.8, {y:-20, opacity:0}, 0.5, "power1.out");
+      show("#mp-sub", 5.0, {y:30, opacity:0}, 0.6, "power3.out");
+      tl.fromTo("#map-svg .region", {opacity:0, scale:0.96, transformOrigin:"center"},
+        {opacity:1, scale:1, duration:0.5, ease:"power2.out", stagger:0.07}, 5.2);
+      show("#mp-legend", 6.6, {y:30, opacity:0}, 0.5, "power2.out");
+
+      // ---------- PREMIUM (9 – 17) ----------
+      tl.set("#mp-sub", {}, 9.0); tl.call(()=>{document.getElementById('mp-sub').textContent="Дорого · центр и престиж";}, null, 9.0);
+      show("#mp-sub", 9.05, {x:-40, opacity:0}, 0.5, "power2.out");
+      focus(["vake","old","vera"], 9.4);
+      popPill("vake", 2500, 9.9);
+      popPill("old", 2000, 11.3);
+      popPill("vera", 1900, 12.7);
+      tl.call(()=>{document.getElementById('mp-low').textContent="Платишь за центр и вид";}, null, 14.2);
+      show("#mp-low", 14.25, {x:-40, opacity:0}, 0.55, "expo.out");
+
+      // ---------- MID (17 – 25) ----------
+      tl.call(()=>{document.getElementById('mp-sub').textContent="Середина · спрос есть";}, null, 17.0);
+      show("#mp-sub", 17.05, {x:-40, opacity:0}, 0.5, "power2.out");
+      focus(["sab","did","isa"], 17.4);
+      popPill("sab", 1580, 17.9);
+      popPill("did", 1420, 19.1);
+      popPill("isa", 1370, 20.3);
+      tl.call(()=>{document.getElementById('mp-plaque').textContent="Среднее ≈ $1 300";}, null, 21.4);
+      show("#mp-plaque", 21.45, {scale:0.8, opacity:0, transformOrigin:"left center"}, 0.5, "back.out(1.6)");
+      tl.call(()=>{document.getElementById('mp-low').textContent="Спрос есть, цена адекватная";}, null, 22.6);
+      show("#mp-low", 22.65, {x:-40, opacity:0}, 0.55, "expo.out");
+
+      // ---------- BUDGET (25 – 32) ----------
+      tl.call(()=>{document.getElementById('mp-sub').textContent="Дешевле · окраины";}, null, 25.0);
+      show("#mp-sub", 25.05, {x:-40, opacity:0}, 0.5, "power2.out");
+      focus(["sam","gld"], 25.4);
+      popPill("sam", 1070, 25.9);
+      popPill("gld", 1030, 27.1);
+      tl.call(()=>{document.getElementById('mp-plaque').textContent="Вход от ≈ $1 000 / м²";}, null, 28.3);
+      show("#mp-plaque", 28.35, {scale:0.8, opacity:0, transformOrigin:"left center"}, 0.5, "back.out(1.6)");
+      tl.call(()=>{document.getElementById('mp-low').textContent="Дешевле — дальше от центра";}, null, 29.4);
+      show("#mp-low", 29.45, {x:-40, opacity:0}, 0.55, "expo.out");
+
+      // ---------- ISO FINALE (32 – 39) ----------
+      pushV("#map", "#out", 32.0);
+      tl.fromTo("#out-iso .iso-bldg", {scaleY:0, opacity:0.2},
+        {scaleY:1, opacity:0.5, duration:0.7, ease:"power3.out", stagger:0.07}, 32.3);
+      show("#out-label", 32.4, {x:-40, opacity:0}, 0.5, "power1.out");
+      show("#out-title", 32.6, {y:50, opacity:0}, 0.7, "power3.out");
+      show("#out-f1", 33.6, {y:50, opacity:0}, 0.55, "back.out(1.4)");
+      show("#out-f2", 35.0, {y:50, opacity:0}, 0.55, "back.out(1.4)");
+      show("#out-f3", 36.4, {y:50, opacity:0}, 0.55, "back.out(1.4)");
+      show("#out-low", 37.6, {x:-40, opacity:0}, 0.55, "expo.out");
+
+      // ---------- CTA (39 – 42.5) final ----------
+      pushV("#out", "#cta", 39.0);
+      show("#ct-logo", 39.3, {scale:0.85, opacity:0}, 0.55, "back.out(1.5)");
+      show("#ct-handle", 39.6, {y:20, opacity:0}, 0.4, "power1.out");
+      show("#ct-t1", 39.9, {y:50, opacity:0}, 0.6, "power3.out");
+      show("#ct-t2", 40.5, {scale:0.9, opacity:0}, 0.5, "back.out(1.5)");
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

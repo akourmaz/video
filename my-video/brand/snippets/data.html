@@ -1,0 +1,53 @@
+<!-- АРХЕТИП: data — каунтеры/графики (самый частый формат). Под анимацию данных, калькулятор, дашборд.
+     Ядро: крупная цифра countTo (Playfair) + подпись + дельта-стрелка. Опц. простой SVG draw-on график.
+     Золото = главная серия, бирюза = вторая. Используй countTo + форматтеры из _motion.js. -->
+
+<!-- ---------- CSS ---------- -->
+<style>
+  .dt-kicker { font-size:32px; letter-spacing:8px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); }
+  .dt-counter { font-family:"Playfair Display",serif; font-weight:900; font-size:280px; line-height:.95;
+                color:var(--gold-bright); font-variant-numeric:tabular-nums; }
+  .dt-caption { font-size:48px; font-weight:600; color:var(--tx-sec); max-width:880px; }
+  .dt-delta { display:inline-flex; align-items:center; gap:14px; font-size:44px; font-weight:800;
+              padding:12px 26px; border-radius:999px; margin-top:10px; }
+  .dt-delta.up   { color:var(--pos); background:rgba(79,194,138,.12); border:2px solid var(--pos); }
+  .dt-delta.down { color:var(--neg); background:rgba(229,96,77,.12);  border:2px solid var(--neg); }
+  /* мини бар-чарт (детерминированный, рисуем scaleY по таймлайну) */
+  .dt-bars { display:flex; align-items:flex-end; gap:22px; height:380px; margin-top:30px; }
+  .dt-bar { flex:1; border-radius:10px 10px 0 0; transform-origin:bottom center; }
+  .dt-bar.main { background:var(--gold); } .dt-bar.sec { background:var(--sec); }
+  .dt-bar-label { text-align:center; font-size:26px; color:var(--tx-sec); margin-top:12px; }
+</style>
+
+<!-- ---------- HTML ---------- -->
+<div id="dt" data-layout-allow-overflow class="scene">
+  <div data-layout-ignore class="glow glow-gold" id="dt-glow" style="top:200px; right:-200px;"></div>
+  <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+  <div class="content" style="justify-content:center;">
+    <div class="dt-kicker" id="dt-k">Доходность Батуми</div>
+    <div class="dt-counter" id="dt-num">0</div>
+    <div class="dt-caption" id="dt-cap">годовых при посуточной сдаче</div>
+    <div class="dt-delta up" id="dt-delta">▲ выше депозита в 2×</div>
+    <!-- опц. бар-чарт -->
+    <div class="dt-bars" id="dt-bars">
+      <div style="flex:1;"><div class="dt-bar main" id="dt-bar1" style="height:55%;"></div><div class="dt-bar-label">Тбилиси</div></div>
+      <div style="flex:1;"><div class="dt-bar sec"  id="dt-bar2" style="height:85%;"></div><div class="dt-bar-label">Батуми</div></div>
+    </div>
+  </div>
+  <div class="lower" id="dt-low">Цифры — ориентир, считай свой объект</div>
+</div>
+
+<!-- ---------- Хореография ---------- -->
+<script type="text/note">
+  pushV("#prev", "#dt", 0.0);
+  breathe("#dt-glow", 0.4, 4.5);
+  show("#dt-k", 0.4, { y:-24, opacity:0 }, 0.5, "power1.out");
+  show("#dt-num", 0.7, { scale:0.7, opacity:0 }, 0.6, "back.out(1.4)");
+  countTo("#dt-num", 0.9, 0, 11, 1.4, fmtPct);          // 0 → 11%
+  show("#dt-cap", 1.0, { y:30, opacity:0 }, 0.5, "power2.out");
+  show("#dt-delta", 1.5, { scale:0.8, opacity:0 }, 0.5, "back.out(1.6)");
+  // бары растут снизу
+  tl.fromTo("#dt-bar1", { scaleY:0 }, { scaleY:1, duration:0.6, ease:"power3.out", transformOrigin:"bottom center" }, 1.2);
+  tl.fromTo("#dt-bar2", { scaleY:0 }, { scaleY:1, duration:0.6, ease:"power3.out", transformOrigin:"bottom center" }, 1.35);
+  show("#dt-low", 2.2, { x:-40, opacity:0 }, 0.55, "expo.out");
+</script>

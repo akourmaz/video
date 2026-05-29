@@ -1,0 +1,2186 @@
+{
+  "meta": {
+    "title": "VFX / WebGL Style Library для HyperFrames",
+    "version": "1.0",
+    "updated": "2026-05-29",
+    "language": "ru",
+    "target_engine": "HyperFrames (HeyGen) — рендер видео из HTML/CSS/JS",
+    "purpose": "База визуальных стилей и моушн-школ как дизайн-система. Нейросеть выбирает стиль по id/keywords и собирает HyperFrames-композицию (HTML с data-* атрибутами + адаптер анимации), используя поля aesthetic, signature_effects, motion и hyperframes как руководство.",
+    "how_to_use": [
+      "1. Подбери стиль по запросу пользователя через keywords / aliases / category.",
+      "2. Возьми palette, typography, composition как визуальные ограничения.",
+      "3. Реализуй signature_effects и motion через адаптер из hyperframes.adapters.",
+      "4. Используй prompt_cue как готовую формулировку-инструкцию для генерации.",
+      "5. При необходимости комбинируй со стилями из pairs_with."
+    ],
+    "field_glossary": {
+      "id": "Уникальный машинный идентификатор (slug).",
+      "name": "Название стиля (EN, общепринятое).",
+      "aliases": "Синонимы и русские названия для поиска.",
+      "category": "Группа стиля в таксономии.",
+      "keywords": "Теги для поиска / RAG-извлечения.",
+      "summary": "Суть стиля в одной фразе.",
+      "aesthetic": "Как это выглядит: формы, поверхности, свет.",
+      "mood": "Эмоциональный тон, ощущение.",
+      "palette": "Типичная цветовая логика.",
+      "typography": "Характер работы со шрифтом.",
+      "composition": "Принципы компоновки и пространства.",
+      "signature_effects": "Узнаваемые эффекты и переходы.",
+      "motion": "Принципы анимации: тайминг, easing, хореография.",
+      "texture": "Фактура, материал, зерно, шум.",
+      "hyperframes": "Как реализовать в HyperFrames: адаптеры, техники, блоки каталога.",
+      "best_for": "Где стиль работает лучше всего.",
+      "avoid": "Когда стиль не подходит.",
+      "prompt_cue": "Готовая инструкция-затравка для нейросети.",
+      "pairs_with": "С какими стилями хорошо комбинируется.",
+      "references": "Узнаваемые примеры, студии, бренды."
+    },
+    "categories": [
+      "typography",
+      "surface-ui",
+      "3d-webgl",
+      "texture-era",
+      "motion-genre",
+      "experimental-art"
+    ],
+    "hyperframes_adapters": {
+      "css-animations": "CSS @keyframes / transitions; HyperFrames находит, паузит и сикает их.",
+      "gsap": "GSAP-таймлайны, регистрируются paused, детерминированный seek; основной рабочий инструмент.",
+      "three": "Three.js-сцены, рендер по hf-seek / window.__hfThreeTime вместо wall-clock.",
+      "shader-transitions": "@hyperframes/shader-transitions — WebGL-шейдерные переходы между клипами.",
+      "lottie": "lottie-web / dotLottie через window.__hfLottie, локальные ассеты, paused playback.",
+      "animejs": "Anime.js на window.__hfAnime для детерминированного сика.",
+      "waapi": "Web Animations API element.animate(), сик через document.getAnimations()."
+    },
+    "composition_template": "<div id=\"stage\" data-composition-id=\"ID\" data-start=\"0\" data-width=\"1920\" data-height=\"1080\"> ... clips/img/text with data-start / data-duration / data-track-index ... </div>"
+  },
+  "styles": [
+    {
+      "id": "kinetic-typography",
+      "name": "Kinetic Typography",
+      "aliases": [
+        "кинетическая типографика",
+        "анимированный текст",
+        "motion type"
+      ],
+      "category": "typography",
+      "keywords": [
+        "текст",
+        "слова",
+        "ритм",
+        "буквы",
+        "subtitle",
+        "hook",
+        "lyric"
+      ],
+      "summary": "Текст — главный герой кадра: слова двигаются, акцентируются и живут в ритме речи.",
+      "aesthetic": "Крупные слова на чистом фоне, контраст по весу и размеру, выделение ключевых слов цветом или масштабом.",
+      "mood": "Энергично, убедительно, ритмично.",
+      "palette": "Высокий контраст: 1–2 акцентных цвета на нейтральном фоне (чёрный/белый).",
+      "typography": "Жирные гротески (Inter, Helvetica, Druk, Montserrat), tight tracking, заглавные.",
+      "composition": "Центр или левый край, слова появляются последовательно, выравнивание по базовой сетке.",
+      "signature_effects": [
+        "пословный/побуквенный reveal",
+        "scale-pop на акценте",
+        "mask wipe по строке",
+        "blur-in"
+      ],
+      "motion": "Тайминг строго по аудио/TTS, easing power3.out, быстрый вход (0.2–0.4с), микро-overshoot.",
+      "texture": "Плоско, без текстур; вся выразительность в движении.",
+      "hyperframes": {
+        "adapters": [
+          "gsap",
+          "css-animations"
+        ],
+        "techniques": "GSAP SplitText-подход: разбить на span'ы, stagger по словам; синхронизировать data-start с TTS. Tailwind для типографики.",
+        "catalog_hint": "Подходят caption/lower-third блоки; хук-видео 9:16."
+      },
+      "best_for": [
+        "короткие хук-видео",
+        "цитаты",
+        "субтитры с акцентом",
+        "TikTok/Reels"
+      ],
+      "avoid": [
+        "длинные абзацы текста",
+        "сложные иллюстрации"
+      ],
+      "prompt_cue": "Сделай в стиле кинетической типографики: крупные жирные слова на чёрном фоне, пословный reveal в ритме озвучки, ключевые слова выделены акцентным цветом и scale-pop.",
+      "pairs_with": [
+        "swiss-international",
+        "brutalism-web",
+        "glitch"
+      ],
+      "references": [
+        "заставки в стиле Saul Bass",
+        "музыкальные lyric-видео",
+        "Apple keynote bullets"
+      ]
+    },
+    {
+      "id": "swiss-international",
+      "name": "Swiss / International Style",
+      "aliases": [
+        "швейцарский стиль",
+        "интернациональный стиль",
+        "grid design"
+      ],
+      "category": "typography",
+      "keywords": [
+        "сетка",
+        "минимализм",
+        "гротеск",
+        "порядок",
+        "modernism"
+      ],
+      "summary": "Строгая сетка, гротеск и чистое пространство — порядок и ясность превыше декора.",
+      "aesthetic": "Математическая сетка, много воздуха, выравнивание по модульной системе, объективная подача.",
+      "mood": "Спокойно, профессионально, авторитетно.",
+      "palette": "Нейтраль + один яркий акцент (часто красный); чёрный текст на белом.",
+      "typography": "Helvetica/Akzidenz/Univers, чёткая иерархия, flush-left ragged-right.",
+      "composition": "Видимая или скрытая колоночная сетка, асимметричный баланс, поля.",
+      "signature_effects": [
+        "сдвиг блоков по сетке",
+        "линии-разделители",
+        "появление по колонкам"
+      ],
+      "motion": "Сдержанно и точно: линейные/ease-inOut переходы, элементы встают по сетке без отскоков.",
+      "texture": "Абсолютно плоско, никакого шума.",
+      "hyperframes": {
+        "adapters": [
+          "css-animations",
+          "gsap"
+        ],
+        "techniques": "CSS grid + Tailwind для модульной сетки; GSAP для последовательного появления колонок; transform: translate без bounce.",
+        "catalog_hint": "Title-карточки, нижние трети, инфо-слайды."
+      },
+      "best_for": [
+        "корпоративные ролики",
+        "образовательный контент",
+        "B2B презентации"
+      ],
+      "avoid": [
+        "развлекательный хаос",
+        "эмоциональные вирусные хуки"
+      ],
+      "prompt_cue": "Сделай в швейцарском стиле: строгая модульная сетка, Helvetica, много воздуха, один красный акцент, элементы аккуратно встают по сетке без отскоков.",
+      "pairs_with": [
+        "bauhaus",
+        "editorial-magazine",
+        "minimal-clean"
+      ],
+      "references": [
+        "Josef Müller-Brockmann",
+        "плакаты Швейцарии 1950-60х",
+        "Massimo Vignelli"
+      ]
+    },
+    {
+      "id": "brutalism-web",
+      "name": "Web Brutalism",
+      "aliases": [
+        "брутализм",
+        "веб-брутализм",
+        "anti-design"
+      ],
+      "category": "typography",
+      "keywords": [
+        "сырой",
+        "контраст",
+        "моноширинный",
+        "грубо",
+        "raw",
+        "bold"
+      ],
+      "summary": "Намеренно грубо и честно: системные шрифты, жёсткие границы, никакого глянца.",
+      "aesthetic": "Толстые чёрные рамки, монохром, моноширинные шрифты, обнажённая структура, кричащие акценты.",
+      "mood": "Дерзко, бунтарски, андеграунд.",
+      "palette": "Чёрно-белое + кислотные акценты (электрик-синий, ядовито-зелёный, hot pink).",
+      "typography": "System UI, Courier/моноширинные, гигантские заголовки, подчёркивания.",
+      "composition": "Жёсткие блоки, видимые границы, нарочитая 'неотёсанность', наезжающие элементы.",
+      "signature_effects": [
+        "резкие cut-переходы",
+        "марширующий текст",
+        "инверсия цветов по клику/биту",
+        "border-flash"
+      ],
+      "motion": "Без сглаживания: steps()-анимации, мгновенные смены, дёрганые сдвиги.",
+      "texture": "Плоско, иногда дешёвый dithering или 1px noise.",
+      "hyperframes": {
+        "adapters": [
+          "css-animations",
+          "gsap"
+        ],
+        "techniques": "CSS steps() для рубленого движения; жёсткие border'ы Tailwind; быстрые cut между клипами без шейдеров.",
+        "catalog_hint": "Резкие cut-переходы, текстовые блоки без декора."
+      },
+      "best_for": [
+        "андеграунд-бренды",
+        "tech/dev контент",
+        "манифесты",
+        "стрит-культура"
+      ],
+      "avoid": [
+        "премиум/luxury",
+        "детский и нежный контент"
+      ],
+      "prompt_cue": "Сделай в стиле веб-брутализма: системные/моноширинные шрифты, толстые чёрные рамки, чёрно-белая база с кислотным акцентом, резкие cut-переходы и steps()-движение без сглаживания.",
+      "pairs_with": [
+        "glitch",
+        "kinetic-typography",
+        "ascii-dither"
+      ],
+      "references": [
+        "brutalistwebsites.com",
+        "ранний Bloomberg редизайн",
+        "балканский веб-арт"
+      ]
+    },
+    {
+      "id": "bauhaus",
+      "name": "Bauhaus / Geometric Modernism",
+      "aliases": [
+        "баухаус",
+        "геометрический модернизм",
+        "конструктивизм"
+      ],
+      "category": "typography",
+      "keywords": [
+        "геометрия",
+        "примитивы",
+        "круг квадрат треугольник",
+        "primary colors"
+      ],
+      "summary": "Базовые геометрические формы и первичные цвета, собранные в строгую динамичную композицию.",
+      "aesthetic": "Круги, квадраты, треугольники; первичные цвета; диагонали и баланс масс.",
+      "mood": "Оптимистично, рационально, культурно.",
+      "palette": "Красный, синий, жёлтый + чёрный/белый.",
+      "typography": "Геометрические гротески (Futura), иногда вертикальный/диагональный текст.",
+      "composition": "Асимметрия с динамическим равновесием, диагональные оси.",
+      "signature_effects": [
+        "сборка из примитивов",
+        "вращение фигур",
+        "пересечение форм",
+        "цветовые наложения multiply"
+      ],
+      "motion": "Чёткое и игривое: фигуры катятся/вращаются/складываются, ease-inOut, ритмичный stagger.",
+      "texture": "Плоский цвет, изредка лёгкое зерно под печать.",
+      "hyperframes": {
+        "adapters": [
+          "gsap",
+          "css-animations"
+        ],
+        "techniques": "SVG-примитивы + GSAP rotate/scale/draw; mix-blend-mode: multiply для наложений; стаггер по фигурам.",
+        "catalog_hint": "Интро/аутро с геометрической сборкой логотипа."
+      },
+      "best_for": [
+        "культурные ивенты",
+        "образование",
+        "арт-бренды",
+        "интро"
+      ],
+      "avoid": [
+        "хайтек-реализм",
+        "фотореалистичный продукт"
+      ],
+      "prompt_cue": "Сделай в стиле Баухаус: круги, квадраты и треугольники в первичных цветах, диагональная динамичная композиция, фигуры вращаются и складываются с наложением multiply.",
+      "pairs_with": [
+        "swiss-international",
+        "flat-material",
+        "risograph"
+      ],
+      "references": [
+        "школа Bauhaus",
+        "Kandinsky/Klee",
+        "плакаты конструктивизма"
+      ]
+    },
+    {
+      "id": "editorial-magazine",
+      "name": "Editorial / Magazine Motion",
+      "aliases": [
+        "журнальный стиль",
+        "editorial",
+        "fashion layout"
+      ],
+      "category": "typography",
+      "keywords": [
+        "журнал",
+        "обложка",
+        "fashion",
+        "разворот",
+        "serif",
+        "lookbook"
+      ],
+      "summary": "Эстетика глянцевого разворота: крупная типографика, наезжающая на фото, утончённый ритм.",
+      "aesthetic": "Большие serif/контрастные заголовки поверх фото, тонкие линии, дорогой воздух.",
+      "mood": "Изысканно, премиально, культурно.",
+      "palette": "Приглушённая нейтраль, кремовый, чёрный, точечный металлик.",
+      "typography": "Высококонтрастные антиквы (Didot/Canela) + аккуратный гротеск для подписей.",
+      "composition": "Текст перекрывает изображение, большие поля, асимметрия как в моде.",
+      "signature_effects": [
+        "параллакс текст/фото",
+        "mask-reveal заголовков",
+        "медленный zoom фото (Ken Burns)"
+      ],
+      "motion": "Плавно и дорого: длинные ease, медленный параллакс, мягкие fade.",
+      "texture": "Чистое фото + лёгкое зерно как у печати.",
+      "hyperframes": {
+        "adapters": [
+          "gsap",
+          "css-animations"
+        ],
+        "techniques": "Параллакс через разные data-track-index и GSAP yPercent; mask-reveal заголовков clip-path; Ken Burns transform scale.",
+        "catalog_hint": "Lookbook/обложка, мягкие переходы без агрессии."
+      },
+      "best_for": [
+        "fashion/beauty",
+        "lifestyle бренды",
+        "обложки",
+        "лукбуки"
+      ],
+      "avoid": [
+        "технические дашборды",
+        "грубый андеграунд"
+      ],
+      "prompt_cue": "Сделай в журнальном editorial-стиле: крупная контрастная антиква поверх фото, мягкий параллакс и Ken Burns, кремово-чёрная палитра, дорогой воздух.",
+      "pairs_with": [
+        "minimal-clean",
+        "cinematic-title",
+        "film-grain"
+      ],
+      "references": [
+        "Vogue/Harper's Bazaar",
+        "Kinfolk",
+        "fashion title-секвенции"
+      ]
+    },
+    {
+      "id": "glassmorphism",
+      "name": "Glassmorphism",
+      "aliases": [
+        "стекломорфизм",
+        "frosted glass",
+        "матовое стекло"
+      ],
+      "category": "surface-ui",
+      "keywords": [
+        "стекло",
+        "blur",
+        "прозрачность",
+        "ui",
+        "card",
+        "frosted"
+      ],
+      "summary": "Полупрозрачные матовые панели с размытием фона — ощущение слоёного стекла.",
+      "aesthetic": "Frosted-панели с backdrop-blur, тонкая светлая обводка, мягкие тени, цветной фон сквозь стекло.",
+      "mood": "Современно, чисто, технологично, легко.",
+      "palette": "Светлые полупрозрачности поверх ярких градиентов; пастель + неон-подсветка.",
+      "typography": "Чистые гротески (SF/Inter), средний вес, высокая читаемость.",
+      "composition": "Слои карточек на глубине, плавающие панели, мягкая иерархия.",
+      "signature_effects": [
+        "backdrop-blur",
+        "parallax слоёв стекла",
+        "блики по краю панели",
+        "depth-of-field фон"
+      ],
+      "motion": "Мягко и текуче: ease-out, плавный подъём панелей, лёгкий параллакс при движении.",
+      "texture": "Размытие + лёгкий шум на стекле, чтобы убрать бандинг.",
+      "hyperframes": {
+        "adapters": [
+          "css-animations",
+          "gsap"
+        ],
+        "techniques": "CSS backdrop-filter: blur() + rgba фон + border 1px white/20; GSAP для подъёма и параллакса слоёв; добавить 1px noise против бандинга.",
+        "catalog_hint": "UI-overlay карточки, HUD-панели."
+      },
+      "best_for": [
+        "продуктовые/SaaS ролики",
+        "UI-демо",
+        "финтех",
+        "tech-презентации"
+      ],
+      "avoid": [
+        "ретро/аналог",
+        "грубый брутализм"
+      ],
+      "prompt_cue": "Сделай в стиле glassmorphism: матовые полупрозрачные карточки с backdrop-blur поверх яркого градиента, тонкая светлая обводка, мягкий параллакс слоёв.",
+      "pairs_with": [
+        "aurora-gradient",
+        "minimal-clean",
+        "holographic"
+      ],
+      "references": [
+        "macOS Big Sur",
+        "Windows Acrylic/Fluent",
+        "дриблы 2020-2021"
+      ]
+    },
+    {
+      "id": "neumorphism",
+      "name": "Neumorphism / Soft UI",
+      "aliases": [
+        "неоморфизм",
+        "soft ui",
+        "софт-юай"
+      ],
+      "category": "surface-ui",
+      "keywords": [
+        "мягкие тени",
+        "выдавленный",
+        "монохром",
+        "ui",
+        "soft"
+      ],
+      "summary": "Элементы будто выдавлены из одной поверхности — двойные мягкие тени, монохром.",
+      "aesthetic": "Один фоновый цвет, элементы 'продавлены/выпуклы' за счёт светлой и тёмной мягких теней.",
+      "mood": "Спокойно, тактильно, минималистично.",
+      "palette": "Монохром: один светлый/серый тон + его светлая и тёмная вариации.",
+      "typography": "Мягкие гротески, низкий контраст, бережная читаемость.",
+      "composition": "Скромная сетка, акцент на тактильности элементов, мало цвета.",
+      "signature_effects": [
+        "press-in / pop-out тени",
+        "плавная инверсия рельефа",
+        "мягкое подсвечивание"
+      ],
+      "motion": "Очень мягко: смена теней при 'нажатии', медленный ease, без резких движений.",
+      "texture": "Гладкая матовая поверхность, иногда минимальный шум.",
+      "hyperframes": {
+        "adapters": [
+          "css-animations"
+        ],
+        "techniques": "Двойной box-shadow (светлый + тёмный) на одном фоне; анимация inset<->outset для press; держать единый bg.",
+        "catalog_hint": "Кнопки/контролы в UI-демо."
+      },
+      "best_for": [
+        "минималистичные UI-демо",
+        "wellness/умные устройства",
+        "спокойные интерфейсы"
+      ],
+      "avoid": [
+        "высокий контраст/доступность-критичный текст",
+        "яркие вирусные ролики"
+      ],
+      "prompt_cue": "Сделай в стиле неоморфизма: монохромный фон, элементы выдавлены двойной мягкой тенью (светлая+тёмная), плавная смена рельефа при нажатии.",
+      "pairs_with": [
+        "minimal-clean",
+        "glassmorphism"
+      ],
+      "references": [
+        "дриблы soft UI 2019-2020",
+        "концепты умного дома"
+      ]
+    },
+    {
+      "id": "claymorphism",
+      "name": "Claymorphism",
+      "aliases": [
+        "клейморфизм",
+        "3d clay",
+        "пластилин",
+        "puffy 3d"
+      ],
+      "category": "surface-ui",
+      "keywords": [
+        "пластилин",
+        "пухлый",
+        "3d иконки",
+        "дружелюбно",
+        "clay"
+      ],
+      "summary": "Пухлые мягкие 3D-формы как из пластилина — дружелюбно и игрушечно.",
+      "aesthetic": "Скруглённые объёмные фигуры, внутренние и внешние мягкие тени, пастель, толстые радиусы.",
+      "mood": "Дружелюбно, игриво, тепло.",
+      "palette": "Яркая пастель: лавандовый, мятный, персиковый, небесно-голубой.",
+      "typography": "Округлые гротески (Nunito, Quicksand), жирно и дружелюбно.",
+      "composition": "Крупные центрированные объекты, много скруглений, воздух.",
+      "signature_effects": [
+        "squash & stretch",
+        "bounce появления",
+        "мягкие внутренние тени",
+        "плавающие 3D-иконки"
+      ],
+      "motion": "Упруго и весело: elastic/back.out easing, отскоки, лёгкое 'дыхание' объектов.",
+      "texture": "Матовый пластик/глина, мягкие градиенты освещения.",
+      "hyperframes": {
+        "adapters": [
+          "gsap",
+          "three",
+          "lottie"
+        ],
+        "techniques": "Псевдо-3D через CSS (inset+outer shadow) или реальные 3D-иконки в Three.js; GSAP back.out для bounce; Lottie для готовых clay-иконок.",
+        "catalog_hint": "Объёмные иконки, дружелюбные интро."
+      },
+      "best_for": [
+        "детские/образовательные",
+        "приложения и стартапы",
+        "онбординг",
+        "праздничный контент"
+      ],
+      "avoid": [
+        "серьёзный B2B/финтех",
+        "luxury"
+      ],
+      "prompt_cue": "Сделай в стиле claymorphism: пухлые пластилиновые 3D-формы, пастельная палитра, округлый жирный шрифт, упругие bounce-появления с squash&stretch.",
+      "pairs_with": [
+        "flat-material",
+        "lottie-micro",
+        "isometric"
+      ],
+      "references": [
+        "иконки в стиле clay 2021",
+        "иллюстрации Cuberto",
+        "детские edtech"
+      ]
+    },
+    {
+      "id": "flat-material",
+      "name": "Flat / Material Motion",
+      "aliases": [
+        "флэт",
+        "material design",
+        "плоский дизайн"
+      ],
+      "category": "surface-ui",
+      "keywords": [
+        "flat",
+        "material",
+        "плоско",
+        "иконки",
+        "ui motion"
+      ],
+      "summary": "Чистые плоские формы и понятная иерархия движения по принципам Material.",
+      "aesthetic": "Сплошные цвета, простые иконки, ясные слои, аккуратные тени-elevation.",
+      "mood": "Дружелюбно, понятно, по-продуктовому.",
+      "palette": "Насыщенные, но гармоничные цвета Material-палитры; белые поверхности.",
+      "typography": "Roboto/Inter, чёткая иерархия размеров.",
+      "composition": "Сетка карточек, FAB-акценты, последовательное раскрытие.",
+      "signature_effects": [
+        "shared-element transition",
+        "ripple",
+        "elevation тени",
+        "container transform"
+      ],
+      "motion": "Осмысленное движение: ускорение/замедление по Material easing, элементы не телепортируются.",
+      "texture": "Плоско, минимальные тени для глубины.",
+      "hyperframes": {
+        "adapters": [
+          "css-animations",
+          "gsap"
+        ],
+        "techniques": "Material standard easing (cubic-bezier .4,0,.2,1); container-transform через FLIP/GSAP Flip; ripple на CSS.",
+        "catalog_hint": "App-демо, онбординг-флоу."
+      },
+      "best_for": [
+        "демо мобильных приложений",
+        "продуктовый онбординг",
+        "объяснялки UI"
+      ],
+      "avoid": [
+        "арт-эксперименты",
+        "тяжёлая кинематика"
+      ],
+      "prompt_cue": "Сделай в стиле Material/flat: плоские насыщенные формы, понятная иерархия, осмысленные переходы с Material easing, ripple и container transform.",
+      "pairs_with": [
+        "claymorphism",
+        "data-viz",
+        "minimal-clean"
+      ],
+      "references": [
+        "Google Material Design",
+        "app onboarding ролики"
+      ]
+    },
+    {
+      "id": "aurora-gradient",
+      "name": "Aurora / Gradient Mesh",
+      "aliases": [
+        "градиентный мэш",
+        "aurora",
+        "mesh gradient",
+        "сияние"
+      ],
+      "category": "surface-ui",
+      "keywords": [
+        "градиент",
+        "сияние",
+        "плавные цвета",
+        "blob",
+        "ambient",
+        "background"
+      ],
+      "summary": "Мягкие перетекающие цветные пятна-сияния, медленно дышащие на фоне.",
+      "aesthetic": "Размытые многоцветные градиентные пятна (mesh), плавные переходы, ощущение северного сияния.",
+      "mood": "Спокойно, премиально, мечтательно.",
+      "palette": "2–4 сочных цвета, плавно смешанных (фиолетовый-розовый-синий-бирюза).",
+      "typography": "Тонкий светлый гротеск поверх, высокая воздушность.",
+      "composition": "Полноэкранный фон-сияние + минимум контента сверху.",
+      "signature_effects": [
+        "медленный дрейф градиента",
+        "дыхание/пульсация",
+        "мягкое смешивание цветов",
+        "noise-дизеринг"
+      ],
+      "motion": "Очень медленно и плавно: бесконечный loop, sine-easing, без резких событий.",
+      "texture": "Размытие + лёгкий film grain/noise против бандинга.",
+      "hyperframes": {
+        "adapters": [
+          "three",
+          "shader-transitions",
+          "css-animations"
+        ],
+        "techniques": "Фрагментный шейдер mesh-gradient в Three.js по window.__hfThreeTime; либо CSS conic/radial градиенты с анимацией background-position; noise overlay.",
+        "catalog_hint": "Фоны, ambient-задники под текст."
+      },
+      "best_for": [
+        "фоны под заголовки",
+        "tech/AI бренды",
+        "интро/аутро",
+        "ambient"
+      ],
+      "avoid": [
+        "информационно-плотные слайды",
+        "ретро-эстетика"
+      ],
+      "prompt_cue": "Сделай фон в стиле aurora/mesh-gradient: размытые перетекающие цветные пятна (фиолет-розовый-бирюза), медленный дрейф и дыхание, лёгкий noise против бандинга.",
+      "pairs_with": [
+        "glassmorphism",
+        "minimal-clean",
+        "holographic"
+      ],
+      "references": [
+        "фоны Stripe",
+        "Linear",
+        "обои Apple/visionOS"
+      ]
+    },
+    {
+      "id": "product-3d",
+      "name": "3D Product Render",
+      "aliases": [
+        "продуктовый 3D",
+        "product viz",
+        "cgi product"
+      ],
+      "category": "3d-webgl",
+      "keywords": [
+        "3d",
+        "продукт",
+        "рендер",
+        "студийный свет",
+        "pbr",
+        "cgi"
+      ],
+      "summary": "Фотореалистичный 3D-объект на студийном свете с акцентом на материал и форму.",
+      "aesthetic": "PBR-материалы, мягкий студийный свет, чистый фон/градиент, отражения и контактные тени.",
+      "mood": "Премиально, чисто, рекламно.",
+      "palette": "Нейтральный фон + цвет самого продукта; деликатные акценты.",
+      "typography": "Минималистичный гротеск, появляется поздно и сдержанно.",
+      "composition": "Объект в центре/по правилу третей, hero-ракурс, орбита камеры.",
+      "signature_effects": [
+        "орбита/облёт камеры",
+        "depth of field",
+        "блики по металлу/стеклу",
+        "разборка на части (exploded view)"
+      ],
+      "motion": "Плавно и дорого: длинные ease на камере, медленное вращение, фокус-пуллы.",
+      "texture": "Реалистичные PBR-текстуры, HDRI-отражения.",
+      "hyperframes": {
+        "adapters": [
+          "three"
+        ],
+        "techniques": "Three.js + GLTF-модель, PBR-материалы, HDRI environment; камера по hf-seek / window.__hfThreeTime; postprocessing bloom/DOF.",
+        "catalog_hint": "Hero-шоты продукта, спецификации."
+      },
+      "best_for": [
+        "реклама гаджетов/упаковки",
+        "автомобили",
+        "люкс",
+        "launch-видео"
+      ],
+      "avoid": [
+        "быстрый мемный контент",
+        "плоские объяснялки"
+      ],
+      "prompt_cue": "Сделай в стиле продуктового 3D-рендера: PBR-материалы, мягкий студийный свет и HDRI-отражения, медленный облёт камеры с depth of field на чистом градиентном фоне.",
+      "pairs_with": [
+        "minimal-clean",
+        "cinematic-title",
+        "holographic"
+      ],
+      "references": [
+        "презентации Apple",
+        "рекламные CGI парфюма",
+        "автопромо"
+      ]
+    },
+    {
+      "id": "low-poly-3d",
+      "name": "Low-Poly 3D",
+      "aliases": [
+        "лоу-поли",
+        "low poly",
+        "полигональный"
+      ],
+      "category": "3d-webgl",
+      "keywords": [
+        "полигоны",
+        "грани",
+        "стилизованный 3d",
+        "flat shading"
+      ],
+      "summary": "Стилизованный 3D из крупных видимых полигонов с flat-shading — лёгкий и дружелюбный объём.",
+      "aesthetic": "Гранёные поверхности, плоское затенение, чёткие фасеты, чистые цвета.",
+      "mood": "Игриво, дружелюбно, легко.",
+      "palette": "Чистые насыщенные цвета, мягкие градиенты по граням.",
+      "typography": "Геометрический гротеск, простая подача.",
+      "composition": "Изометрический или 3/4 ракурс, лёгкие плавающие объекты.",
+      "signature_effects": [
+        "вращение гранёных объектов",
+        "сборка из полигонов",
+        "мягкое покачивание (float)"
+      ],
+      "motion": "Лёгкое и плавное: непрерывное вращение, float, ease-inOut.",
+      "texture": "Без текстур, flat-shading по фасетам.",
+      "hyperframes": {
+        "adapters": [
+          "three"
+        ],
+        "techniques": "Three.js MeshStandardMaterial с flatShading:true; низкополигональные меши; вращение/float по __hfThreeTime.",
+        "catalog_hint": "Дружелюбные 3D-сцены, иконки-объекты."
+      },
+      "best_for": [
+        "игровой/инди контент",
+        "образование",
+        "дружелюбные бренды",
+        "explainer"
+      ],
+      "avoid": [
+        "фотореализм",
+        "luxury-реклама"
+      ],
+      "prompt_cue": "Сделай в стиле low-poly 3D: гранёные объекты с flat-shading, чистые насыщенные цвета, мягкое вращение и покачивание в изометрии.",
+      "pairs_with": [
+        "isometric",
+        "flat-material",
+        "claymorphism"
+      ],
+      "references": [
+        "инди-игры",
+        "иллюстрации Timothy J. Reynolds",
+        "explainer-студии"
+      ]
+    },
+    {
+      "id": "isometric",
+      "name": "Isometric",
+      "aliases": [
+        "изометрия",
+        "isometric",
+        "2.5d"
+      ],
+      "category": "3d-webgl",
+      "keywords": [
+        "изометрия",
+        "сцена",
+        "город",
+        "схема",
+        "2.5d",
+        "diorama"
+      ],
+      "summary": "Псевдообъёмные сцены в изометрической проекции — мини-диорамы систем и процессов.",
+      "aesthetic": "Параллельная проекция под 30°, аккуратные кубические объекты, ясная глубина без перспективы.",
+      "mood": "Структурно, понятно, увлекательно.",
+      "palette": "Чистые цвета с лёгкими градиентами граней, мягкие тени.",
+      "typography": "Аккуратные подписи-выноски, гротеск.",
+      "composition": "Диорама/сцена с потоками между объектами, слои по глубине.",
+      "signature_effects": [
+        "появление блоков снизу-вверх",
+        "потоки/частицы между узлами",
+        "разворачивание сцены",
+        "слой за слоем build"
+      ],
+      "motion": "Поэтапная сборка с stagger, плавные потоки данных, мягкий ease.",
+      "texture": "Плоско-стилизованно, минимальные тени.",
+      "hyperframes": {
+        "adapters": [
+          "three",
+          "gsap",
+          "css-animations"
+        ],
+        "techniques": "Three.js OrthographicCamera для истинной изометрии, либо CSS transform: rotateX(60deg) rotateZ(45deg); GSAP stagger на сборку.",
+        "catalog_hint": "Схемы инфраструктуры, how-it-works."
+      },
+      "best_for": [
+        "объяснение систем/архитектуры",
+        "fintech/SaaS",
+        "how-it-works",
+        "карты процессов"
+      ],
+      "avoid": [
+        "эмоциональный сторителлинг",
+        "фотореализм"
+      ],
+      "prompt_cue": "Сделай в изометрическом стиле: сцена-диорама под 30°, кубические объекты, поэтапная сборка блоков снизу и потоки частиц между узлами.",
+      "pairs_with": [
+        "low-poly-3d",
+        "data-viz",
+        "flat-material"
+      ],
+      "references": [
+        "объяснялки SaaS-инфраструктуры",
+        "изометрические схемы Stripe/AWS"
+      ]
+    },
+    {
+      "id": "shader-art",
+      "name": "Raymarching / Shader Art",
+      "aliases": [
+        "шейдерный арт",
+        "raymarching",
+        "fragment shader",
+        "GLSL"
+      ],
+      "category": "3d-webgl",
+      "keywords": [
+        "шейдер",
+        "glsl",
+        "процедурно",
+        "raymarch",
+        "noise",
+        "abstract"
+      ],
+      "summary": "Полностью процедурные WebGL-картины: бесконечные формы, метаболы и узоры из математики.",
+      "aesthetic": "Гладкие процедурные поверхности, метаболы, домены искажения, плавные цветовые поля.",
+      "mood": "Гипнотично, технологично, абстрактно.",
+      "palette": "Плавные процедурные градиенты, неон или монохром.",
+      "typography": "Минимум текста, тонкий гротеск поверх.",
+      "composition": "Полноэкранное процедурное поле, контент поверх — опционален.",
+      "signature_effects": [
+        "raymarched SDF-формы",
+        "domain warping",
+        "fbm-noise поля",
+        "метаболы",
+        "плавные морфы"
+      ],
+      "motion": "Бесконечная плавная эволюция по времени-юниформу, без явных кадров.",
+      "texture": "Чисто математическая, без растровых ассетов.",
+      "hyperframes": {
+        "adapters": [
+          "three",
+          "shader-transitions"
+        ],
+        "techniques": "Фрагментный GLSL-шейдер на полноэкранном quad в Three.js; uniform времени = window.__hfThreeTime для детерминизма; шейдерные переходы между сценами.",
+        "catalog_hint": "@hyperframes/shader-transitions, абстрактные задники."
+      },
+      "best_for": [
+        "tech/AI/crypto бренды",
+        "музыкальные визуалы",
+        "абстрактные интро",
+        "переходы"
+      ],
+      "avoid": [
+        "информативные слайды",
+        "детский контент"
+      ],
+      "prompt_cue": "Сделай в стиле shader art: полноэкранный фрагментный GLSL-шейдер с raymarched-формами и domain warping, плавная процедурная эволюция по времени, неоновая палитра.",
+      "pairs_with": [
+        "aurora-gradient",
+        "neon-cyberpunk",
+        "holographic"
+      ],
+      "references": [
+        "Shadertoy",
+        "Inigo Quilez",
+        "визуалы концертов"
+      ]
+    },
+    {
+      "id": "fluid-sim",
+      "name": "Liquid / Fluid Simulation",
+      "aliases": [
+        "флюид",
+        "жидкость",
+        "fluid",
+        "ink",
+        "smoke"
+      ],
+      "category": "3d-webgl",
+      "keywords": [
+        "жидкость",
+        "дым",
+        "чернила",
+        "флюид",
+        "smoke",
+        "ink",
+        "metaball"
+      ],
+      "summary": "Текучие чернила, дым и жидкие массы, реагирующие на движение — органичная динамика.",
+      "aesthetic": "Завихрения жидкости/дыма, чернильные расплывы, метаболы, перетекание цвета.",
+      "mood": "Органично, чувственно, премиально.",
+      "palette": "Насыщенные перетекающие цвета на тёмном или цветной дым на светлом.",
+      "typography": "Минимальный текст, появляется сквозь жидкость.",
+      "composition": "Полноэкранная динамика, текст 'проявляется' внутри потока.",
+      "signature_effects": [
+        "навье-стокс флюид",
+        "чернильные расплывы",
+        "метаболы/слияние капель",
+        "реакция на курсор/движение"
+      ],
+      "motion": "Непрерывно и органично: турбулентность, медленное оседание, плавные слияния.",
+      "texture": "Гладкие градиенты жидкости, иногда зерно.",
+      "hyperframes": {
+        "adapters": [
+          "three",
+          "shader-transitions"
+        ],
+        "techniques": "GPU fluid-solver на шейдерах в Three.js (Stam Navier-Stokes) либо предрендер-секвенция; время по __hfThreeTime; metaball через threshold-шейдер.",
+        "catalog_hint": "Жидкие переходы, реактивные фоны."
+      },
+      "best_for": [
+        "beauty/парфюм",
+        "напитки",
+        "арт-интро",
+        "музыкальные визуалы"
+      ],
+      "avoid": [
+        "строгие данные/дашборды",
+        "быстрый текстовый контент"
+      ],
+      "prompt_cue": "Сделай в стиле fluid simulation: текучие чернила и дым с завихрениями и метаболами, насыщенные перетекающие цвета, текст медленно проявляется сквозь поток.",
+      "pairs_with": [
+        "shader-art",
+        "aurora-gradient",
+        "product-3d"
+      ],
+      "references": [
+        "WebGL fluid demos (Pavel Dobryakov)",
+        "реклама напитков",
+        "чернильные интро"
+      ]
+    },
+    {
+      "id": "particle-systems",
+      "name": "Particle Systems",
+      "aliases": [
+        "частицы",
+        "particles",
+        "particle flow",
+        "point cloud"
+      ],
+      "category": "3d-webgl",
+      "keywords": [
+        "частицы",
+        "точки",
+        "облако",
+        "рой",
+        "morph",
+        "GPGPU"
+      ],
+      "summary": "Тысячи точек, собирающиеся в формы, текст и облака — рой как материал.",
+      "aesthetic": "Светящиеся точки/искры, формирование объектов из частиц, морфинг между формами.",
+      "mood": "Технологично, магически, динамично.",
+      "palette": "Светящиеся частицы на тёмном фоне, неон или монохром.",
+      "typography": "Текст 'собирается' из частиц.",
+      "composition": "Тёмное пространство-сцена, частицы образуют центральный объект.",
+      "signature_effects": [
+        "формирование текста/лого из частиц",
+        "морф между формами",
+        "взрыв/рассыпание",
+        "поток по кривой",
+        "звёздное поле"
+      ],
+      "motion": "Плавное притяжение к цели + турбулентность, easing на сборку/распад.",
+      "texture": "Аддитивное свечение точек, лёгкий bloom.",
+      "hyperframes": {
+        "adapters": [
+          "three"
+        ],
+        "techniques": "Three.js Points + GPGPU/буферы позиций; морф между target-позициями по __hfThreeTime; AdditiveBlending + bloom postprocessing.",
+        "catalog_hint": "Сборка логотипа, звёздные интро."
+      },
+      "best_for": [
+        "tech/AI бренды",
+        "интро с логотипом",
+        "data-сторителлинг",
+        "музыкальные визуалы"
+      ],
+      "avoid": [
+        "спокойный editorial",
+        "ретро-аналог"
+      ],
+      "prompt_cue": "Сделай в стиле particle systems: тысячи светящихся частиц на тёмном фоне собираются в логотип/текст, морфят между формами и рассыпаются, аддитивное свечение и bloom.",
+      "pairs_with": [
+        "shader-art",
+        "neon-cyberpunk",
+        "data-viz"
+      ],
+      "references": [
+        "интро tech-конференций",
+        "three.js particle demos",
+        "music visualizers"
+      ]
+    },
+    {
+      "id": "displacement-distortion",
+      "name": "Displacement / Distortion",
+      "aliases": [
+        "дисторшн",
+        "displacement",
+        "RGB shift",
+        "искажение"
+      ],
+      "category": "3d-webgl",
+      "keywords": [
+        "искажение",
+        "rgb сдвиг",
+        "warp",
+        "ripple",
+        "liquid distortion",
+        "hover"
+      ],
+      "summary": "Изображения и текст искажаются картами смещения — рябь, волны, хроматический сдвиг.",
+      "aesthetic": "Текучие искажения фото, RGB-расщепление, рябь по поверхности, 'жидкие' переходы между изображениями.",
+      "mood": "Стильно, динамично, дорого-модно.",
+      "palette": "Зависит от контента; акцент на хроматическом сдвиге краёв.",
+      "typography": "Текст с лёгким warp/ripple на входе.",
+      "composition": "Фуллскрин-изображения с искажающими переходами, галереи.",
+      "signature_effects": [
+        "displacement-переход между фото",
+        "RGB/chromatic aberration",
+        "ripple от точки",
+        "liquid hover-warp"
+      ],
+      "motion": "Резко-плавно: быстрый всплеск искажения и стабилизация, ease-out.",
+      "texture": "Карты смещения (noise/изображение) управляют деформацией.",
+      "hyperframes": {
+        "adapters": [
+          "shader-transitions",
+          "three"
+        ],
+        "techniques": "Шейдер с displacementMap и uniform прогресса; @hyperframes/shader-transitions для переходов; chromatic aberration в postprocessing.",
+        "catalog_hint": "Шейдерные переходы между клипами/фото."
+      },
+      "best_for": [
+        "портфолио/галереи",
+        "fashion",
+        "музыкальные клипы",
+        "переходы между сценами"
+      ],
+      "avoid": [
+        "строгий корпоратив",
+        "плотные данные"
+      ],
+      "prompt_cue": "Сделай в стиле displacement/distortion: переходы между фото через карту смещения, хроматический RGB-сдвиг по краям и ripple-искажение, быстрый всплеск и стабилизация.",
+      "pairs_with": [
+        "glitch",
+        "fluid-sim",
+        "editorial-magazine"
+      ],
+      "references": [
+        "сайты Awwwards",
+        "WebGL image transitions",
+        "fashion-клипы"
+      ]
+    },
+    {
+      "id": "holographic",
+      "name": "Holographic / Iridescent",
+      "aliases": [
+        "голография",
+        "перламутр",
+        "iridescent",
+        "foil",
+        "chrome"
+      ],
+      "category": "3d-webgl",
+      "keywords": [
+        "голограмма",
+        "перламутр",
+        "хром",
+        "фольга",
+        "iridescent",
+        "y2k",
+        "shiny"
+      ],
+      "summary": "Переливающиеся радужные поверхности — голографическая фольга, перламутр, жидкий хром.",
+      "aesthetic": "Радужные градиенты, меняющиеся от угла, металлический хром, блики фольги.",
+      "mood": "Футуристично, премиально, модно.",
+      "palette": "Радужный спектр (cyan-magenta-lime) + хром/серебро.",
+      "typography": "Хромированный/фольгированный жирный гротеск.",
+      "composition": "Крупные блестящие объекты/текст на тёмном или нейтральном фоне.",
+      "signature_effects": [
+        "iridescent shift по углу",
+        "liquid chrome",
+        "foil-блики",
+        "анимированный градиент-мап"
+      ],
+      "motion": "Плавное перетекание переливов, медленное вращение хромированных форм.",
+      "texture": "Reflective/iridescent шейдер, env-mapping.",
+      "hyperframes": {
+        "adapters": [
+          "three",
+          "css-animations"
+        ],
+        "techniques": "Three.js MeshPhysicalMaterial с iridescence + env-map; для плоских — CSS conic-gradient + background-clip:text анимированный; chrome через reflective env.",
+        "catalog_hint": "Хром-текст, перламутровые объекты."
+      },
+      "best_for": [
+        "fashion/beauty",
+        "Y2K-бренды",
+        "музыка",
+        "премиум-лейблы"
+      ],
+      "avoid": [
+        "строгий B2B",
+        "образовательный минимализм"
+      ],
+      "prompt_cue": "Сделай в стиле holographic/iridescent: переливающиеся радужные и жидко-хромовые поверхности, фольга-блики, медленное вращение и перетекание переливов на тёмном фоне.",
+      "pairs_with": [
+        "y2k",
+        "neon-cyberpunk",
+        "product-3d"
+      ],
+      "references": [
+        "обложки в стиле chrome",
+        "Y2K-ревайвл",
+        "holographic foil packaging"
+      ]
+    },
+    {
+      "id": "retro-vhs",
+      "name": "Retro VHS / Analog",
+      "aliases": [
+        "ретро VHS",
+        "аналог",
+        "вхс",
+        "tape",
+        "90s"
+      ],
+      "category": "texture-era",
+      "keywords": [
+        "vhs",
+        "ретро",
+        "90е",
+        "плёнка",
+        "tracking",
+        "scanlines",
+        "analog"
+      ],
+      "summary": "Эстетика видеокассеты: трекинг-полосы, дрожь, хроматический шум и дата-штамп.",
+      "aesthetic": "Сканлайны, tracking-искажения, размытые края, RGB-расщепление, экранный date-stamp.",
+      "mood": "Ностальгично, тепло, ламповый трэш.",
+      "palette": "Выцветшие тёплые тона, перенасыщенные magenta/cyan артефакты.",
+      "typography": "Пиксельный/OSD-шрифт камеры, моноширинный date-time.",
+      "composition": "4:3 ощущение, OSD-элементы по углам (REC, дата, таймкод).",
+      "signature_effects": [
+        "tracking-полосы",
+        "RGB chromatic shift",
+        "сканлайны",
+        "wobble/jitter",
+        "REC-индикатор"
+      ],
+      "motion": "Дрожь и проскальзывание ленты, periodic glitch, нестабильный кадр.",
+      "texture": "Видеошум, зерно, мягкая расфокусировка.",
+      "hyperframes": {
+        "adapters": [
+          "shader-transitions",
+          "css-animations",
+          "three"
+        ],
+        "techniques": "Постобработка-шейдер: scanlines + chromatic offset + noise по __hfThreeTime; CSS-оверлеи OSD; mix-blend для полос.",
+        "catalog_hint": "Аналоговый grade-оверлей поверх видео."
+      },
+      "best_for": [
+        "ретро/ностальгия",
+        "музыка",
+        "streetwear",
+        "мемный контент"
+      ],
+      "avoid": [
+        "чистый корпоратив",
+        "медицинский/финансовый официоз"
+      ],
+      "prompt_cue": "Сделай в ретро-VHS стиле: сканлайны, tracking-полосы, RGB-сдвиг, видеошум и OSD date-stamp с REC, дрожащий нестабильный кадр в ощущении 4:3.",
+      "pairs_with": [
+        "glitch",
+        "vaporwave",
+        "film-grain"
+      ],
+      "references": [
+        "домашнее видео 90х",
+        "клипы lo-fi",
+        "ретро-монтаж"
+      ]
+    },
+    {
+      "id": "vaporwave",
+      "name": "Vaporwave / Synthwave",
+      "aliases": [
+        "вейпорвейв",
+        "синтвейв",
+        "retrowave",
+        "outrun",
+        "80s"
+      ],
+      "category": "texture-era",
+      "keywords": [
+        "неон",
+        "ретровейв",
+        "сетка",
+        "закат",
+        "80е",
+        "outrun",
+        "grid sun"
+      ],
+      "summary": "Неоновая ретро-футуристика 80-х: лазерные сетки, градиентный закат, мрамор и пальмы.",
+      "aesthetic": "Перспективная неоновая сетка, солнце с полосами, фиолетово-розовый закат, греческие бюсты, хром.",
+      "mood": "Ностальгически-мечтательно, иронично, неоново.",
+      "palette": "Фиолетовый, hot-pink, cyan, индиго; неоновое свечение.",
+      "typography": "Хром/неон, японская катакана как декор, 80-е жирный курсив.",
+      "composition": "Центральная перспектива (горизонт+сетка), симметрия, солнце в центре.",
+      "signature_effects": [
+        "бегущая неоновая grid-floor",
+        "солнце с горизонтальными полосами",
+        "неоновое свечение",
+        "хром-текст"
+      ],
+      "motion": "Бесконечный полёт вперёд по сетке, плавное парение объектов, неоновая пульсация.",
+      "texture": "Неоновый glow, лёгкий VHS-шум, звёздное небо.",
+      "hyperframes": {
+        "adapters": [
+          "three",
+          "css-animations",
+          "shader-transitions"
+        ],
+        "techniques": "Three.js перспективная grid-плоскость с прокруткой UV; неоновый bloom; CSS conic/linear для солнца-полос; время по __hfThreeTime.",
+        "catalog_hint": "Ретро-неоновый задник, интро."
+      },
+      "best_for": [
+        "музыка/电子",
+        "гейминг",
+        "ностальгия 80х",
+        "ивенты"
+      ],
+      "avoid": [
+        "серьёзный корпоратив",
+        "минимализм"
+      ],
+      "prompt_cue": "Сделай в стиле synthwave/vaporwave: неоновая перспективная сетка-пол, солнце с горизонтальными полосами, фиолетово-розовый закат, хром-текст и неоновое свечение, бесконечный полёт вперёд.",
+      "pairs_with": [
+        "neon-cyberpunk",
+        "retro-vhs",
+        "holographic"
+      ],
+      "references": [
+        "обложки synthwave",
+        "эстетика Outrun",
+        "Kavinsky/Drive"
+      ]
+    },
+    {
+      "id": "y2k",
+      "name": "Y2K / Frutiger Aero",
+      "aliases": [
+        "y2k",
+        "фрутигер аэро",
+        "2000s",
+        "aqua",
+        "bubble"
+      ],
+      "category": "texture-era",
+      "keywords": [
+        "y2k",
+        "пузыри",
+        "глянец",
+        "aqua",
+        "хром",
+        "2000е",
+        "gel"
+      ],
+      "summary": "Глянцевая эстетика начала 2000-х: gel-кнопки, пузыри, хром, аква-блики и оптимизм.",
+      "aesthetic": "Глянцевые объёмные иконки, пузыри, капли воды, хром, лучи света, чистое небо.",
+      "mood": "Оптимистично, технооптимизм, ярко и наивно.",
+      "palette": "Aqua-голубой, зелёный, хром-серебро, белые блики.",
+      "typography": "Округлый глянцевый sans с бликом, иногда squishy.",
+      "composition": "Центральные блестящие объекты, лучи, отражения, лёгкость.",
+      "signature_effects": [
+        "gel/aqua блики",
+        "пузыри и капли",
+        "хром-объекты",
+        "lens flare",
+        "стеклянные кнопки"
+      ],
+      "motion": "Упруго и весело: bounce, парящие пузыри, блики бегут по поверхности.",
+      "texture": "Глянец, отражения, прозрачные капли.",
+      "hyperframes": {
+        "adapters": [
+          "three",
+          "css-animations",
+          "lottie"
+        ],
+        "techniques": "Glossy-материалы Three.js (clearcoat) или CSS-градиентные блики + radial highlights; Lottie для пузырей; bounce easing.",
+        "catalog_hint": "Глянцевые кнопки/иконки, оптимистичные интро."
+      },
+      "best_for": [
+        "ностальгия 2000х",
+        "молодёжные бренды",
+        "fashion",
+        "музыка"
+      ],
+      "avoid": [
+        "строгий B2B",
+        "матовый минимализм"
+      ],
+      "prompt_cue": "Сделай в стиле Y2K/Frutiger Aero: глянцевые gel-объекты с аква-бликами, пузыри и капли воды, хром и lens flare, упругое весёлое движение на фоне чистого неба.",
+      "pairs_with": [
+        "holographic",
+        "claymorphism",
+        "vaporwave"
+      ],
+      "references": [
+        "iMac/Aqua UI",
+        "обои Windows Vista",
+        "2000s pop-эстетика"
+      ]
+    },
+    {
+      "id": "risograph",
+      "name": "Risograph / Print",
+      "aliases": [
+        "ризограф",
+        "riso",
+        "печать",
+        "screenprint",
+        "halftone print"
+      ],
+      "category": "texture-era",
+      "keywords": [
+        "ризограф",
+        "печать",
+        "наложение",
+        "оверпринт",
+        "грубая фактура",
+        "spot color"
+      ],
+      "summary": "Эстетика трафаретной/ризо-печати: ограниченные spot-цвета, мисрегистрация и зернистая текстура.",
+      "aesthetic": "2-3 spot-цвета с наложением (multiply), смещение слоёв (misregistration), бумажная фактура и зерно.",
+      "mood": "Тепло, рукотворно, инди-арт.",
+      "palette": "Ограниченные ризо-цвета: флуоресцентный розовый, синий, жёлтый; наложения дают доп. оттенки.",
+      "typography": "Гротеск или рисованный шрифт, с лёгким сдвигом красок.",
+      "composition": "Плакатная, крупные формы, видимые слои печати.",
+      "signature_effects": [
+        "misregistration сдвиг слоёв",
+        "halftone-точки",
+        "overprint multiply",
+        "бумажное зерно"
+      ],
+      "motion": "Сдержанно: слои въезжают с лёгким рассинхроном, как печать в два прогона.",
+      "texture": "Зернистая бумага, неровная заливка, точечный растр.",
+      "hyperframes": {
+        "adapters": [
+          "css-animations",
+          "shader-transitions"
+        ],
+        "techniques": "Дублировать слой на 2-3 цвета с mix-blend-mode:multiply и небольшим offset; halftone-шейдер; grain-overlay PNG.",
+        "catalog_hint": "Постерные интро, инди-обложки."
+      },
+      "best_for": [
+        "арт/культура",
+        "инди-музыка",
+        "плакаты",
+        "zine-эстетика"
+      ],
+      "avoid": [
+        "хайтек-реализм",
+        "luxury-глянец"
+      ],
+      "prompt_cue": "Сделай в стиле ризографа: 2-3 spot-цвета с overprint multiply и лёгкой мисрегистрацией, halftone-точки и бумажное зерно, слои въезжают с рассинхроном как печать в два прогона.",
+      "pairs_with": [
+        "halftone-comic",
+        "bauhaus",
+        "cutout-collage"
+      ],
+      "references": [
+        "ризо-студии",
+        "инди-плакаты",
+        "zine-культура"
+      ]
+    },
+    {
+      "id": "glitch",
+      "name": "Glitch / Datamosh",
+      "aliases": [
+        "глитч",
+        "datamosh",
+        "сбой",
+        "digital error",
+        "pixel sorting"
+      ],
+      "category": "texture-era",
+      "keywords": [
+        "глитч",
+        "сбой",
+        "datamosh",
+        "rgb split",
+        "pixel sort",
+        "corruption"
+      ],
+      "summary": "Эстетика цифрового сбоя: разрывы кадра, RGB-расщепление, datamosh и пиксельная сортировка.",
+      "aesthetic": "Блочные смещения, RGB-сдвиг, развалившиеся пиксели, цифровой шум, 'битый' кадр.",
+      "mood": "Тревожно, дерзко, кибер-агрессивно.",
+      "palette": "Тёмный фон + RGB-каналы (red/cyan), кислотные вспышки.",
+      "typography": "Моноширинный/техно-шрифт с дрожью и дублями.",
+      "composition": "Резкие разрезы кадра, наезжающие блоки, нестабильность.",
+      "signature_effects": [
+        "RGB channel split",
+        "block displacement",
+        "datamosh smear",
+        "pixel sorting",
+        "scan glitch"
+      ],
+      "motion": "Рвано и резко: микро-вспышки глитча на акцентах/битах, steps()-дёрганье.",
+      "texture": "Цифровой шум, артефакты компрессии.",
+      "hyperframes": {
+        "adapters": [
+          "shader-transitions",
+          "three",
+          "css-animations"
+        ],
+        "techniques": "Шейдер: time-based RGB offset + block displacement по noise; триггерить всплески на ключевых data-start; pixel-sort как post-эффект.",
+        "catalog_hint": "Глитч-переходы между клипами, акценты на бите."
+      },
+      "best_for": [
+        "музыка/электроника",
+        "tech/cyber бренды",
+        "трейлеры",
+        "хук-акценты"
+      ],
+      "avoid": [
+        "спокойный wellness",
+        "детский контент"
+      ],
+      "prompt_cue": "Сделай в стиле glitch: RGB channel split, блочные смещения и datamosh-смазы, пиксельная сортировка, рваные всплески глитча на битах с steps()-дёрганьем.",
+      "pairs_with": [
+        "retro-vhs",
+        "neon-cyberpunk",
+        "brutalism-web"
+      ],
+      "references": [
+        "datamosh-клипы",
+        "cyberpunk-трейлеры",
+        "glitch art"
+      ]
+    },
+    {
+      "id": "halftone-comic",
+      "name": "Halftone / Comic / Pop-Art",
+      "aliases": [
+        "халфтон",
+        "комикс",
+        "поп-арт",
+        "ben-day",
+        "pop art"
+      ],
+      "category": "texture-era",
+      "keywords": [
+        "комикс",
+        "точки",
+        "халфтон",
+        "поп-арт",
+        "ben day",
+        "speech bubble"
+      ],
+      "summary": "Комикс/поп-арт: растровые точки Ben-Day, жирные контуры, выноски и крупные восклицания.",
+      "aesthetic": "Halftone-точки, толстые чёрные обводки, плоские яркие заливки, 'POW!'-выноски и спидлайны.",
+      "mood": "Громко, весело, динамично.",
+      "palette": "Яркие первичные цвета + чёрные контуры (Lichtenstein).",
+      "typography": "Комиксовый жирный шрифт, заглавные восклицания.",
+      "composition": "Панели-кадры, спидлайны, фокус-взрывы, диагонали.",
+      "signature_effects": [
+        "Ben-Day точки",
+        "комикс-панели/раскадровка",
+        "спидлайны",
+        "POW-выноски",
+        "zoom-удар"
+      ],
+      "motion": "Резко и ударно: pop-in элементов, panel-cut переходы, шейк на ударах.",
+      "texture": "Растровый halftone, печатное зерно.",
+      "hyperframes": {
+        "adapters": [
+          "css-animations",
+          "shader-transitions",
+          "gsap"
+        ],
+        "techniques": "Halftone-шейдер или SVG-паттерн точек; панели через CSS grid + GSAP cut; спидлайны как анимированный radial SVG.",
+        "catalog_hint": "Комикс-интро, ударные акценты."
+      },
+      "best_for": [
+        "развлечения",
+        "спорт/энергетики",
+        "детский/подростковый",
+        "анонсы"
+      ],
+      "avoid": [
+        "luxury",
+        "строгий минимализм"
+      ],
+      "prompt_cue": "Сделай в стиле комикс/поп-арт: halftone-точки Ben-Day, толстые чёрные контуры, яркие заливки, панели-кадры со спидлайнами и POW-выносками, ударные pop-in и шейк.",
+      "pairs_with": [
+        "risograph",
+        "kinetic-typography",
+        "flat-material"
+      ],
+      "references": [
+        "Roy Lichtenstein",
+        "ретро-комиксы",
+        "поп-арт постеры"
+      ]
+    },
+    {
+      "id": "film-grain",
+      "name": "Film Grain / Analog Cinema",
+      "aliases": [
+        "киноплёнка",
+        "грейн",
+        "35мм",
+        "analog film",
+        "cinematic"
+      ],
+      "category": "texture-era",
+      "keywords": [
+        "плёнка",
+        "грейн",
+        "35мм",
+        "кино",
+        "гало",
+        "light leak",
+        "letterbox"
+      ],
+      "summary": "Тёплая аналоговая киноэстетика: зерно 35мм, лёгкие гало, светопротечки и кинематографичный грейд.",
+      "aesthetic": "Плёночное зерно, мягкие highlights, light leaks, halation, letterbox 2.39:1.",
+      "mood": "Тепло, ностальгично, кинематографично.",
+      "palette": "Тёплый грейд, мягкие тени, приглушённые насыщенности (teal&orange по вкусу).",
+      "typography": "Сдержанные кино-титры, тонкий гротеск/serif.",
+      "composition": "Широкий кадр с letterbox, кинокомпозиция по третям.",
+      "signature_effects": [
+        "35мм зерно",
+        "light leaks",
+        "halation вокруг светов",
+        "gate weave",
+        "letterbox bars"
+      ],
+      "motion": "Плавно и дорого: медленные dolly/zoom, мягкие dissolve, лёгкое дрожание кадра.",
+      "texture": "Органическое зерно, мягкая дымка.",
+      "hyperframes": {
+        "adapters": [
+          "shader-transitions",
+          "css-animations",
+          "three"
+        ],
+        "techniques": "Grain+halation post-шейдер по __hfThreeTime; letterbox CSS-плашки; cross-dissolve через shader-transitions; LUT-грейд.",
+        "catalog_hint": "Кинооверлей поверх видео, тёплый грейд."
+      },
+      "best_for": [
+        "сторителлинг/бренд-фильмы",
+        "travel/lifestyle",
+        "трейлеры",
+        "тёплая ностальгия"
+      ],
+      "avoid": [
+        "технические дашборды",
+        "резкий цифровой глитч"
+      ],
+      "prompt_cue": "Сделай в кинематографичном плёночном стиле: зерно 35мм, halation вокруг светов, light leaks и letterbox 2.39:1, тёплый грейд, медленные dolly и мягкие dissolve.",
+      "pairs_with": [
+        "editorial-magazine",
+        "cinematic-title",
+        "minimal-clean"
+      ],
+      "references": [
+        "Kodak 35мм look",
+        "бренд-фильмы",
+        "travel-видео"
+      ]
+    },
+    {
+      "id": "data-viz",
+      "name": "Data-Viz / Infographic Motion",
+      "aliases": [
+        "инфографика",
+        "data viz",
+        "дашборд",
+        "charts",
+        "bar race"
+      ],
+      "category": "motion-genre",
+      "keywords": [
+        "графики",
+        "данные",
+        "инфографика",
+        "диаграмма",
+        "kpi",
+        "dashboard",
+        "bar chart race"
+      ],
+      "summary": "Анимированные данные: графики, счётчики и дашборды, рассказывающие историю чисел.",
+      "aesthetic": "Чистые диаграммы, крупные числа-счётчики, аккуратные оси и подписи, акцентные цвета по сериям.",
+      "mood": "Чётко, убедительно, информативно.",
+      "palette": "Нейтральная база + 2-4 акцентных цвета по сериям данных.",
+      "typography": "Табличный гротеск (Inter/Roboto Mono для чисел), ясная иерархия.",
+      "composition": "Сетка дашборда, фокус на одном инсайте за раз.",
+      "signature_effects": [
+        "рост баров/линий",
+        "count-up числа",
+        "bar chart race",
+        "появление осей и подписей",
+        "highlight инсайта"
+      ],
+      "motion": "Поэтапно и осмысленно: draw-on линий, count-up с ease-out, стаггер серий.",
+      "texture": "Плоско и чисто, минимум декора.",
+      "hyperframes": {
+        "adapters": [
+          "gsap",
+          "css-animations",
+          "three"
+        ],
+        "techniques": "SVG-графики + GSAP draw/scaleY с детерминированным seek; count-up по прогрессу таймлайна; готовый блок каталога data-chart.",
+        "catalog_hint": "npx hyperframes add data-chart; bar/line/race."
+      },
+      "best_for": [
+        "отчёты/финансы",
+        "B2B/SaaS метрики",
+        "научпоп",
+        "новости-цифры"
+      ],
+      "avoid": [
+        "чистый арт без смысла",
+        "эмоциональный нарратив без данных"
+      ],
+      "prompt_cue": "Сделай в стиле data-viz: чистые анимированные графики с draw-on линиями и растущими барами, count-up чисел, акцент на одном инсайте за раз, табличный шрифт.",
+      "pairs_with": [
+        "swiss-international",
+        "isometric",
+        "flat-material"
+      ],
+      "references": [
+        "каталог HyperFrames data-chart",
+        "bar chart race видео",
+        "дашборды Stripe"
+      ]
+    },
+    {
+      "id": "cutout-collage",
+      "name": "Cutout / Paper / Collage",
+      "aliases": [
+        "коллаж",
+        "бумага",
+        "вырезки",
+        "cutout",
+        "scrapbook",
+        "mixed media"
+      ],
+      "category": "motion-genre",
+      "keywords": [
+        "коллаж",
+        "вырезки",
+        "бумага",
+        "scrapbook",
+        "mixed media",
+        "stop motion"
+      ],
+      "summary": "Аналоговый коллаж из вырезок: бумажные слои, рваные края, стоп-моушн-обаяние.",
+      "aesthetic": "Вырезанные фрагменты фото/журналов, рваные края, бумажные тени, разнородные текстуры вместе.",
+      "mood": "Рукотворно, тепло, инди/панк.",
+      "palette": "Эклектичная, как из журналов; винтажные тона + акцентные вырезки.",
+      "typography": "Микс шрифтов 'вырезанных из газет', рукописные пометки.",
+      "composition": "Слоистый хаос с балансом, наклеенные элементы, рамки скотча.",
+      "signature_effects": [
+        "stop-motion подёргивание",
+        "наклеивание/отрывание слоёв",
+        "бумажные тени",
+        "поворот вырезок"
+      ],
+      "motion": "Рвано-обаятельно: low-fps stop-motion (steps), элементы 'прыгают' покадрово.",
+      "texture": "Бумага, скотч, ксерокс-зерно, рваные края.",
+      "hyperframes": {
+        "adapters": [
+          "css-animations",
+          "gsap"
+        ],
+        "techniques": "PNG-вырезки со слоями + drop-shadow; steps()-анимация для stop-motion ощущения; лёгкий rotate jitter.",
+        "catalog_hint": "Скрапбук-интро, mixed-media вставки."
+      },
+      "best_for": [
+        "инди/арт",
+        "музыка",
+        "документалки",
+        "крафтовые бренды"
+      ],
+      "avoid": [
+        "хайтек-реализм",
+        "строгий корпоратив"
+      ],
+      "prompt_cue": "Сделай в стиле бумажного коллажа: вырезки с рваными краями и бумажными тенями, эклектичный микс шрифтов, stop-motion подёргивание на низком fps.",
+      "pairs_with": [
+        "risograph",
+        "halftone-comic",
+        "film-grain"
+      ],
+      "references": [
+        "Monty Python cutout",
+        "zine-коллажи",
+        "Terry Gilliam анимация"
+      ]
+    },
+    {
+      "id": "liquid-morph",
+      "name": "Liquid Morph / Blob",
+      "aliases": [
+        "морфинг",
+        "блоб",
+        "blob",
+        "liquid shapes",
+        "gooey"
+      ],
+      "category": "motion-genre",
+      "keywords": [
+        "морф",
+        "блоб",
+        "плавные формы",
+        "gooey",
+        "organic",
+        "shape morph"
+      ],
+      "summary": "Плавно перетекающие органические формы и blob'ы, морфящие друг в друга.",
+      "aesthetic": "Мягкие аморфные формы без углов, gooey-слияния, плавные SVG-морфы, сочные заливки.",
+      "mood": "Дружелюбно, современно, плавно.",
+      "palette": "Яркие плоские или градиентные заливки, сочно и оптимистично.",
+      "typography": "Округлый гротеск, текст внутри/поверх форм.",
+      "composition": "Крупные перетекающие формы как фон/маски для контента.",
+      "signature_effects": [
+        "SVG path morphing",
+        "gooey-слияние (SVG filter)",
+        "blob-маски для фото/видео",
+        "плавная пульсация"
+      ],
+      "motion": "Очень плавно: непрерывный морф по таймлайну, ease-inOut, дыхание форм.",
+      "texture": "Плоско или мягкий градиент.",
+      "hyperframes": {
+        "adapters": [
+          "gsap",
+          "css-animations"
+        ],
+        "techniques": "GSAP MorphSVG-подход (морф между path) с детерминированным seek; SVG feGaussianBlur+feColorMatrix для gooey; blob как clip-path/mask.",
+        "catalog_hint": "Морф-маски, плавные интро."
+      },
+      "best_for": [
+        "стартапы/приложения",
+        "дружелюбные бренды",
+        "интро",
+        "маски для медиа"
+      ],
+      "avoid": [
+        "строгий editorial",
+        "технический реализм"
+      ],
+      "prompt_cue": "Сделай в стиле liquid morph/blob: органические аморфные формы, плавно морфящие друг в друга, gooey-слияния и blob-маски для медиа, мягкое дыхание форм.",
+      "pairs_with": [
+        "aurora-gradient",
+        "flat-material",
+        "claymorphism"
+      ],
+      "references": [
+        "blob-тренд 2019-2021",
+        "брендинг стартапов",
+        "gooey SVG demos"
+      ]
+    },
+    {
+      "id": "cinematic-title",
+      "name": "Cinematic Title Sequence",
+      "aliases": [
+        "кино-титры",
+        "title sequence",
+        "трейлер",
+        "opening credits"
+      ],
+      "category": "motion-genre",
+      "keywords": [
+        "титры",
+        "трейлер",
+        "кино",
+        "drama",
+        "epic",
+        "credits",
+        "teaser"
+      ],
+      "summary": "Драматичная титровая секвенция: крупный текст, кинематографичный свет, мощный ритм.",
+      "aesthetic": "Большая выразительная типографика на тёмном/атмосферном фоне, объёмный свет, дым/частицы.",
+      "mood": "Эпично, драматично, премиально.",
+      "palette": "Глубокие тёмные тона + один акцент (золото/неон), высокий контраст.",
+      "typography": "Крупные засечки или мощный гротеск, широкий tracking, kerning под акцент.",
+      "composition": "Центрированный текст, негативное пространство, кино-кадрирование.",
+      "signature_effects": [
+        "kinetic reveal текста",
+        "световые лучи/god rays",
+        "медленный push-in",
+        "частицы пыли",
+        "звуко-синхронные удары"
+      ],
+      "motion": "Тяжёлый дорогой ритм: медленные push-in, акцентные удары на музыке, плавные dissolve.",
+      "texture": "Плёночное зерно, атмосферная дымка, bloom.",
+      "hyperframes": {
+        "adapters": [
+          "gsap",
+          "three",
+          "shader-transitions"
+        ],
+        "techniques": "GSAP-таймлайн титров синхронно с аудио-маркерами; Three.js god-rays/частицы; grain+bloom post; push-in через scale.",
+        "catalog_hint": "Cinematic эффекты каталога, интро/тизер."
+      },
+      "best_for": [
+        "трейлеры",
+        "бренд-фильмы",
+        "анонсы",
+        "интро каналов"
+      ],
+      "avoid": [
+        "лёгкий мемный контент",
+        "плотная инфографика"
+      ],
+      "prompt_cue": "Сделай в стиле кинематографичных титров: крупная выразительная типографика на тёмном атмосферном фоне, god-rays и частицы пыли, медленный push-in и удары на музыке, грейн и bloom.",
+      "pairs_with": [
+        "film-grain",
+        "particle-systems",
+        "editorial-magazine"
+      ],
+      "references": [
+        "title-секвенции (Marvel/нуар)",
+        "трейлеры",
+        "работы Imaginary Forces"
+      ]
+    },
+    {
+      "id": "lottie-micro",
+      "name": "Lottie Micro-Animation",
+      "aliases": [
+        "lottie",
+        "микроанимация",
+        "иконки-анимации",
+        "vector animation"
+      ],
+      "category": "motion-genre",
+      "keywords": [
+        "lottie",
+        "иконки",
+        "микроанимация",
+        "вектор",
+        "ui delight",
+        "sticker"
+      ],
+      "summary": "Лёгкие векторные микроанимации: ожившие иконки, стикеры и UI-детали.",
+      "aesthetic": "Чистая векторная графика, плавные иконки-морфы, дружелюбные акценты-делайты.",
+      "mood": "Дружелюбно, аккуратно, продуктово.",
+      "palette": "Бренд-цвета, чисто и контрастно.",
+      "typography": "Простой гротеск рядом с иконками.",
+      "composition": "Иконка/стикер в фокусе + короткая подпись.",
+      "signature_effects": [
+        "icon morph",
+        "draw-on линий",
+        "bounce-делайты",
+        "loop-стикеры",
+        "галочки/лайки/конфетти"
+      ],
+      "motion": "Чёткие микро-таймлайны: 0.3–0.8с, back/elastic на делайтах, бесшовные loop.",
+      "texture": "Плоский вектор, без растра.",
+      "hyperframes": {
+        "adapters": [
+          "lottie",
+          "gsap"
+        ],
+        "techniques": "lottie-web/dotLottie через window.__hfLottie с paused playback и сиком по таймлайну; локальные .json ассеты; синхрон с data-start.",
+        "catalog_hint": "Микроанимации/стикеры поверх контента."
+      },
+      "best_for": [
+        "продуктовые ролики",
+        "онбординг",
+        "UI-делайты",
+        "соц-стикеры"
+      ],
+      "avoid": [
+        "кинематографичный реализм",
+        "тяжёлый 3D"
+      ],
+      "prompt_cue": "Сделай в стиле Lottie-микроанимаций: чистые векторные иконки с morph и draw-on, дружелюбные bounce-делайты и бесшовные loop, синхронно с подписями.",
+      "pairs_with": [
+        "flat-material",
+        "claymorphism",
+        "kinetic-typography"
+      ],
+      "references": [
+        "LottieFiles",
+        "UI-делайты приложений",
+        "анимированные стикеры"
+      ]
+    },
+    {
+      "id": "neon-cyberpunk",
+      "name": "Neon / Cyberpunk",
+      "aliases": [
+        "неон",
+        "киберпанк",
+        "cyberpunk",
+        "blade runner",
+        "tech-noir"
+      ],
+      "category": "experimental-art",
+      "keywords": [
+        "неон",
+        "киберпанк",
+        "город",
+        "hud",
+        "tech noir",
+        "rain",
+        "hologram"
+      ],
+      "summary": "Тёмный мегаполис будущего: неоновые вывески, дождь, голо-HUD и tech-noir атмосфера.",
+      "aesthetic": "Тёмные сцены с неоновыми источниками, отражения в мокром асфальте, голограммы, HUD-интерфейсы.",
+      "mood": "Напряжённо, футуристично, нуар.",
+      "palette": "Тёмная база + неон cyan/magenta/electric blue, кислотные акценты.",
+      "typography": "Техно/моноширинный, glitch-акценты, японские/китайские иероглифы как декор.",
+      "composition": "Глубокая перспектива города, слои неона, HUD по краям.",
+      "signature_effects": [
+        "неоновое свечение и отражения",
+        "HUD/scanner анимации",
+        "голограммы",
+        "дождь и дымка",
+        "glitch-вставки"
+      ],
+      "motion": "Атмосферно-резко: медленные пролёты + резкие HUD/глитч-акценты, неоновая пульсация.",
+      "texture": "Bloom, мокрые отражения, дымка, цифровой шум.",
+      "hyperframes": {
+        "adapters": [
+          "three",
+          "shader-transitions",
+          "css-animations"
+        ],
+        "techniques": "Three.js сцена с emissive-неоном + bloom postprocessing; HUD как CSS/SVG-оверлей; reflections через env/screen-space fake; glitch-шейдер на акцентах.",
+        "catalog_hint": "Tech-noir интро, HUD-оверлеи."
+      },
+      "best_for": [
+        "tech/crypto/gaming",
+        "музыка",
+        "трейлеры",
+        "AI-бренды"
+      ],
+      "avoid": [
+        "wellness/детский",
+        "светлый минимализм"
+      ],
+      "prompt_cue": "Сделай в стиле neon/cyberpunk: тёмный город с неоновыми вывесками и мокрыми отражениями, голо-HUD по краям, bloom и дымка, медленные пролёты с резкими глитч-акцентами.",
+      "pairs_with": [
+        "glitch",
+        "shader-art",
+        "vaporwave"
+      ],
+      "references": [
+        "Blade Runner",
+        "Cyberpunk 2077",
+        "tech-noir визуалы"
+      ]
+    },
+    {
+      "id": "generative-art",
+      "name": "Generative / Algorithmic Art",
+      "aliases": [
+        "генеративный арт",
+        "алгоритмическое искусство",
+        "creative coding",
+        "procedural"
+      ],
+      "category": "experimental-art",
+      "keywords": [
+        "генеративный",
+        "алгоритм",
+        "flow field",
+        "процедурно",
+        "creative coding",
+        "noise"
+      ],
+      "summary": "Искусство из кода: flow-поля, рекурсии и системы, рождающие сложные узоры из простых правил.",
+      "aesthetic": "Процедурные узоры — линии по flow-полю, частицы, рекурсивные формы, контролируемый хаос.",
+      "mood": "Интеллектуально, гипнотично, утончённо.",
+      "palette": "Курируемые палитры (часто пастель или монохром) с алгоритмическим распределением.",
+      "typography": "Минимальный текст, чтобы не спорить с узором.",
+      "composition": "Полноэкранная система, эволюционирующая во времени.",
+      "signature_effects": [
+        "flow fields",
+        "Perlin/simplex noise",
+        "рекурсивные структуры",
+        "L-системы/фракталы",
+        "агентные паттерны"
+      ],
+      "motion": "Непрерывный детерминированный рост системы по времени-сиду, плавная эволюция.",
+      "texture": "Чисто-векторно или с лёгким зерном.",
+      "hyperframes": {
+        "adapters": [
+          "three",
+          "css-animations"
+        ],
+        "techniques": "Canvas/Three.js + noise-функции, время и seed = детерминированный __hfThreeTime для повторяемого рендера; off-screen рост, затем композит.",
+        "catalog_hint": "Абстрактные эволюционирующие фоны."
+      },
+      "best_for": [
+        "арт/культура",
+        "tech/AI бренды",
+        "NFT/крипто",
+        "ambient визуалы"
+      ],
+      "avoid": [
+        "простые объяснялки",
+        "детский яркий контент"
+      ],
+      "prompt_cue": "Сделай в стиле генеративного арта: процедурные узоры по flow-полю с Perlin noise и рекурсивными структурами, курируемая палитра, детерминированная эволюция системы по времени-сиду.",
+      "pairs_with": [
+        "shader-art",
+        "particle-systems",
+        "aurora-gradient"
+      ],
+      "references": [
+        "Processing/p5.js работы",
+        "fxhash/Art Blocks",
+        "Tyler Hobbs"
+      ]
+    },
+    {
+      "id": "ascii-dither",
+      "name": "ASCII / Dithering / Pixel",
+      "aliases": [
+        "ascii",
+        "дизеринг",
+        "пиксель-арт",
+        "dither",
+        "8-bit",
+        "terminal"
+      ],
+      "category": "experimental-art",
+      "keywords": [
+        "ascii",
+        "дизеринг",
+        "пиксель",
+        "8-bit",
+        "terminal",
+        "monochrome",
+        "crt"
+      ],
+      "summary": "Lo-fi цифровая эстетика: ASCII-рендер, дизеринг-узоры и пиксель-арт как у ретро-машин.",
+      "aesthetic": "Изображения из символов/точек дизеринга, ограниченная палитра, CRT-ощущение, пиксельная сетка.",
+      "mood": "Гиково, ретро-техно, минималистично.",
+      "palette": "Монохром (green-on-black терминал) или ограниченная 2-4 цветная.",
+      "typography": "Моноширинный/пиксельный шрифт, ASCII-арт.",
+      "composition": "Сетка символов/пикселей, терминальные рамки.",
+      "signature_effects": [
+        "ASCII-конвертация видео/фото",
+        "ordered/Floyd dithering",
+        "пиксельный downscale",
+        "CRT-кривизна+скан",
+        "печать символов"
+      ],
+      "motion": "Чёткими шагами: steps()-печать, покадровая смена символов, эффект 'набора текста'.",
+      "texture": "Растровый дизеринг, скан-линии, пиксельная сетка.",
+      "hyperframes": {
+        "adapters": [
+          "shader-transitions",
+          "three",
+          "css-animations"
+        ],
+        "techniques": "Шейдер ASCII/dither (downsample -> luminance -> символ/паттерн) по __hfThreeTime; CRT-пост; либо предрендер ASCII-секвенции.",
+        "catalog_hint": "ASCII/CRT-оверлей, терминал-интро."
+      },
+      "best_for": [
+        "dev/tech бренды",
+        "ретро-гейминг",
+        "музыка lo-fi",
+        "хакерская эстетика"
+      ],
+      "avoid": [
+        "luxury",
+        "тёплый editorial"
+      ],
+      "prompt_cue": "Сделай в стиле ASCII/dither: изображение собрано из моноширинных символов и дизеринга, ограниченная палитра green-on-black, CRT-сканлайны, печать символов steps()-шагами.",
+      "pairs_with": [
+        "glitch",
+        "brutalism-web",
+        "neon-cyberpunk"
+      ],
+      "references": [
+        "терминальная эстетика",
+        "demoscene",
+        "ASCII-арт видео"
+      ]
+    },
+    {
+      "id": "minimal-clean",
+      "name": "Minimal / Clean (Apple-style)",
+      "aliases": [
+        "минимализм",
+        "apple keynote",
+        "clean",
+        "premium minimal"
+      ],
+      "category": "experimental-art",
+      "keywords": [
+        "минимализм",
+        "apple",
+        "чисто",
+        "премиум",
+        "whitespace",
+        "keynote"
+      ],
+      "summary": "Премиальный минимализм: один объект, много воздуха, безупречная типографика и сдержанное движение.",
+      "aesthetic": "Чистый фон (белый/чёрный/мягкий градиент), один герой-объект, идеальная типографика, тонкие тени.",
+      "mood": "Премиально, спокойно, уверенно.",
+      "palette": "Монохром/нейтраль + 1 деликатный акцент; много белого.",
+      "typography": "Чистый гротеск (SF Pro/Inter), идеальный kerning, крупно и тонко.",
+      "composition": "Тотальный воздух, центр или правило третей, один фокус за кадр.",
+      "signature_effects": [
+        "мягкий fade/slide-up текста",
+        "медленный zoom объекта",
+        "плавная смена сцен",
+        "deep focus"
+      ],
+      "motion": "Очень сдержанно и дорого: длинные ease-out, ничего лишнего, паузы как приём.",
+      "texture": "Идеально чисто, максимум лёгкое зерно на градиенте.",
+      "hyperframes": {
+        "adapters": [
+          "css-animations",
+          "gsap"
+        ],
+        "techniques": "Минимальные GSAP fade/translateY с длинным ease; крупная Tailwind-типографика; продуманные паузы между событиями.",
+        "catalog_hint": "Keynote-слайды, продуктовые тезисы."
+      },
+      "best_for": [
+        "продукт/tech премиум",
+        "keynote-стиль",
+        "люкс",
+        "B2B премиум"
+      ],
+      "avoid": [
+        "информационно-плотный контент",
+        "шумные мемные форматы"
+      ],
+      "prompt_cue": "Сделай в премиальном минимализме (Apple keynote): чистый фон, один герой-объект, безупречная крупная типографика, много воздуха, сдержанные fade/slide-up с длинным ease и паузами.",
+      "pairs_with": [
+        "product-3d",
+        "aurora-gradient",
+        "swiss-international"
+      ],
+      "references": [
+        "Apple keynote",
+        "лендинги премиум-продуктов",
+        "Teenage Engineering"
+      ]
+    }
+  ]
+}

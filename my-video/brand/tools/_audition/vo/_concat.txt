@@ -1,0 +1,5 @@
+file 'e:/Video/my-video/brand/tools/_audition/vo/1-svetlana.wav'
+file 'e:/Video/my-video/brand/tools/_audition/vo/_silence.wav'
+file 'e:/Video/my-video/brand/tools/_audition/vo/2-dmitry.wav'
+file 'e:/Video/my-video/brand/tools/_audition/vo/_silence.wav'
+file 'e:/Video/my-video/brand/tools/_audition/vo/3-dariya.wav'

@@ -1,0 +1,62 @@
+/* ============================================================================
+   IZI brand — VFX CSS (v2 «трендовый» слой).
+   Копируй нужные блоки в <style> композиции вместе с _base CSS и CSS архетипа.
+   Все эффекты детерминированы и seekable (анимируются из _motion.js хелперами).
+
+   ВАЖНО (гайдрейлы рендера, см. brand/DESIGN.md §«Чего НЕ делаем»):
+   - Блюр анимируем ТОЛЬКО через CSS-переменную (filter:blur(calc(var(--b)*1px))),
+     не через строку filter — иначе seek рвётся.
+   - Маски кинетик-текста сдвигаем в `y` ПИКСЕЛЯХ (yPercent в рендере не работает).
+   - Намеренный overflow (parallax-слои, маски, блик) помечаем data-layout-allow-overflow.
+   ============================================================================ */
+
+/* ---------- FX: CINEMATIC DEPTH / PARALLAX (CSS-слои) ----------
+   Стопка слоёв едет с разной скоростью + общий зум = глубина.
+   HTML: .depth-stage > (.layer ...) ; анимируется parallaxDepth() / ручными твинами. */
+.depth-stage { position:absolute; inset:0; overflow:hidden; z-index:0; }
+.depth-stage .layer { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); will-change:transform; }
+.depth-scrim { position:absolute; inset:0; z-index:5; pointer-events:none;
+  background:linear-gradient(180deg, rgba(11,17,27,.45) 0%, transparent 30%, rgba(11,17,27,0) 55%, rgba(11,17,27,.92) 100%); }
+
+/* ---------- FX: FOCUS PULL (блюр→резкость) ----------
+   На контейнере: filter:blur(calc(var(--b,0)*1px)). Анимируется focusPull(). */
+.fx-blur { filter:blur(calc(var(--b,0) * 1px)); will-change:filter; }
+.fp-card { position:absolute; left:90px; right:90px; z-index:10;
+  background:rgba(20,30,46,.66); border:2px solid rgba(230,169,60,.45); border-radius:32px; padding:60px;
+  filter:blur(calc(var(--cb,0) * 1px)); will-change:filter,transform; }
+
+/* ---------- FX: FROSTED GLASS (backdrop-filter) ----------
+   Реальный блюр фона под плашкой. Анимируется glassCard() через --fb. */
+.fx-glass { border-radius:36px;
+  background:rgba(244,241,234,.06); border:1.5px solid rgba(244,241,234,.22);
+  -webkit-backdrop-filter:blur(calc(var(--fb,0) * 1px)) saturate(120%);
+          backdrop-filter:blur(calc(var(--fb,0) * 1px)) saturate(120%);
+  box-shadow:0 30px 80px rgba(0,0,0,.35); }
+
+/* ---------- FX: KINETIC TYPE (маски по словам) ----------
+   Разметка: <span class="kw" data-layout-allow-overflow><span class="kwi">слово</span></span>
+   Сдвиг в px (см. kineticLine()). НЕ использовать yPercent. */
+.kt-line { line-height:1.06; }
+.kw  { display:inline-block; overflow:hidden; vertical-align:top; line-height:1.06; padding-bottom:.2em; }
+.kwi { display:inline-block; line-height:1.06; transform:translateY(130px); will-change:transform; }
+.kt-line .accent { color:var(--gold-bright); }
+
+/* ---------- FX: NUMBER SWEEP (счётчик + специулярный блик) ----------
+   .ns-num-box (overflow:hidden, data-layout-allow-overflow) > .ns-num + .ns-sweep(data-layout-ignore) */
+.ns-num-box { position:relative; overflow:hidden; padding:70px 40px; display:inline-block; }
+.ns-num { display:block; font-family:"Playfair Display",serif; font-weight:900; line-height:1.0;
+  color:var(--gold-bright); font-variant-numeric:tabular-nums; }
+.ns-sweep { position:absolute; top:0; bottom:0; width:60%; left:-70%; z-index:2; pointer-events:none;
+  background:linear-gradient(115deg, transparent 38%, rgba(255,255,255,.85) 50%, transparent 62%);
+  mix-blend-mode:screen; }
+
+/* ---------- FX: PREMIUM WIPE (градиент-занавес) ----------
+   Один .wipe(data-layout-ignore) поверх сцен; анимируется wipeTo(). */
+.wipe { position:absolute; inset:0; z-index:40; pointer-events:none; transform:translateY(100%); will-change:transform;
+  background:linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 40%, #0b111b 78%); }
+
+/* ---------- Тени для читаемости DOM-текста поверх WebGL/фото ----------
+   Добавляй класс .on-media к титрам, лежащим на 3D-канвасе или фото. */
+.on-media .lt-kicker, .on-media.lt-kicker { text-shadow:0 2px 16px rgba(0,0,0,.7); }
+.on-media .lt-title,  .on-media.lt-title  { text-shadow:0 4px 26px rgba(0,0,0,.8); }
+.on-media .izi-logo,  .on-media .izi-handle { text-shadow:0 2px 14px rgba(0,0,0,.6); }

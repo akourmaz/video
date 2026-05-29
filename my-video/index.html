@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b111b;
+        font-family: "Montserrat", sans-serif;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0f1724;
+      }
+      #hook { z-index: 1; }
+      #s1 { z-index: 2; opacity: 0; }
+      #s2 { z-index: 3; opacity: 0; }
+      #s3 { z-index: 4; opacity: 0; }
+      #s4 { z-index: 5; opacity: 0; }
+      #s5 { z-index: 6; opacity: 0; }
+      #cta { z-index: 7; opacity: 0; }
+
+      /* decoratives */
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .glow-gold { width: 760px; height: 760px; background: rgba(230,169,60,0.22); }
+      .glow-cool { width: 640px; height: 640px; background: rgba(45,90,130,0.28); }
+      .ghostnum {
+        position: absolute;
+        right: -70px;
+        top: 330px;
+        font-family: "Playfair Display", serif;
+        font-weight: 900;
+        font-size: 900px;
+        line-height: 1;
+        color: #e6a93c;
+        opacity: 0.07;
+        pointer-events: none;
+      }
+
+      /* step content */
+      .content {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 280px 90px 90px;
+        gap: 30px;
+      }
+      .step-label {
+        font-size: 30px;
+        letter-spacing: 7px;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: #f4be57;
+      }
+      .progress { display: flex; gap: 14px; margin: 6px 0 24px; max-width: 760px; }
+      .seg { height: 12px; flex: 1; border-radius: 6px; background: rgba(255,255,255,0.12); transform-origin: left center; }
+      .seg.done { background: #e6a93c; }
+      .seg.cur { background: #f4be57; }
+      .title {
+        font-size: 84px;
+        font-weight: 800;
+        color: #f4f1ea;
+        line-height: 1.04;
+        max-width: 900px;
+      }
+      .subtitle { font-size: 44px; font-weight: 600; color: #cdd6e1; max-width: 880px; }
+      .bullets { display: flex; flex-direction: column; gap: 34px; margin-top: 26px; }
+      .bullet {
+        display: flex;
+        align-items: flex-start;
+        gap: 28px;
+        font-size: 40px;
+        font-weight: 500;
+        color: #ece8df;
+        line-height: 1.18;
+        max-width: 880px;
+      }
+      .dot {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        margin-top: 12px;
+        background: #e6a93c;
+        transform: rotate(45deg);
+        border-radius: 4px;
+      }
+      .check {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #15241c;
+        border: 3px solid #4fc28a;
+        color: #4fc28a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: 800;
+      }
+      .plaque {
+        align-self: flex-start;
+        margin-top: 34px;
+        background: rgba(230,169,60,0.12);
+        border: 2px solid #e6a93c;
+        border-radius: 20px;
+        padding: 28px 42px;
+        font-size: 44px;
+        font-weight: 800;
+        color: #f4be57;
+        max-width: 880px;
+      }
+      .lower {
+        position: absolute;
+        left: 90px;
+        bottom: 170px;
+        border-left: 6px solid #e6a93c;
+        padding: 12px 0 12px 32px;
+        font-size: 40px;
+        font-weight: 700;
+        color: #f4f1ea;
+        max-width: 860px;
+        line-height: 1.15;
+      }
+
+      /* hook + cta */
+      .center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 0 90px;
+        gap: 30px;
+      }
+      .kicker {
+        font-size: 32px;
+        letter-spacing: 8px;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: #f4be57;
+      }
+      .hero { font-size: 104px; font-weight: 800; color: #f4f1ea; line-height: 1.02; max-width: 920px; }
+      .hero-accent { color: #f4be57; }
+      .hero-sub { font-size: 52px; font-weight: 600; color: #cdd6e1; max-width: 880px; }
+      .preview { display: flex; gap: 28px; margin-top: 50px; }
+      .pdot {
+        width: 92px; height: 92px; border-radius: 50%;
+        background: rgba(230,169,60,0.12);
+        border: 3px solid #e6a93c;
+        color: #f4be57;
+        font-family: "Playfair Display", serif;
+        font-weight: 900;
+        font-size: 50px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .cta-line { font-size: 40px; font-weight: 700; color: #e6a93c; margin-top: 30px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="56">
+
+      <!-- HOOK -->
+      <div id="hook" data-layout-allow-overflow class="scene">
+        <div data-layout-ignore class="glow glow-gold" style="top:-160px; left:-120px;"></div>
+        <div data-layout-ignore class="glow glow-cool" style="bottom:-140px; right:-120px;"></div>
+        <div class="center">
+          <div class="kicker" id="h-kick">Недвижимость Грузии</div>
+          <div class="hero" id="h-t1">Хочешь квартиру в&nbsp;Грузии?</div>
+          <div class="hero-sub" id="h-t2">Вот <span class="hero-accent">5 шагов</span> — и она твоя</div>
+          <div class="preview" id="h-dots">
+            <div class="pdot">1</div><div class="pdot">2</div><div class="pdot">3</div><div class="pdot">4</div><div class="pdot">5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="s1" data-layout-allow-overflow class="scene" data-start="1.72" data-track-index="2">
+        <div data-layout-ignore class="glow glow-gold" id="s1-glow" style="top:120px; right:-180px;"></div>
+        <div data-layout-ignore class="ghostnum">1</div>
+        <div class="content">
+          <div class="step-label" id="s1-label">Шаг 1 из 5</div>
+          <div class="progress">
+            <div class="seg cur" id="s1-seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+          </div>
+          <div class="title" id="s1-title">Выбери место</div>
+          <div class="subtitle" id="s1-sub">Город решает твой доход</div>
+          <div class="bullets">
+            <div class="bullet" id="s1-b1"><span class="dot"></span>Тбилиси — столица, аренда круглый год</div>
+            <div class="bullet" id="s1-b2"><span class="dot"></span>Батуми — море, сезон и рост цен</div>
+            <div class="bullet" id="s1-b3"><span class="dot"></span>Выбирай под цель: жить, сдавать или перепродать</div>
+          </div>
+        </div>
+        <div class="lower" id="s1-low">Сначала цель — потом город</div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="s2" data-layout-allow-overflow class="scene" data-start="10.48" data-track-index="2">
+        <div data-layout-ignore class="glow glow-gold" id="s2-glow" style="top:200px; left:-200px;"></div>
+        <div data-layout-ignore class="ghostnum">2</div>
+        <div class="content">
+          <div class="step-label" id="s2-label">Шаг 2 из 5</div>
+          <div class="progress">
+            <div class="seg done"></div><div class="seg cur" id="s2-seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+          </div>
+          <div class="title" id="s2-title">Подбери объект</div>
+          <div class="subtitle" id="s2-sub">Под свой бюджет и цель</div>
+          <div class="bullets">
+            <div class="bullet" id="s2-b1"><span class="dot"></span>Новостройка — дешевле, но надо ждать сдачу</div>
+            <div class="bullet" id="s2-b2"><span class="dot"></span>Готовая — заехал и сдаёшь сразу</div>
+            <div class="bullet" id="s2-b3"><span class="dot"></span>Смотри район, этаж, вид и ремонт</div>
+          </div>
+          <div class="plaque" id="s2-plaque">Старт от $30–50K</div>
+        </div>
+        <div class="lower" id="s2-low">Объект под стратегию, а не наоборот</div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="s3" data-layout-allow-overflow class="scene">
+        <div data-layout-ignore class="glow glow-gold" id="s3-glow" style="bottom:160px; right:-180px;"></div>
+        <div data-layout-ignore class="ghostnum">3</div>
+        <div class="content">
+          <div class="step-label" id="s3-label">Шаг 3 из 5</div>
+          <div class="progress">
+            <div class="seg done"></div><div class="seg done"></div><div class="seg cur" id="s3-seg"></div><div class="seg"></div><div class="seg"></div>
+          </div>
+          <div class="title" id="s3-title">Проверь, что всё чисто</div>
+          <div class="subtitle" id="s3-sub">Здесь чаще всего обманывают новичка</div>
+          <div class="bullets">
+            <div class="bullet" id="s3-b1"><span class="check">✓</span>Кто настоящий владелец</div>
+            <div class="bullet" id="s3-b2"><span class="check">✓</span>Нет ареста, залога и долгов</div>
+            <div class="bullet" id="s3-b3"><span class="check">✓</span>Есть разрешение на стройку</div>
+            <div class="bullet" id="s3-b4"><span class="check">✓</span>Площадь совпадает с документами</div>
+            <div class="bullet" id="s3-b5"><span class="check">✓</span>Нет долгов по коммуналке</div>
+          </div>
+        </div>
+        <div class="lower" id="s3-low">Не подписывай ничего до проверки</div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div id="s4" data-layout-allow-overflow class="scene">
+        <div data-layout-ignore class="glow glow-gold" id="s4-glow" style="top:160px; right:-180px;"></div>
+        <div data-layout-ignore class="ghostnum">4</div>
+        <div class="content">
+          <div class="step-label" id="s4-label">Шаг 4 из 5</div>
+          <div class="progress">
+            <div class="seg done"></div><div class="seg done"></div><div class="seg done"></div><div class="seg cur" id="s4-seg"></div><div class="seg"></div>
+          </div>
+          <div class="title" id="s4-title">Договор и оплата</div>
+          <div class="subtitle" id="s4-sub">Платишь — только по договору</div>
+          <div class="bullets">
+            <div class="bullet" id="s4-b1"><span class="dot"></span>Договор на двух языках — рус и груз</div>
+            <div class="bullet" id="s4-b2"><span class="dot"></span>Оплата по безналу, с подтверждением</div>
+            <div class="bullet" id="s4-b3"><span class="dot"></span>Пропиши сроки и штрафы за срыв</div>
+          </div>
+        </div>
+        <div class="lower" id="s4-low">Нет договора — нет денег</div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div id="s5" data-layout-allow-overflow class="scene">
+        <div data-layout-ignore class="glow glow-gold" id="s5-glow" style="bottom:200px; left:-180px;"></div>
+        <div data-layout-ignore class="ghostnum">5</div>
+        <div class="content">
+          <div class="step-label" id="s5-label">Шаг 5 из 5</div>
+          <div class="progress">
+            <div class="seg done"></div><div class="seg done"></div><div class="seg done"></div><div class="seg done"></div><div class="seg cur" id="s5-seg"></div>
+          </div>
+          <div class="title" id="s5-title">Регистрация в реестре</div>
+          <div class="subtitle" id="s5-sub">Теперь ты официальный владелец</div>
+          <div class="bullets">
+            <div class="bullet" id="s5-b1"><span class="dot"></span>Запись в реестр rs.ge</div>
+            <div class="bullet" id="s5-b2"><span class="dot"></span>Выписка с твоим именем за 1–4 дня</div>
+            <div class="bullet" id="s5-b3"><span class="dot"></span>Получаешь ключи</div>
+          </div>
+        </div>
+        <div class="lower" id="s5-low">Собственность — в реестре, а не на словах</div>
+      </div>
+
+      <!-- CTA -->
+      <div id="cta" data-layout-allow-overflow class="scene">
+        <div data-layout-ignore class="glow glow-gold" id="cta-glow" style="top:-140px; right:-140px;"></div>
+        <div data-layout-ignore class="glow glow-cool" style="bottom:-160px; left:-140px;"></div>
+        <div class="center">
+          <div class="progress" style="max-width:760px;">
+            <div class="seg done"></div><div class="seg done"></div><div class="seg done"></div><div class="seg done"></div><div class="seg done"></div>
+          </div>
+          <div class="hero" id="cta-t1">5 шагов — и квартира <span class="hero-accent">твоя</span></div>
+          <div class="hero-sub" id="cta-t2">Сохрани, чтобы не потерять</div>
+          <div class="cta-line" id="cta-t3">Листай профиль — разбираю каждый шаг</div>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const TO = { opacity: 1, x: 0, y: 0, scale: 1 };
+
+      // entrance: animate FROM offscreen/invisible TO natural position
+      function show(sel, at, fromVars, dur, ease) {
+        tl.fromTo(sel, fromVars, Object.assign({}, TO, { duration: dur || 0.6, ease: ease || "power3.out" }), at);
+      }
+      // progress segment fill
+      function fillBar(sel, at) {
+        tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out", transformOrigin: "left center" }, at);
+      }
+      // ambient breathing glow (seekable, finite repeat)
+      function breathe(sel, at, dur) {
+        tl.fromTo(sel, { scale: 0.92, opacity: 0.22 }, { scale: 1.12, opacity: 0.5, duration: dur, ease: "sine.inOut", yoyo: true, repeat: 1 }, at);
+      }
+      // vertical push transition (1920 tall)
+      function pushV(oldSel, newSel, T) {
+        tl.to(oldSel, { y: -1920, duration: 0.5, ease: "power3.inOut" }, T);
+        tl.fromTo(newSel, { y: 1920, opacity: 1 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, T);
+      }
+
+      // ---- HOOK (0–3) ----
+      show("#h-kick", 0.2, { y: -24, opacity: 0 }, 0.5, "power1.out");
+      show("#h-t1", 0.4, { y: 70, opacity: 0 }, 0.7, "power3.out");
+      show("#h-t2", 0.75, { y: 44, opacity: 0 }, 0.6, "power2.out");
+      tl.fromTo("#h-dots .pdot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", stagger: 0.1 }, 1.1);
+
+      // ---- STEP 1 (3–13) ----
+      pushV("#hook", "#s1", 3.0);
+      breathe("#s1-glow", 3.4, 4.5);
+      show("#s1-label", 3.5, { x: -40, opacity: 0 }, 0.5, "power1.out");
+      fillBar("#s1-seg", 3.6);
+      show("#s1-title", 3.8, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#s1-sub", 4.05, { y: 40, opacity: 0 }, 0.55, "power2.out");
+      show("#s1-b1", 4.35, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s1-b2", 4.5, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s1-b3", 4.65, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s1-low", 5.1, { x: -40, opacity: 0 }, 0.55, "expo.out");
+
+      // ---- STEP 2 (13–24) ----
+      pushV("#s1", "#s2", 13.0);
+      breathe("#s2-glow", 13.4, 5);
+      show("#s2-label", 13.5, { x: -40, opacity: 0 }, 0.5, "power1.out");
+      fillBar("#s2-seg", 13.6);
+      show("#s2-title", 13.8, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#s2-sub", 14.05, { y: 40, opacity: 0 }, 0.55, "power2.out");
+      show("#s2-b1", 14.35, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s2-b2", 14.5, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s2-b3", 14.65, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s2-plaque", 15.1, { scale: 0.8, opacity: 0 }, 0.5, "back.out(1.6)");
+      show("#s2-low", 15.5, { x: -40, opacity: 0 }, 0.55, "expo.out");
+
+      // ---- STEP 3 (24–37) ----
+      pushV("#s2", "#s3", 24.0);
+      breathe("#s3-glow", 24.4, 6);
+      show("#s3-label", 24.5, { x: -40, opacity: 0 }, 0.5, "power1.out");
+      fillBar("#s3-seg", 24.6);
+      show("#s3-title", 24.8, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#s3-sub", 25.05, { y: 40, opacity: 0 }, 0.55, "power2.out");
+      show("#s3-b1", 25.4, { x: -50, opacity: 0 }, 0.45, "back.out(1.3)");
+      show("#s3-b2", 25.55, { x: -50, opacity: 0 }, 0.45, "back.out(1.3)");
+      show("#s3-b3", 25.7, { x: -50, opacity: 0 }, 0.45, "back.out(1.3)");
+      show("#s3-b4", 25.85, { x: -50, opacity: 0 }, 0.45, "back.out(1.3)");
+      show("#s3-b5", 26.0, { x: -50, opacity: 0 }, 0.45, "back.out(1.3)");
+      show("#s3-low", 26.6, { x: -40, opacity: 0 }, 0.55, "expo.out");
+
+      // ---- STEP 4 (37–46) ----
+      pushV("#s3", "#s4", 37.0);
+      breathe("#s4-glow", 37.4, 4.5);
+      show("#s4-label", 37.5, { x: -40, opacity: 0 }, 0.5, "power1.out");
+      fillBar("#s4-seg", 37.6);
+      show("#s4-title", 37.8, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#s4-sub", 38.05, { y: 40, opacity: 0 }, 0.55, "power2.out");
+      show("#s4-b1", 38.35, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s4-b2", 38.5, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s4-b3", 38.65, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s4-low", 39.1, { x: -40, opacity: 0 }, 0.55, "expo.out");
+
+      // ---- STEP 5 (46–53) ----
+      pushV("#s4", "#s5", 46.0);
+      breathe("#s5-glow", 46.4, 4);
+      show("#s5-label", 46.5, { x: -40, opacity: 0 }, 0.5, "power1.out");
+      fillBar("#s5-seg", 46.6);
+      show("#s5-title", 46.8, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#s5-sub", 47.05, { y: 40, opacity: 0 }, 0.55, "power2.out");
+      show("#s5-b1", 47.35, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s5-b2", 47.5, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s5-b3", 47.65, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      show("#s5-low", 48.1, { x: -40, opacity: 0 }, 0.55, "expo.out");
+
+      // ---- CTA (53–56) ----
+      pushV("#s5", "#cta", 53.0);
+      breathe("#cta-glow", 53.4, 2.4);
+      tl.fromTo("#cta .seg", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out", transformOrigin: "left center", stagger: 0.06 }, 53.4);
+      show("#cta-t1", 53.6, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#cta-t2", 53.9, { y: 40, opacity: 0 }, 0.55, "power2.out");
+      show("#cta-t3", 54.2, { scale: 0.85, opacity: 0 }, 0.5, "back.out(1.5)");
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://hyperframes.heygen.com/schemas/design-tokens.json",
+  "brand": "IZI",
+  "description": "Единая дизайн-система IZI для вертикальных HyperFrames-роликов о недвижимости Грузии. Источник правды для цветов, типографики, отступов, safe-zones и таймингов.",
+  "frame": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30,
+    "sound": "none-for-now"
+  },
+  "color": {
+    "bg": {
+      "page": "#0b111b",
+      "scene": "#0f1724"
+    },
+    "gold": {
+      "base": "#e6a93c",
+      "bright": "#f4be57"
+    },
+    "status": {
+      "positive": "#4fc28a",
+      "negative": "#e5604d",
+      "secondary": "#3a86a8"
+    },
+    "text": {
+      "heading": "#f4f1ea",
+      "secondary": "#cdd6e1",
+      "body": "#ece8df"
+    },
+    "glow": {
+      "gold": "rgba(230,169,60,0.22)",
+      "cool": "rgba(45,90,130,0.28)"
+    },
+    "surface": {
+      "panelGoldFill": "rgba(230,169,60,0.12)",
+      "panelGoldBorder": "#e6a93c",
+      "trackEmpty": "rgba(255,255,255,0.12)"
+    }
+  },
+  "font": {
+    "ui": {
+      "family": "Montserrat",
+      "weights": [500, 600, 700, 800],
+      "cyrillic": true,
+      "use": "UI, заголовки, тело"
+    },
+    "display": {
+      "family": "Playfair Display",
+      "weights": [900],
+      "cyrillic": true,
+      "use": "крупные цифры, ghost-числа, hero-акцент, вордмарк IZI"
+    }
+  },
+  "typeScale": {
+    "ghostNumber": { "size": 900, "family": "Playfair Display", "weight": 900, "lineHeight": 1.0 },
+    "hero": { "size": 104, "family": "Montserrat", "weight": 800, "lineHeight": 1.02 },
+    "title": { "size": 84, "family": "Montserrat", "weight": 800, "lineHeight": 1.04 },
+    "heroSub": { "size": 52, "family": "Montserrat", "weight": 600, "lineHeight": 1.1 },
+    "subtitle": { "size": 44, "family": "Montserrat", "weight": 600, "lineHeight": 1.1 },
+    "body": { "size": 40, "family": "Montserrat", "weight": 500, "lineHeight": 1.18 },
+    "lowerThird": { "size": 40, "family": "Montserrat", "weight": 700, "lineHeight": 1.15 },
+    "plaque": { "size": 44, "family": "Montserrat", "weight": 800, "lineHeight": 1.1 },
+    "kicker": { "size": 32, "family": "Montserrat", "weight": 800, "letterSpacing": 8, "uppercase": true },
+    "label": { "size": 30, "family": "Montserrat", "weight": 800, "letterSpacing": 7, "uppercase": true },
+    "counter": { "size": 280, "family": "Playfair Display", "weight": 900, "tabularNums": true }
+  },
+  "safeZones": {
+    "note": "Резерв под UI Reels/TikTok/Shorts. Критичный текст и нижние трети держим в liveArea.",
+    "top": 220,
+    "bottom": 420,
+    "right": 120,
+    "sideMargin": 90,
+    "liveArea": { "x1": 90, "y1": 220, "x2": 960, "y2": 1500 },
+    "lowerThirdBottom": 440
+  },
+  "spacing": {
+    "contentPaddingTop": 280,
+    "contentPaddingSide": 90,
+    "contentPaddingBottom": 90,
+    "gapSection": 30,
+    "gapBullets": 34,
+    "radiusSm": 6,
+    "radiusMd": 20,
+    "radiusPill": 999
+  },
+  "chrome": {
+    "logo": {
+      "text": "IZI",
+      "family": "Playfair Display",
+      "weight": 900,
+      "color": "#e6a93c",
+      "size": 48,
+      "letterSpacing": 2,
+      "position": { "top": 70, "left": 90 },
+      "opacity": 0.9,
+      "persistent": true
+    },
+    "handle": {
+      "text": "@izihome",
+      "placeholder": true,
+      "family": "Montserrat",
+      "weight": 600,
+      "size": 24,
+      "color": "#cdd6e1",
+      "opacity": 0.75
+    },
+    "endCard": {
+      "logoSize": 140,
+      "lines": ["Сохрани, чтобы не потерять", "Листай профиль — разбираю каждый шаг"]
+    }
+  },
+  "motion": {
+    "helpers": ["show", "fillBar", "breathe", "pushV", "countTo"],
+    "ease": {
+      "title": "power3.out",
+      "subtitle": "power2.out",
+      "bullet": "back.out(1.2)",
+      "lowerThird": "expo.out",
+      "transition": "power3.inOut",
+      "pop": "back.out(1.6)",
+      "ambient": "sine.inOut"
+    },
+    "stagger": { "bullets": 0.15, "segments": 0.06 },
+    "duration": {
+      "title": 0.7,
+      "subtitle": 0.55,
+      "bullet": 0.5,
+      "lowerThird": 0.55,
+      "transition": 0.5,
+      "fillBar": 0.5,
+      "counter": 1.4
+    },
+    "firstBeatOffset": 0.2,
+    "scene": { "hookSec": 3, "stepMinSec": 7, "stepMaxSec": 13, "ctaSec": 3 },
+    "transition": { "type": "pushV", "distancePx": 1920 }
+  },
+  "archetypes": {
+    "process": "Процесс/таймлайн: прогресс 1→N, ghost-цифра, title+sub+буллеты, нижняя треть",
+    "listicle": "Listicle/чек-лист: счётчик N, пункты со stagger, иконка-чип или ✓-кружок",
+    "split": "Горизонтальный сплит верх=A(gold)/низ=B(secondary), VS-ромб; вариант 3-way",
+    "data": "Каунтеры/графики: крупная цифра countTo, дельта-стрелка, простой SVG-чарт",
+    "talkinghead": "Cutout-человек у низа safe-zone + оверлей; МИФ(red)↔ПРАВДА(green)",
+    "screencast": "Запись экрана в рамке, зум/пан-фокус, кольца-подсветки, нижняя треть-шаг",
+    "kenburns": "Фото на всю площадь, медленный scale+пан, градиент-скрим, motion-титр"
+  }
+}

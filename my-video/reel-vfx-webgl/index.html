@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@900&display=swap&subset=cyrillic,latin" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <style id="izi-brand">
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#0b111b; font-family:"Montserrat", sans-serif; }
+      :root {
+        --bg-page:#0b111b; --bg-scene:#0f1724;
+        --gold:#e6a93c; --gold-bright:#f4be57; --pos:#4fc28a; --sec:#3a86a8;
+        --tx-head:#f4f1ea; --tx-sec:#cdd6e1;
+        --safe-bottom:420px; --lower-bottom:440px;
+      }
+      /* WebGL canvas — sits behind all DOM, full frame */
+      #gl { position:absolute; inset:0; width:1080px; height:1920px; display:block; z-index:0; }
+      /* transparent scenes so the canvas shows through */
+      .scene { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; background:transparent; z-index:1; }
+      .scene.solid { background:var(--bg-scene); }
+
+      .izi-chrome { position:absolute; top:70px; left:90px; z-index:60; pointer-events:none; display:flex; flex-direction:column; gap:4px; opacity:.9; }
+      .izi-logo  { font-family:"Playfair Display", serif; font-weight:900; font-size:48px; letter-spacing:2px; color:var(--gold); line-height:1;
+                   text-shadow:0 2px 18px rgba(0,0,0,.55); }
+      .izi-handle{ font-weight:600; font-size:24px; color:var(--tx-sec); opacity:.85; letter-spacing:1px; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+      .fx-chip { position:absolute; top:84px; right:90px; z-index:60; text-align:right; }
+      .fx-no   { font-family:"Playfair Display",serif; font-weight:900; font-size:30px; color:var(--gold); letter-spacing:2px; }
+      .fx-name { font-size:24px; font-weight:800; letter-spacing:6px; text-transform:uppercase; color:var(--tx-sec); text-shadow:0 2px 12px rgba(0,0,0,.6); }
+
+      .lower-text { position:absolute; left:90px; right:90px; bottom:var(--lower-bottom); z-index:20; }
+      .lt-kicker { font-size:30px; letter-spacing:7px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); text-shadow:0 2px 16px rgba(0,0,0,.7); }
+      .lt-title  { font-size:78px; font-weight:800; color:var(--tx-head); line-height:1.05; max-width:860px; margin-top:14px; text-shadow:0 4px 26px rgba(0,0,0,.8); }
+
+      /* glass price card (DOM, over the refractive slab beat) */
+      .price-card { position:absolute; left:90px; right:90px; top:560px; z-index:25; border-radius:34px; padding:54px;
+                    background:rgba(11,17,27,.34); border:1.5px solid rgba(244,241,234,.22); box-shadow:0 30px 80px rgba(0,0,0,.45); }
+      .pc-tag { display:inline-block; font-size:26px; letter-spacing:4px; text-transform:uppercase; font-weight:800; color:#0b111b; background:var(--gold-bright); padding:8px 20px; border-radius:999px; }
+      .pc-h { font-size:60px; font-weight:800; color:var(--tx-head); line-height:1.08; margin-top:24px; max-width:760px; }
+      .pc-row { display:flex; align-items:baseline; gap:16px; margin-top:22px; }
+      .pc-price { font-family:"Playfair Display",serif; font-weight:900; font-size:104px; color:var(--gold-bright); font-variant-numeric:tabular-nums; }
+      .pc-unit { font-size:36px; font-weight:700; color:var(--tx-sec); }
+
+      /* end card */
+      .wipe { position:absolute; inset:0; z-index:40; pointer-events:none; transform:translateY(100%); will-change:transform;
+              background:linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 40%, #0b111b 78%); }
+      .cta-center { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:0 90px; gap:16px; z-index:20; }
+      .cta-logo { font-family:"Playfair Display",serif; font-weight:900; font-size:150px; letter-spacing:3px; color:var(--gold); line-height:1; }
+      .cta-handle { font-weight:600; font-size:32px; color:var(--tx-sec); opacity:.8; letter-spacing:1px; }
+      .cta-t1 { font-size:80px; font-weight:800; color:var(--tx-head); max-width:900px; line-height:1.05; margin-top:24px; }
+      .cta-t1 b { color:var(--gold-bright); }
+      .cta-t2 { font-size:40px; font-weight:700; color:var(--gold); margin-top:12px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="18.0">
+
+      <!-- WebGL layer (driven by hf-seek) -->
+      <canvas id="gl" data-layout-ignore></canvas>
+
+      <!-- ===== S1 — REAL 3D DEPTH ===== -->
+      <div id="s1" class="scene">
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">01</div><div class="fx-name">Real 3D depth</div></div>
+        <div class="lower-text">
+          <div class="lt-kicker" id="s1-k">WebGL · настоящая сцена</div>
+          <div class="lt-title" id="s1-t">Камера летит сквозь 3D-город</div>
+        </div>
+      </div>
+
+      <!-- ===== S2 — LIQUID GLASS (refraction) ===== -->
+      <div id="s2" class="scene">
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">02</div><div class="fx-name">Liquid glass</div></div>
+        <div class="price-card" id="s2-card">
+          <span class="pc-tag" id="s2-tag">Батуми · у моря</span>
+          <div class="pc-h" id="s2-h">Стекло реально<br/>преломляет фон</div>
+          <div class="pc-row"><span class="pc-price" id="s2-price">$0</span><span class="pc-unit" id="s2-unit">за студию</span></div>
+        </div>
+      </div>
+
+      <!-- ===== S3 — GPU PARTICLES ===== -->
+      <div id="s3" class="scene">
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">03</div><div class="fx-name">Gold particles</div></div>
+        <div class="lower-text">
+          <div class="lt-kicker" id="s3-k">Атмосфера</div>
+          <div class="lt-title" id="s3-t">Золотая пыль и объёмный свет</div>
+        </div>
+      </div>
+
+      <!-- ===== S4 — END CARD ===== -->
+      <div id="s4" class="scene solid">
+        <div class="cta-center">
+          <div class="cta-logo" id="ct-logo">IZI</div>
+          <div class="cta-handle" id="ct-handle">@izihome</div>
+          <div class="cta-t1" id="ct-t1">Это уже <b>WebGL</b>, а не CSS</div>
+          <div class="cta-t2" id="ct-t2">Сравни с RealFX-демо — выбери уровень</div>
+        </div>
+        <div data-layout-ignore class="fx-chip"><div class="fx-no">04</div><div class="fx-name">WebGL demo</div></div>
+      </div>
+
+      <div class="wipe" id="wipe" data-layout-ignore></div>
+    </div>
+
+    <!-- ====================== WebGL scene (Three.js, seek-driven) ====================== -->
+    <script>
+      // THREE is provided as a global by the UMD build loaded in <head>.
+      const W = 1080, H = 1920;
+      const canvas = document.getElementById("gl");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b111b);
+      scene.fog = new THREE.FogExp2(0x0b111b, 0.018);
+
+      const camera = new THREE.PerspectiveCamera(62, W / H, 0.1, 400);
+
+      // ---- deterministic PRNG (no Math.random at seek time; seeded once at build) ----
+      function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+      const rnd = mulberry32(20260529);
+      const lerp = (a,b,t)=>a+(b-a)*t;
+      const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+      const easeInOut = t => t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+
+      // ---- lights ----
+      scene.add(new THREE.HemisphereLight(0x9fb6d8, 0x0a0f18, 0.9));
+      const key = new THREE.DirectionalLight(0xffd58a, 2.2); key.position.set(8, 22, 6); scene.add(key);
+      const rim = new THREE.DirectionalLight(0x4a7bb0, 1.1); rim.position.set(-10, 8, -14); scene.add(rim);
+
+      // ---- sun glow sprite (soft gold disc, far down the corridor) ----
+      const sunCanvas = document.createElement("canvas"); sunCanvas.width = sunCanvas.height = 256;
+      const sx = sunCanvas.getContext("2d");
+      const grd = sx.createRadialGradient(128,128,0,128,128,128);
+      grd.addColorStop(0,"rgba(255,221,150,0.95)"); grd.addColorStop(0.35,"rgba(230,169,60,0.45)"); grd.addColorStop(1,"rgba(230,169,60,0)");
+      sx.fillStyle = grd; sx.fillRect(0,0,256,256);
+      const sunTex = new THREE.CanvasTexture(sunCanvas);
+      const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map:sunTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+      sun.scale.set(70,70,1); sun.position.set(0, 18, -120); scene.add(sun);
+
+      // ---- city: two rows of extruded buildings down a -z corridor ----
+      const city = new THREE.Group(); scene.add(city);
+      const darkMat = new THREE.MeshStandardMaterial({ color:0x16243c, roughness:0.85, metalness:0.1 });
+      const litMat  = new THREE.MeshStandardMaterial({ color:0x1a2a46, roughness:0.6, metalness:0.2, emissive:0xe6a93c, emissiveIntensity:0.0 });
+      const box = new THREE.BoxGeometry(1,1,1);
+      for (let z = -4; z > -140; z -= 6) {
+        for (const side of [-1, 1]) {
+          const w = lerp(3, 6, rnd());
+          const d = lerp(3, 6, rnd());
+          const h = lerp(6, 34, rnd()*rnd());          // skewed toward shorter, few tall
+          const x = side * lerp(8, 17, rnd());
+          const lit = rnd() > 0.45;
+          const mat = lit ? litMat.clone() : darkMat;
+          if (lit) mat.emissiveIntensity = lerp(0.25, 0.9, rnd());
+          const m = new THREE.Mesh(box, mat);
+          m.scale.set(w, h, d);
+          m.position.set(x + (rnd()-0.5)*3, h/2 - 2, z + (rnd()-0.5)*3);
+          city.add(m);
+        }
+      }
+      // ground
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(400,400),
+        new THREE.MeshStandardMaterial({ color:0x0a1018, roughness:1, metalness:0 }));
+      ground.rotation.x = -Math.PI/2; ground.position.y = -2; scene.add(ground);
+
+      // ---- refractive "liquid glass" slab (real transmission — bends the city behind) ----
+      const glass = new THREE.Mesh(
+        new THREE.BoxGeometry(7, 16, 0.6, 1, 1, 1),
+        new THREE.MeshPhysicalMaterial({
+          color:0xf2e6c8, metalness:0, roughness:0.06,
+          transmission:1.0, thickness:2.4, ior:1.45,
+          transparent:true, attenuationColor:new THREE.Color(0xe6a93c), attenuationDistance:6.0,
+          clearcoat:1.0, clearcoatRoughness:0.08
+        })
+      );
+      glass.visible = false; scene.add(glass);
+
+      // ---- gold dust particles ----
+      const COUNT = 520;
+      const pPos = new Float32Array(COUNT*3);
+      for (let i=0;i<COUNT;i++){
+        pPos[i*3]   = (rnd()-0.5)*60;
+        pPos[i*3+1] = rnd()*40 - 2;
+        pPos[i*3+2] = -rnd()*120;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos,3));
+      const dotCanvas = document.createElement("canvas"); dotCanvas.width=dotCanvas.height=64;
+      const dx = dotCanvas.getContext("2d");
+      const dg = dx.createRadialGradient(32,32,0,32,32,32);
+      dg.addColorStop(0,"rgba(255,228,160,1)"); dg.addColorStop(1,"rgba(255,228,160,0)");
+      dx.fillStyle=dg; dx.fillRect(0,0,64,64);
+      const dotTex = new THREE.CanvasTexture(dotCanvas);
+      const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+        size:0.9, map:dotTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:0.0, sizeAttenuation:true, color:0xf4be57
+      }));
+      scene.add(particles);
+
+      // ---------- the single source of truth: render exactly HF time ----------
+      function renderAt(time){
+        const T = clamp(time, 0, 18);
+
+        // camera dolly forward through the corridor + gentle drift
+        camera.position.z = lerp(30, 6, clamp(T/18,0,1));
+        camera.position.x = Math.sin(T*0.18)*2.2;
+        camera.position.y = 4 + Math.sin(T*0.13)*0.9;
+        camera.lookAt(Math.sin(T*0.18)*1.0, 4.5, camera.position.z - 18);
+
+        // beat 2: glass slab sweeps across the frame, bending the city (5.6 – 12.4)
+        const gShown = T > 5.6 && T < 12.4;
+        glass.visible = gShown;
+        if (gShown){
+          const gp = clamp((T-5.8)/6.0, 0, 1);
+          glass.position.set(lerp(-13, 13, easeInOut(gp)), 5.5, camera.position.z - 12);
+          glass.rotation.y = lerp(-0.5, 0.6, gp);
+          glass.rotation.z = Math.sin(T*0.7)*0.05;
+        }
+
+        // beat 3: particles fade in (11 – 18) + slow drift
+        particles.material.opacity = clamp((T-11)/1.6, 0, 1) * 0.9;
+        particles.rotation.y = T*0.025;
+        particles.position.y = Math.sin(T*0.25)*0.6;
+
+        // sun subtle pulse
+        sun.material.opacity = 0.85 + Math.sin(T*0.5)*0.1;
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener("hf-seek", (e)=> renderAt(e.detail.time));
+      renderAt(window.__hfThreeTime || 0);
+    </script>
+
+    <!-- ====================== DOM overlay choreography (GSAP, seek-driven) ====================== -->
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const TO = { opacity: 1, x: 0, y: 0, scale: 1 };
+      function show(sel, at, fromVars, dur, ease){ tl.fromTo(sel, fromVars, Object.assign({}, TO, { duration: dur||0.6, ease: ease||"power3.out" }), at); }
+      function pushV(oldSel, newSel, T){
+        tl.to(oldSel, { y:-1920, duration:0.55, ease:"power3.inOut" }, T);
+        tl.fromTo(newSel, { y:1920, opacity:1 }, { y:0, duration:0.55, ease:"power3.inOut" }, T);
+      }
+      function countTo(sel, at, from, to, dur, fmt){
+        const el = document.querySelector(sel); const format = fmt || (v=>String(Math.round(v))); const obj={v:from};
+        tl.fromTo(obj, {v:from}, { v:to, duration:dur||1.4, ease:"power1.out", onUpdate:()=>{ if(el) el.textContent=format(obj.v); } }, at);
+        if (el) el.textContent = format(from);
+      }
+      const fmtMoney = v => "$" + Math.round(v).toLocaleString("ru-RU");
+
+      // start later scenes off-screen so their z-order doesn't occlude earlier ones
+      tl.set("#s2", { y:1920 }, 0);
+      tl.set("#s3", { y:1920 }, 0);
+      tl.set("#s4", { y:1920 }, 0);
+
+      // S1 (0 – 5.6)
+      show("#s1-k", 0.5, { y:24, opacity:0 }, 0.55, "power2.out");
+      show("#s1-t", 0.8, { y:46, opacity:0 }, 0.7, "power3.out");
+
+      // S2 (5.6 – 11.6) — glass beat: card rides in over the refractive slab
+      pushV("#s1", "#s2", 5.6);
+      show("#s2-card", 6.0, { y:60, opacity:0 }, 0.7, "power3.out");
+      show("#s2-tag", 6.3, { x:-30, opacity:0 }, 0.5, "back.out(1.4)");
+      show("#s2-h", 6.6, { y:30, opacity:0 }, 0.6, "power3.out");
+      show("#s2-price", 7.1, { scale:0.8, opacity:0 }, 0.55, "back.out(1.6)");
+      countTo("#s2-price", 7.2, 0, 42000, 1.4, fmtMoney);
+
+      // S3 (11.6 – 15.0) — particles beat
+      pushV("#s2", "#s3", 11.6);
+      show("#s3-k", 12.0, { y:24, opacity:0 }, 0.55, "power2.out");
+      show("#s3-t", 12.3, { y:46, opacity:0 }, 0.7, "power3.out");
+
+      // S4 (15.0 – 18.0) — end card behind a gradient wipe
+      tl.fromTo("#wipe", { y:1920 }, { y:0, duration:0.5, ease:"power3.in" }, 15.0);
+      tl.set("#s4", { y:0 }, 15.5);
+      tl.to("#wipe", { y:-1920, duration:0.65, ease:"power3.out" }, 15.55);
+      show("#ct-logo", 15.9, { scale:0.85, opacity:0 }, 0.55, "back.out(1.5)");
+      show("#ct-handle", 16.2, { y:20, opacity:0 }, 0.4, "power1.out");
+      show("#ct-t1", 16.4, { y:50, opacity:0 }, 0.6, "power3.out");
+      show("#ct-t2", 17.0, { scale:0.9, opacity:0 }, 0.5, "back.out(1.5)");
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

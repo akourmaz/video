@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style id="izi-brand">
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: #0b111b; font-family: "Montserrat", sans-serif;
+      }
+      :root {
+        --bg-page:#0b111b; --bg-scene:#0f1724;
+        --gold:#e6a93c; --gold-bright:#f4be57;
+        --pos:#4fc28a; --neg:#e5604d; --sec:#3a86a8;
+        --tx-head:#f4f1ea; --tx-sec:#cdd6e1; --tx-body:#ece8df;
+        --glow-gold:rgba(230,169,60,.22); --glow-cool:rgba(45,90,130,.28);
+        --track-empty:rgba(255,255,255,.12);
+        --safe-bottom:420px; --lower-bottom:440px;
+      }
+      .scene {
+        position: absolute; inset: 0; width: 1080px; height: 1920px;
+        overflow: hidden; background: var(--bg-scene);
+      }
+      /* glow decor */
+      .glow { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; }
+      .glow-gold { width:760px; height:760px; background:var(--glow-gold); }
+      .glow-cool { width:640px; height:640px; background:var(--glow-cool); }
+      /* IZI chrome */
+      .izi-chrome { position:absolute; top:70px; left:90px; z-index:50; pointer-events:none;
+                    display:flex; flex-direction:column; gap:4px; opacity:.9; }
+      .izi-logo  { font-family:"Playfair Display", serif; font-weight:900; font-size:48px;
+                   letter-spacing:2px; color:var(--gold); line-height:1; }
+      .izi-handle{ font-family:"Montserrat", sans-serif; font-weight:600; font-size:24px;
+                   color:var(--tx-sec); opacity:.75; letter-spacing:1px; }
+      /* content container — positioned by padding, not absolute */
+      .content {
+        position:absolute; inset:0; display:flex; flex-direction:column;
+        justify-content:flex-start; padding:280px 90px var(--safe-bottom); gap:26px;
+      }
+      .lower {
+        position:absolute; left:90px; bottom:var(--lower-bottom);
+        border-left:6px solid var(--gold); padding:12px 0 12px 32px;
+        font-size:40px; font-weight:700; color:var(--tx-head);
+        max-width:780px; line-height:1.15; z-index:20;
+      }
+      /* typography roles */
+      .kicker { font-size:32px; letter-spacing:8px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); }
+      .label  { font-size:30px; letter-spacing:7px; text-transform:uppercase; font-weight:800; color:var(--gold-bright); }
+      .title  { font-size:84px; font-weight:800; color:var(--tx-head); line-height:1.04; max-width:900px; }
+
+      /* ---------- HOOK ---------- */
+      .hook-center { position:absolute; inset:0; display:flex; flex-direction:column;
+        justify-content:center; align-items:flex-start; padding:0 90px; gap:20px; }
+      .bignum { font-family:"Playfair Display", serif; font-weight:900; font-size:150px; line-height:.96;
+                color:var(--gold-bright); font-variant-numeric:tabular-nums; }
+      .bignum.cheap { color:var(--sec); }
+      .vs-row { display:flex; align-items:baseline; gap:22px; }
+      .vs-x { font-family:"Playfair Display", serif; font-weight:900; font-size:76px; color:var(--gold); }
+      .vs-lbl { font-size:30px; letter-spacing:5px; text-transform:uppercase; font-weight:700; color:var(--tx-sec); }
+      .hook-sub { font-size:52px; font-weight:600; color:var(--tx-head); max-width:900px; margin-top:18px; }
+      .hook-sub b { color:var(--gold-bright); }
+
+      /* ---------- bar chart rows ---------- */
+      .chart { display:flex; flex-direction:column; gap:40px; margin-top:18px; width:100%; }
+      .row-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+      .row-name { font-size:42px; font-weight:700; color:var(--tx-head); }
+      .row-val  { font-family:"Playfair Display", serif; font-weight:900; font-size:56px;
+                  color:var(--gold-bright); font-variant-numeric:tabular-nums; }
+      .row-track { position:relative; width:100%; height:48px; background:var(--track-empty);
+                   border-radius:12px; overflow:hidden; }
+      .row-fill  { position:absolute; inset:0; transform-origin:left center; border-radius:12px; }
+      .fill-gold { background:var(--gold); }
+      .fill-bright { background:var(--gold-bright); }
+      .fill-cool { background:var(--sec); }
+      .row-val.cool { color:var(--sec); }
+
+      .plaque {
+        align-self:flex-start; margin-top:30px;
+        background:rgba(230,169,60,0.12); border:2px solid var(--gold);
+        border-radius:20px; padding:24px 38px; font-size:44px; font-weight:800;
+        color:var(--gold-bright); max-width:880px;
+      }
+
+      /* ---------- investor facts ---------- */
+      .facts { display:flex; flex-direction:column; gap:30px; margin-top:18px; width:100%; }
+      .fact { display:flex; align-items:center; gap:36px;
+              background:rgba(230,169,60,0.10); border:2px solid var(--gold);
+              border-radius:22px; padding:26px 40px; }
+      .fact.green { background:rgba(79,194,138,0.10); border-color:var(--pos); }
+      .fact-num { font-family:"Playfair Display", serif; font-weight:900; font-size:112px; line-height:1;
+                  flex:none; min-width:300px; color:var(--gold-bright); font-variant-numeric:tabular-nums; }
+      .fact-num.green { color:var(--pos); }
+      .fact-cap { font-size:38px; font-weight:600; color:var(--tx-sec); line-height:1.16; }
+
+      /* ---------- CTA / end card ---------- */
+      .cta-center { position:absolute; inset:0; display:flex; flex-direction:column;
+        justify-content:center; align-items:flex-start; padding:0 90px; gap:16px; }
+      .cta-logo { font-family:"Playfair Display", serif; font-weight:900; font-size:140px;
+                  letter-spacing:3px; color:var(--gold); line-height:1; }
+      .cta-handle { font-family:"Montserrat", sans-serif; font-weight:600; font-size:32px;
+                    color:var(--tx-sec); opacity:.8; letter-spacing:1px; }
+      .cta-t1 { font-size:84px; font-weight:800; color:var(--tx-head); max-width:900px; line-height:1.04; margin-top:24px; }
+      .cta-t1 b { color:var(--gold-bright); }
+      .cta-t2 { font-size:40px; font-weight:700; color:var(--gold); margin-top:12px; }
+      .echo { position:absolute; left:90px; right:90px; bottom:300px; display:flex; align-items:flex-end;
+              gap:18px; height:150px; z-index:1; }
+      .echo-bar { flex:1; background:var(--gold); border-radius:8px 8px 0 0; transform-origin:bottom center; opacity:.85; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="47.24">
+
+      <!-- audio narration (demo EN VO) -->
+      <audio id="vo" src="narration.wav" data-start="0" data-track-index="0" data-volume="1"></audio>
+
+      <!-- ===================== HOOK ===================== -->
+      <div id="hook" data-layout-allow-overflow class="scene" style="z-index:1;">
+        <div data-layout-ignore class="glow glow-gold" id="hk-glow" style="top:-160px; left:-120px;"></div>
+        <div data-layout-ignore class="glow glow-cool" style="bottom:-120px; right:-140px;"></div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div class="hook-center">
+          <div class="kicker" id="hk-kick">Цена за м² · Тбилиси</div>
+          <div class="bignum cheap" id="hk-cheap">$1&nbsp;000</div>
+          <div class="vs-row" id="hk-x"><span class="vs-x">×2,5</span><span class="vs-lbl">разница по районам</span></div>
+          <div class="bignum" id="hk-rich">$2&nbsp;500</div>
+          <div class="hook-sub" id="hk-sub">Один город. Решает <b>район</b>.</div>
+        </div>
+      </div>
+
+      <!-- ===================== PREMIUM ===================== -->
+      <div id="prem" data-layout-allow-overflow class="scene" style="z-index:2;">
+        <div data-layout-ignore class="glow glow-gold" id="pr-glow" style="top:160px; right:-200px;"></div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div class="content">
+          <div class="label" id="pr-label">Дорого · центр и престиж</div>
+          <div class="title" id="pr-title">Где метр самый дорогой</div>
+          <div class="chart">
+            <div class="row" id="pr-r1">
+              <div class="row-head"><div class="row-name">Ваке</div><div class="row-val" id="pr-vake-v">$0</div></div>
+              <div class="row-track"><div class="row-fill fill-gold" id="pr-vake-f"></div></div>
+            </div>
+            <div class="row" id="pr-r2">
+              <div class="row-head"><div class="row-name">Старый Тбилиси</div><div class="row-val" id="pr-old-v">$0</div></div>
+              <div class="row-track"><div class="row-fill fill-gold" id="pr-old-f"></div></div>
+            </div>
+            <div class="row" id="pr-r3">
+              <div class="row-head"><div class="row-name">Вера</div><div class="row-val" id="pr-vera-v">$0</div></div>
+              <div class="row-track"><div class="row-fill fill-gold" id="pr-vera-f"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="lower" id="pr-low">Платишь за центр и вид</div>
+      </div>
+
+      <!-- ===================== MID ===================== -->
+      <div id="mid" data-layout-allow-overflow class="scene" style="z-index:3;">
+        <div data-layout-ignore class="glow glow-gold" id="md-glow" style="top:220px; left:-200px;"></div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div class="content">
+          <div class="label" id="md-label">Середина · спрос есть</div>
+          <div class="title" id="md-title">Золотая середина</div>
+          <div class="chart">
+            <div class="row" id="md-r1">
+              <div class="row-head"><div class="row-name">Сабуртало</div><div class="row-val" id="md-sab-v">$0</div></div>
+              <div class="row-track"><div class="row-fill fill-bright" id="md-sab-f"></div></div>
+            </div>
+            <div class="row" id="md-r2">
+              <div class="row-head"><div class="row-name">Дидубе</div><div class="row-val" id="md-did-v">$0</div></div>
+              <div class="row-track"><div class="row-fill fill-bright" id="md-did-f"></div></div>
+            </div>
+            <div class="row" id="md-r3">
+              <div class="row-head"><div class="row-name">Исани</div><div class="row-val" id="md-isa-v">$0</div></div>
+              <div class="row-track"><div class="row-fill fill-bright" id="md-isa-f"></div></div>
+            </div>
+          </div>
+          <div class="plaque" id="md-avg">Среднее по городу ≈ $0</div>
+        </div>
+        <div class="lower" id="md-low">Спрос есть, цена адекватная</div>
+      </div>
+
+      <!-- ===================== BUDGET ===================== -->
+      <div id="budget" data-layout-allow-overflow class="scene" style="z-index:4;">
+        <div data-layout-ignore class="glow glow-cool" id="bg-glow" style="bottom:240px; right:-180px;"></div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div class="content">
+          <div class="label" id="bg-label">Дешевле · окраины</div>
+          <div class="title" id="bg-title">Где метр дешевле всего</div>
+          <div class="chart">
+            <div class="row" id="bg-r1">
+              <div class="row-head"><div class="row-name">Самгори</div><div class="row-val cool" id="bg-sam-v">$0</div></div>
+              <div class="row-track"><div class="row-fill fill-cool" id="bg-sam-f"></div></div>
+            </div>
+            <div class="row" id="bg-r2">
+              <div class="row-head"><div class="row-name">Глдани</div><div class="row-val cool" id="bg-gld-v">$0</div></div>
+              <div class="row-track"><div class="row-fill fill-cool" id="bg-gld-f"></div></div>
+            </div>
+          </div>
+          <div class="plaque" id="bg-entry">Вход от ≈ $1&nbsp;000 / м²</div>
+        </div>
+        <div class="lower" id="bg-low">Дешевле — дальше от центра</div>
+      </div>
+
+      <!-- ===================== INVESTOR ===================== -->
+      <div id="invest" data-layout-allow-overflow class="scene" style="z-index:5;">
+        <div data-layout-ignore class="glow glow-gold" id="iv-glow" style="top:180px; right:-200px;"></div>
+        <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+        <div class="content">
+          <div class="label" id="iv-label">Что это значит</div>
+          <div class="title" id="iv-title">Район = твой доход</div>
+          <div class="facts">
+            <div class="fact" id="iv-f1">
+              <div class="fact-num">×2,5</div>
+              <div class="fact-cap">разница дорогого и дешёвого района</div>
+            </div>
+            <div class="fact green" id="iv-f2">
+              <div class="fact-num green">7–8%</div>
+              <div class="fact-cap">доходность аренды в год</div>
+            </div>
+            <div class="fact green" id="iv-f3">
+              <div class="fact-num green">+6–8%</div>
+              <div class="fact-cap">рост цен за год</div>
+            </div>
+          </div>
+        </div>
+        <div class="lower" id="iv-low">Знаешь цены — не переплачиваешь</div>
+      </div>
+
+      <!-- ===================== CTA ===================== -->
+      <div id="cta" data-layout-allow-overflow class="scene" style="z-index:6;">
+        <div data-layout-ignore class="glow glow-gold" id="ct-glow" style="top:-140px; right:-140px;"></div>
+        <div data-layout-ignore class="glow glow-cool" style="bottom:-160px; left:-140px;"></div>
+        <div class="cta-center">
+          <div class="cta-logo" id="ct-logo">IZI</div>
+          <div class="cta-handle" id="ct-handle">@izihome</div>
+          <div class="cta-t1" id="ct-t1">Знай цену района — <b>не переплачивай</b></div>
+          <div class="cta-t2" id="ct-t2">Сохрани карту 📌 · листай профиль</div>
+        </div>
+        <div class="echo" id="ct-echo">
+          <div class="echo-bar" style="height:96%"></div>
+          <div class="echo-bar" style="height:77%"></div>
+          <div class="echo-bar" style="height:73%"></div>
+          <div class="echo-bar" style="height:61%"></div>
+          <div class="echo-bar" style="height:55%"></div>
+          <div class="echo-bar" style="height:53%"></div>
+          <div class="echo-bar" style="height:41%"></div>
+          <div class="echo-bar" style="height:40%"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      // ===== IZI brand motion helpers (from brand/snippets/_motion.js) =====
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const TO = { opacity: 1, x: 0, y: 0, scale: 1 };
+
+      function show(sel, at, fromVars, dur, ease) {
+        tl.fromTo(sel, fromVars, Object.assign({}, TO, { duration: dur || 0.6, ease: ease || "power3.out" }), at);
+      }
+      function breathe(sel, at, dur) {
+        tl.fromTo(sel, { scale: 0.92, opacity: 0.22 }, { scale: 1.12, opacity: 0.5, duration: dur, ease: "sine.inOut", yoyo: true, repeat: 1 }, at);
+      }
+      function pushV(oldSel, newSel, T) {
+        tl.to(oldSel, { y: -1920, duration: 0.5, ease: "power3.inOut" }, T);
+        tl.fromTo(newSel, { y: 1920, opacity: 1 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, T);
+      }
+      function countTo(sel, at, from, to, dur, fmt) {
+        const el = document.querySelector(sel);
+        const format = fmt || (v => String(Math.round(v)));
+        const obj = { v: from };
+        tl.fromTo(obj, { v: from },
+          { v: to, duration: dur || 1.4, ease: "power1.out",
+            onUpdate: () => { if (el) el.textContent = format(obj.v); } }, at);
+        if (el) el.textContent = format(from);
+      }
+      // proportional horizontal bar grow (scaleX 0 -> target fraction)
+      function growBar(sel, at, target, dur) {
+        tl.fromTo(sel, { scaleX: 0 }, { scaleX: target, duration: dur || 0.8, ease: "power3.out", transformOrigin: "left center" }, at);
+      }
+      const fmtMoney = v => "$" + Math.round(v).toLocaleString("ru-RU");
+
+      // ============== HOOK (0 – 8.34) ==============
+      breathe("#hk-glow", 0.3, 5);
+      show("#hk-kick", 0.2, { y: -24, opacity: 0 }, 0.5, "power1.out");
+      show("#hk-cheap", 2.4, { y: 60, opacity: 0 }, 0.6, "power3.out");
+      show("#hk-x", 4.0, { scale: 0, opacity: 0 }, 0.5, "back.out(1.6)");
+      show("#hk-rich", 4.6, { y: 60, opacity: 0 }, 0.6, "power3.out");
+      show("#hk-sub", 6.4, { y: 40, opacity: 0 }, 0.6, "power2.out");
+
+      // ============== PREMIUM (8.34 – 17.26) ==============
+      pushV("#hook", "#prem", 8.34);
+      breathe("#pr-glow", 8.7, 5);
+      show("#pr-label", 8.54, { x: -40, opacity: 0 }, 0.5, "power1.out");
+      show("#pr-title", 8.74, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#pr-r1", 10.1, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      growBar("#pr-vake-f", 10.2, 0.9615); countTo("#pr-vake-v", 10.2, 0, 2500, 1.4, fmtMoney);
+      show("#pr-r2", 12.3, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      growBar("#pr-old-f", 12.4, 0.7692); countTo("#pr-old-v", 12.4, 0, 2000, 1.3, fmtMoney);
+      show("#pr-r3", 14.1, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      growBar("#pr-vera-f", 14.2, 0.7308); countTo("#pr-vera-v", 14.2, 0, 1900, 1.3, fmtMoney);
+      show("#pr-low", 15.3, { x: -40, opacity: 0 }, 0.55, "expo.out");
+
+      // ============== MID (17.26 – 27.03) ==============
+      pushV("#prem", "#mid", 17.26);
+      breathe("#md-glow", 17.6, 6);
+      show("#md-label", 17.46, { x: -40, opacity: 0 }, 0.5, "power1.out");
+      show("#md-title", 17.66, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#md-r1", 18.7, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      growBar("#md-sab-f", 18.8, 0.6077); countTo("#md-sab-v", 18.8, 0, 1580, 1.3, fmtMoney);
+      show("#md-r2", 20.3, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      growBar("#md-did-f", 20.4, 0.5462); countTo("#md-did-v", 20.4, 0, 1420, 1.2, fmtMoney);
+      show("#md-r3", 21.9, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      growBar("#md-isa-f", 22.0, 0.5269); countTo("#md-isa-v", 22.0, 0, 1370, 1.2, fmtMoney);
+      show("#md-avg", 23.9, { scale: 0.8, opacity: 0 }, 0.5, "back.out(1.6)");
+      countTo("#md-avg", 24.0, 0, 1300, 1.2, v => "Среднее по городу ≈ " + fmtMoney(v));
+      show("#md-low", 25.4, { x: -40, opacity: 0 }, 0.55, "expo.out");
+
+      // ============== BUDGET (27.03 – 34.80) ==============
+      pushV("#mid", "#budget", 27.03);
+      breathe("#bg-glow", 27.4, 4.5);
+      show("#bg-label", 27.23, { x: -40, opacity: 0 }, 0.5, "power1.out");
+      show("#bg-title", 27.43, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#bg-r1", 28.8, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      growBar("#bg-sam-f", 28.9, 0.4115); countTo("#bg-sam-v", 28.9, 0, 1070, 1.3, fmtMoney);
+      show("#bg-r2", 30.6, { x: -50, opacity: 0 }, 0.5, "back.out(1.2)");
+      growBar("#bg-gld-f", 30.7, 0.3962); countTo("#bg-gld-v", 30.7, 0, 1030, 1.2, fmtMoney);
+      show("#bg-entry", 32.2, { scale: 0.8, opacity: 0 }, 0.5, "back.out(1.6)");
+      show("#bg-low", 33.2, { x: -40, opacity: 0 }, 0.55, "expo.out");
+
+      // ============== INVESTOR (34.80 – 44.27) ==============
+      pushV("#budget", "#invest", 34.80);
+      breathe("#iv-glow", 35.2, 5);
+      show("#iv-label", 35.00, { x: -40, opacity: 0 }, 0.5, "power1.out");
+      show("#iv-title", 35.20, { y: 60, opacity: 0 }, 0.7, "power3.out");
+      show("#iv-f1", 35.9, { y: 50, opacity: 0 }, 0.55, "back.out(1.4)");
+      show("#iv-f2", 38.1, { y: 50, opacity: 0 }, 0.55, "back.out(1.4)");
+      show("#iv-f3", 40.3, { y: 50, opacity: 0 }, 0.55, "back.out(1.4)");
+      show("#iv-low", 42.2, { x: -40, opacity: 0 }, 0.55, "expo.out");
+
+      // ============== CTA (44.27 – 47.24) — final scene ==============
+      pushV("#invest", "#cta", 44.27);
+      breathe("#ct-glow", 44.6, 2.2);
+      show("#ct-logo", 44.5, { scale: 0.85, opacity: 0 }, 0.55, "back.out(1.5)");
+      show("#ct-handle", 44.8, { y: 20, opacity: 0 }, 0.4, "power1.out");
+      show("#ct-t1", 45.0, { y: 50, opacity: 0 }, 0.6, "power3.out");
+      show("#ct-t2", 45.6, { scale: 0.9, opacity: 0 }, 0.5, "back.out(1.5)");
+      tl.fromTo("#ct-echo .echo-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out", transformOrigin: "bottom center", stagger: 0.06 }, 45.1);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

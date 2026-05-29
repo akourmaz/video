@@ -1,0 +1,122 @@
+<!--
+  IZI brand — WebGL atmosphere (Three.js) дроп-ин блок.
+  Точечно для интро / аутро / atmosphere-бет (НЕ для data/текстовых роликов).
+
+  ПОДКЛЮЧЕНИЕ (обязательно UMD-билд — его видит линтер, иначе hf-seek-адаптер не активируется):
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  Положи <canvas id="gl"> ПЕРВЫМ в root (z-index:0), DOM-текст кладётся поверх (добавляй класс .on-media для теней).
+
+  ПРАВИЛА (гайдрейлы, см. DESIGN.md):
+  - renderAt(time) рисует СТРОГО время HyperFrames. Подписка на hf-seek. Первый кадр из window.__hfThreeTime||0.
+  - Никаких Math.random / Date.now / performance.now / сети в кадре. Случайность — seeded PRNG при сборке.
+  - setSize(1080,1920,false), setPixelRatio(1).
+  Параметры под ролик меняй в блоке CONFIG ниже (длительность, что показывать, тайминги бет).
+-->
+
+<!-- ---------- CSS ---------- -->
+<style>
+  #gl { position:absolute; inset:0; width:1080px; height:1920px; display:block; z-index:0; }
+</style>
+
+<!-- ---------- HTML (первым в root) ---------- -->
+<canvas id="gl" data-layout-ignore></canvas>
+
+<!-- ---------- SCRIPT (THREE — глобал из UMD; кладётся ПОСЛЕ root) ---------- -->
+<script>
+(function () {
+  // ===== CONFIG (правь под ролик) =====
+  const CFG = {
+    duration: 18.0,           // = data-duration root
+    seed: 20260529,
+    showCity: true,           // 3D-город + камера-проезд + туман
+    showGlass: [5.6, 12.4],   // [start,end] преломляющая плита (null — выкл)
+    showParticles: 11.0,      // момент появления золотой пыли (null — выкл)
+    bg: 0x0b111b, gold: 0xe6a93c, goldBright: 0xf4be57,
+  };
+
+  const W = 1080, H = 1920;
+  const canvas = document.getElementById("gl");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(CFG.bg);
+  scene.fog = new THREE.FogExp2(CFG.bg, 0.018);
+  const camera = new THREE.PerspectiveCamera(62, W / H, 0.1, 400);
+
+  // deterministic PRNG (seeded once at build — НЕ Math.random)
+  function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  const rnd = mulberry32(CFG.seed);
+  const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), easeIO=t=>t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+  scene.add(new THREE.HemisphereLight(0x9fb6d8, 0x0a0f18, 0.9));
+  const key = new THREE.DirectionalLight(0xffd58a, 2.2); key.position.set(8,22,6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x4a7bb0, 1.1); rim.position.set(-10,8,-14); scene.add(rim);
+
+  // sun glow sprite
+  const sc=document.createElement("canvas"); sc.width=sc.height=256; const sx=sc.getContext("2d");
+  const g=sx.createRadialGradient(128,128,0,128,128,128);
+  g.addColorStop(0,"rgba(255,221,150,.95)"); g.addColorStop(.35,"rgba(230,169,60,.45)"); g.addColorStop(1,"rgba(230,169,60,0)");
+  sx.fillStyle=g; sx.fillRect(0,0,256,256);
+  const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  sun.scale.set(70,70,1); sun.position.set(0,18,-120); scene.add(sun);
+
+  // city
+  let city=null;
+  if (CFG.showCity){
+    city=new THREE.Group(); scene.add(city);
+    const dark=new THREE.MeshStandardMaterial({color:0x16243c,roughness:.85,metalness:.1});
+    const lit =new THREE.MeshStandardMaterial({color:0x1a2a46,roughness:.6,metalness:.2,emissive:CFG.gold,emissiveIntensity:0});
+    const box=new THREE.BoxGeometry(1,1,1);
+    for(let z=-4; z>-140; z-=6){ for(const side of [-1,1]){
+      const w=lerp(3,6,rnd()), d=lerp(3,6,rnd()), h=lerp(6,34,rnd()*rnd()), x=side*lerp(8,17,rnd()), isLit=rnd()>.45;
+      const mat=isLit?lit.clone():dark; if(isLit) mat.emissiveIntensity=lerp(.25,.9,rnd());
+      const m=new THREE.Mesh(box,mat); m.scale.set(w,h,d); m.position.set(x+(rnd()-.5)*3,h/2-2,z+(rnd()-.5)*3); city.add(m);
+    }}
+    const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x0a1018,roughness:1}));
+    ground.rotation.x=-Math.PI/2; ground.position.y=-2; scene.add(ground);
+  }
+
+  // refractive glass slab
+  let glass=null;
+  if (CFG.showGlass){
+    glass=new THREE.Mesh(new THREE.BoxGeometry(7,16,0.6),
+      new THREE.MeshPhysicalMaterial({color:0xf2e6c8,metalness:0,roughness:.06,transmission:1,thickness:2.4,ior:1.45,
+        transparent:true,attenuationColor:new THREE.Color(CFG.gold),attenuationDistance:6,clearcoat:1,clearcoatRoughness:.08}));
+    glass.visible=false; scene.add(glass);
+  }
+
+  // gold particles
+  let particles=null;
+  if (CFG.showParticles!=null){
+    const N=520, pos=new Float32Array(N*3);
+    for(let i=0;i<N;i++){ pos[i*3]=(rnd()-.5)*60; pos[i*3+1]=rnd()*40-2; pos[i*3+2]=-rnd()*120; }
+    const geo=new THREE.BufferGeometry(); geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+    const dc=document.createElement("canvas"); dc.width=dc.height=64; const dx=dc.getContext("2d");
+    const dg=dx.createRadialGradient(32,32,0,32,32,32); dg.addColorStop(0,"rgba(255,228,160,1)"); dg.addColorStop(1,"rgba(255,228,160,0)");
+    dx.fillStyle=dg; dx.fillRect(0,0,64,64);
+    particles=new THREE.Points(geo,new THREE.PointsMaterial({size:.9,map:new THREE.CanvasTexture(dc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,sizeAttenuation:true,color:CFG.goldBright}));
+    scene.add(particles);
+  }
+
+  function renderAt(time){
+    const T=clamp(time,0,CFG.duration), p=clamp(T/CFG.duration,0,1);
+    camera.position.z=lerp(30,6,p);
+    camera.position.x=Math.sin(T*0.18)*2.2;
+    camera.position.y=4+Math.sin(T*0.13)*0.9;
+    camera.lookAt(Math.sin(T*0.18)*1.0, 4.5, camera.position.z-18);
+    if (glass){
+      const on=T>CFG.showGlass[0]&&T<CFG.showGlass[1]; glass.visible=on;
+      if(on){ const gp=clamp((T-CFG.showGlass[0]-0.2)/6,0,1);
+        glass.position.set(lerp(-13,13,easeIO(gp)),5.5,camera.position.z-12); glass.rotation.y=lerp(-.5,.6,gp); glass.rotation.z=Math.sin(T*.7)*.05; }
+    }
+    if (particles){ particles.material.opacity=clamp((T-CFG.showParticles)/1.6,0,1)*0.9; particles.rotation.y=T*0.025; particles.position.y=Math.sin(T*0.25)*0.6; }
+    sun.material.opacity=0.85+Math.sin(T*0.5)*0.1;
+    renderer.render(scene,camera);
+  }
+
+  window.addEventListener("hf-seek", e=>renderAt(e.detail.time));
+  renderAt(window.__hfThreeTime||0);
+})();
+</script>

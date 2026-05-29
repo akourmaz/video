@@ -1,0 +1,52 @@
+<!-- АРХЕТИП: screencast — запись экрана в фирменной рамке + зум/пан-фокус + кольца-подсветки.
+     Под открытие счёта, поиск, 3D-тур, регистрацию/проверку в реестре.
+     Запись = <video muted playsinline> внутри НЕ-тайминговой рамки-обёртки (анимируем обёртку, не video). -->
+
+<!-- ---------- CSS ---------- -->
+<style>
+  .sc-stage { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+              padding:240px 70px var(--safe-bottom); }
+  .sc-frame { position:relative; width:840px; border-radius:28px; overflow:hidden;
+              border:3px solid rgba(230,169,60,.6); box-shadow:0 40px 120px rgba(0,0,0,.5);
+              transform-origin:center center; }            /* зум/пан анимируем здесь */
+  .sc-bar { height:64px; background:#13202f; display:flex; align-items:center; gap:12px; padding:0 24px; }
+  .sc-dot { width:16px; height:16px; border-radius:50%; background:#33485f; }
+  .sc-screen { display:block; width:100%; height:auto; }
+  /* кольцо-подсветка фокуса */
+  .sc-ring { position:absolute; border:5px solid var(--gold-bright); border-radius:50%;
+             width:160px; height:160px; z-index:6; pointer-events:none; box-shadow:0 0 40px rgba(244,190,87,.5); }
+  /* нижняя треть с номером шага */
+  .sc-step { position:absolute; left:90px; bottom:var(--lower-bottom); z-index:20; display:flex; align-items:center; gap:22px; }
+  .sc-step .n { width:64px; height:64px; border-radius:50%; background:rgba(230,169,60,.12);
+                border:3px solid var(--gold); color:var(--gold-bright); font-family:"Playfair Display",serif;
+                font-weight:900; font-size:34px; display:flex; align-items:center; justify-content:center; }
+  .sc-step .t { font-size:40px; font-weight:700; color:var(--tx-head); max-width:680px; line-height:1.15; }
+</style>
+
+<!-- ---------- HTML ---------- -->
+<div id="sc" data-layout-allow-overflow class="scene">
+  <div data-layout-ignore class="glow glow-gold" style="top:120px; left:-180px;"></div>
+  <div data-layout-ignore class="izi-chrome"><div class="izi-logo">IZI</div><div class="izi-handle">@izihome</div></div>
+  <div class="sc-stage">
+    <div class="sc-frame" id="sc-frame">
+      <div class="sc-bar"><span class="sc-dot"></span><span class="sc-dot"></span><span class="sc-dot"></span></div>
+      <video class="sc-screen" id="sc-video" src="screencast.mp4" muted playsinline crossorigin="anonymous"></video>
+    </div>
+  </div>
+  <div class="sc-ring" id="sc-ring" style="left:420px; top:760px;"></div>
+  <div class="sc-step" id="sc-step"><span class="n">1</span><span class="t">Открой rs.ge и войди</span></div>
+</div>
+
+<!-- ---------- Хореография ---------- ----
+     ВАЖНО: анимируем .sc-frame (обёртку), НЕ сам <video>. Воспроизведением видео владеет фреймворк. -->
+<script type="text/note">
+  pushV("#prev", "#sc", 0.0);
+  show("#sc-frame", 0.3, { y:60, opacity:0, scale:0.96 }, 0.6, "power3.out");
+  show("#sc-step",  0.8, { x:-40, opacity:0 }, 0.5, "expo.out");
+  // зум-фокус на область (двигаем/масштабируем обёртку)
+  tl.fromTo("#sc-frame", { scale:1 }, { scale:1.18, x:-120, y:60, duration:1.0, ease:"power2.inOut" }, 1.4);
+  // кольцо-подсветка появляется на фокусе
+  show("#sc-ring", 1.6, { scale:0, opacity:0 }, 0.4, "back.out(1.6)");
+  // breathe кольца (конечный repeat)
+  breathe("#sc-ring", 2.0, 1.5);
+</script>

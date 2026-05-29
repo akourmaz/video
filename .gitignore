@@ -1,0 +1,17 @@
+# --- Generated artifacts ---
+.thumbnails/
+.frames/
+renders/
+
+# --- Heavy / generated media (excluded by request) ---
+*.mp4
+*.wav
+*.mp3
+
+# --- Dependencies / build ---
+node_modules/
+
+# --- OS / editor junk ---
+Thumbs.db
+.DS_Store
+*.log

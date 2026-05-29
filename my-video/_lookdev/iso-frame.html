@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden;
+    font-family:'Montserrat',sans-serif; color:#f4f1ea;
+    background:
+      radial-gradient(120% 70% at 50% 18%, rgba(124,92,255,.28), transparent 60%),
+      radial-gradient(90% 60% at 80% 95%, rgba(60,200,190,.18), transparent 60%),
+      linear-gradient(180deg,#0a0e1f 0%,#120a2e 55%,#0a0a1c 100%);
+  }
+  .wm { position:absolute; top:64px; left:84px; }
+  .wm b { font-family:'Playfair Display',serif; font-weight:900; font-size:48px; color:#f4be57; letter-spacing:2px; }
+  .wm span { display:block; font-size:24px; color:#cdd6e1; opacity:.75; letter-spacing:2px; }
+  .head { position:absolute; top:210px; left:84px; right:84px; }
+  .kicker { font-size:30px; font-weight:700; letter-spacing:8px; color:#8b7bff; text-transform:uppercase; }
+  .title { font-size:84px; font-weight:800; line-height:1.04; margin-top:14px; color:#f4f1ea; }
+  .title em { font-style:normal; color:#f4be57; }
+  .legend { position:absolute; bottom:300px; left:84px; right:84px; display:flex; align-items:center; gap:18px; font-size:34px; font-weight:600; }
+  .legend .bar { flex:1; height:18px; border-radius:9px;
+    background:linear-gradient(90deg,#3ad0c0,#5ad1a0,#f0b54e,#f4be57); }
+  .legend .lo { color:#3ad0c0; } .legend .hi { color:#f4be57; }
+  svg { position:absolute; inset:0; }
+  .tag { font-weight:800; }
+</style>
+</head>
+<body>
+  <div class="wm"><b>IZI</b><span>@izihome</span></div>
+  <div class="head">
+    <div class="kicker">Цена за м² · Тбилиси</div>
+    <div class="title">Город как на <em>ладони</em>:<br>где метр дороже</div>
+  </div>
+  <svg id="city" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="legend"><span class="lo">$1030</span><div class="bar"></div><span class="hi">$2500</span><span style="font-weight:700;color:#cdd6e1;font-size:28px;">выше = дороже</span></div>
+
+<script>
+const districts = [
+  {name:'Ваке',        price:2500, col:2, row:0, tier:'gold'},
+  {name:'Ст. Тбилиси', price:2000, col:1, row:0, tier:'gold'},
+  {name:'Вера',        price:1900, col:0, row:0, tier:'gold'},
+  {name:'Сабуртало',   price:1580, col:2, row:1, tier:'amber'},
+  {name:'Дидубе',      price:1420, col:1, row:1, tier:'amber'},
+  {name:'Исани',       price:1370, col:0, row:1, tier:'amber'},
+  {name:'Самгори',     price:1070, col:2, row:2, tier:'teal'},
+  {name:'Глдани',      price:1030, col:1, row:2, tier:'teal'},
+];
+const TIER = {
+  gold:  {top:'#ffd97a', right:'#e6a93c', left:'#b07d28', glow:'rgba(244,190,87,.55)'},
+  amber: {top:'#ffb27a', right:'#e08a4a', left:'#a85f2e', glow:'rgba(224,138,74,.45)'},
+  teal:  {top:'#7fe6d6', right:'#3ad0c0', left:'#1f8d83', glow:'rgba(58,208,192,.45)'},
+};
+const tw2 = 150, th2 = 86;       // half tile width / height (iso 2:1-ish)
+const OX = 540, OY = 1080;       // ground origin
+const minP=900, maxP=2620, hMin=70, hMax=430;
+const h = p => hMin + (p-minP)/(maxP-minP)*(hMax-hMin);
+
+const svg = document.getElementById('city');
+let out = '';
+// faint ground grid
+for(let c=-1;c<=3;c++){ for(let r=-1;r<=3;r++){
+  const cx=OX+(c-r)*tw2, cy=OY+(c+r)*th2;
+  const pts=[[cx,cy-th2],[cx+tw2,cy],[cx,cy+th2],[cx-tw2,cy]].map(p=>p.join(',')).join(' ');
+  out+=`<polygon points="${pts}" fill="none" stroke="rgba(140,130,220,.10)" stroke-width="2"/>`;
+}}
+// buildings, back-to-front
+const sorted=[...districts].sort((a,b)=>(a.col+a.row)-(b.col+b.row));
+for(const d of sorted){
+  const cx=OX+(d.col-d.row)*tw2, cy=OY+(d.col+d.row)*th2;
+  const H=h(d.price), t=TIER[d.tier];
+  // ground rhombus corners
+  const gT=[cx,cy-th2], gR=[cx+tw2,cy], gB=[cx,cy+th2], gL=[cx-tw2,cy];
+  const up=p=>[p[0],p[1]-H];
+  const tT=up(gT),tR=up(gR),tB=up(gB),tL=up(gL);
+  const poly=(pts,fill,extra='')=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${fill}" ${extra}/>`;
+  // soft shadow on ground
+  out+=poly([gT,gR,gB,gL],'rgba(0,0,0,.28)','transform="translate(26,16)"');
+  out+=poly([gL,gB,tB,tL],t.left);   // left face
+  out+=poly([gB,gR,tR,tB],t.right);  // right face
+  out+=poly([tT,tR,tB,tL],t.top,`stroke="rgba(255,255,255,.35)" stroke-width="2"`); // top
+  // price tag pill above
+  const py=cy-th2-H-58, pw=Math.max(190, d.name.length*15+150);
+  out+=`<g>
+     <rect x="${cx-pw/2}" y="${py-46}" width="${pw}" height="84" rx="42" fill="rgba(10,10,26,.82)" stroke="${t.top}" stroke-width="2.5"/>
+     <text x="${cx}" y="${py-8}" text-anchor="middle" font-size="38" font-weight="800" fill="${t.top}" font-family="Montserrat">$${d.price.toLocaleString('en-US')}</text>
+     <text x="${cx}" y="${py+26}" text-anchor="middle" font-size="24" font-weight="600" fill="#cdd6e1" font-family="Montserrat">${d.name}/м²</text>
+     <line x1="${cx}" y1="${py+40}" x2="${cx}" y2="${cy-th2-H+4}" stroke="${t.top}" stroke-width="2" opacity=".55"/>
+   </g>`;
+}
+svg.innerHTML=out;
+</script>
+</body>
+</html>

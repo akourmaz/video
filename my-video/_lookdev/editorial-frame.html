@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden;
+    font-family:'Montserrat',sans-serif; color:#2a2520;
+    background:
+      radial-gradient(100% 50% at 50% 0%, #fbf7ee, #f1e9d8 70%);
+  }
+  .wm { position:absolute; top:64px; left:84px; }
+  .wm b { font-family:'Playfair Display',serif; font-weight:900; font-size:48px; color:#bb7a2c; letter-spacing:2px; }
+  .wm span { display:block; font-size:24px; color:#8a7f6a; letter-spacing:2px; }
+  .head { position:absolute; top:206px; left:84px; right:84px; }
+  .kicker { font-size:30px; font-weight:700; letter-spacing:8px; color:#bb7a2c; text-transform:uppercase; }
+  .title { font-family:'Playfair Display',serif; font-size:96px; font-weight:900; line-height:.98; margin-top:12px; color:#241f18; }
+  .title em { font-style:italic; color:#bb7a2c; }
+  .legend { position:absolute; bottom:300px; left:84px; right:84px; display:flex; align-items:center; gap:16px; font-size:32px; font-weight:600; color:#6a6052; }
+  .legend .bar { flex:1; height:16px; border-radius:8px;
+    background:linear-gradient(90deg,#a9c9b4,#d9c98a,#d98a5a,#c2603f); }
+  svg { position:absolute; inset:0; }
+</style>
+</head>
+<body>
+  <div class="wm"><b>IZI</b><span>@izihome</span></div>
+  <div class="head">
+    <div class="kicker">Цена за м² · Тбилиси</div>
+    <div class="title">Карта цен<br>по <em>районам</em></div>
+  </div>
+  <svg id="map" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="legend"><span>дёшево</span><div class="bar"></div><span>дорого</span></div>
+
+<script>
+const R = [
+  {name:'Ваке',        price:2500, fill:'#c2603f', poly:[[90,560],[385,560],[360,880],[90,880]]},
+  {name:'Вера',        price:1900, fill:'#d07a4a', poly:[[385,560],[700,560],[720,880],[360,880]]},
+  {name:'Ст. Тбилиси', price:2000, fill:'#cf7044', poly:[[700,560],[990,560],[990,880],[720,880]]},
+  {name:'Сабуртало',   price:1580, fill:'#e0a85e', poly:[[90,880],[360,880],[380,1190],[90,1190]]},
+  {name:'Дидубе',      price:1420, fill:'#e6bd72', poly:[[360,880],[720,880],[700,1190],[380,1190]]},
+  {name:'Исани',       price:1370, fill:'#e8c47e', poly:[[720,880],[990,880],[990,1190],[700,1190]]},
+  {name:'Самгори',     price:1070, fill:'#bcd2b0', poly:[[90,1190],[380,1190],[540,1500],[90,1500]]},
+  {name:'Глдани',      price:1030, fill:'#cfe0c6', poly:[[380,1190],[700,1190],[990,1190],[990,1500],[540,1500]]},
+];
+const svg=document.getElementById('map');
+let out='';
+// soft drop shadow for whole map
+out+=`<rect x="78" y="552" width="924" height="960" rx="46" fill="rgba(80,60,30,.12)" transform="translate(10,14)"/>`;
+out+=`<clipPath id="mc"><rect x="84" y="556" width="912" height="952" rx="44"/></clipPath>`;
+out+=`<g clip-path="url(#mc)">`;
+for(const d of R){
+  const pts=d.poly.map(p=>p.join(',')).join(' ');
+  out+=`<polygon points="${pts}" fill="${d.fill}" stroke="#fbf7ee" stroke-width="5"/>`;
+}
+// river Kura — light curve crossing
+out+=`<path d="M84,720 C320,820 360,1040 560,1100 S900,1240 996,1180" fill="none" stroke="#9fc6d6" stroke-width="22" opacity=".85" stroke-linecap="round"/>`;
+out+=`</g>`;
+out+=`<rect x="84" y="556" width="912" height="952" rx="44" fill="none" stroke="#e4d8bf" stroke-width="3"/>`;
+// labels: centroid-ish
+const centroid = poly => { let x=0,y=0; for(const p of poly){x+=p[0];y+=p[1];} return [x/poly.length, y/poly.length]; };
+for(const d of R){
+  const [cx,cy]=centroid(d.poly);
+  const dark = ['Ваке','Вера','Ст. Тбилиси'].includes(d.name);
+  const tc = dark ? '#fff7ee' : '#2a2018';
+  out+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="34" font-weight="700" fill="${tc}" font-family="Montserrat">${d.name}</text>`;
+  out+=`<text x="${cx}" y="${cy+44}" text-anchor="middle" font-size="46" font-weight="800" fill="${tc}" font-family="Montserrat">$${d.price.toLocaleString('en-US')}</text>`;
+  out+=`<text x="${cx}" y="${cy+74}" text-anchor="middle" font-size="22" font-weight="600" fill="${tc}" opacity=".8" font-family="Montserrat">за м²</text>`;
+}
+svg.innerHTML=out;
+</script>
+</body>
+</html>
