@@ -7,6 +7,8 @@ renders/
 *.mp4
 *.wav
 *.mp3
+# ...but keep the source SFX effects (small, needed to render reels with sound)
+!my-video/brand/sfx/*.wav
 
 # --- Dependencies / build ---
 node_modules/
